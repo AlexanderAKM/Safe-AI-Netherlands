@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T04:33:08.386Z",
+  "updatedAt": "2026-11-30T23:39:01.342Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -291,6 +291,148 @@
       "description": "How fast are frontier AI capabilities actually accelerating — and would we notice a trend-break in time to act? Today's best capability tracking (Epoch AI's data, METR's time-horizon measurements) is research-grade: excellent analysis, but not built as infrastructure that regulators, labs, or safety institutes could rely on for consequential decisions. If timelines shorten sharply, the evidence needs to be reproducible, auditable, and hard to fudge — not a chart in a blog post.\n\nThis project applies production MLOps discipline to frontier capability monitoring. The work: (1) define a small set of signals from public sources (e.g. METR time-horizons, benchmark trajectories); (2) build an aggregation layer that flags trend-breaks rather than producing a composite score; (3) prototype the evidence chain — versioned data sourcing, reproducible pipelines, auditable methodology — which is the differentiated gap. The output is a working demo plus a write-up, intended as a contribution to existing efforts (Epoch, METR) rather than a rival, and as a test of whether \"decision-grade monitoring\" is a real bottleneck in the ecosystem.",
       "tags": [],
       "website": "https://www.linkedin.com/in/dgontzes/"
+    },
+    {
+      "id": "rec3WhDZ0izq0L71h",
+      "name": "Jeremias Ferrao: Red-teaming efficient AI monitors",
+      "status": "Project Accepted",
+      "description": "AI monitors flag unsafe behaviour by other AI systems, and they are only useful if they are cheap enough to run on everything. The Gleipnir monitors are small open-weight models that match frontier models on AI control benchmarks at a fraction of the cost, but they can still be fooled, for example by a plausible cover story next to malicious code. This project finds out where they break. Suits self-directed people who like to design their own experiments.",
+      "details": "Two roles. The red-teamer measures how much cheaper it gets to evade the monitors as an attacker gets more access, from the flag-or-pass decision up to full white-box access.\nThe evaluator tests whether the monitors are fit for deployment: new settings, stable thresholds, and fewer false alarms.\nServing and activation tooling is in place, so the work centres on experimental design.\nCode: github.com/Jazhyc/gleipnir",
+      "tags": [
+        "Evaluations",
+        "Security and Privacy"
+      ],
+      "website": "Linkedin - https://www.linkedin.com/in/jeremias-lino-ferrao/, Website - jlferrao.com"
+    },
+    {
+      "id": "reckAYgxwxo84KtNC",
+      "name": "Interactive AI safety session for university classes",
+      "status": "Project Completed",
+      "description": "An interactive guest session on AI safety for students, first given in an AI class at VU Amsterdam in November 2026. It covers sycophancy, jailbreaks, persuasion and how organisations like METR measure what AI systems can do. The format can be given again for other classes.",
+      "tags": [
+        "Societal Impact",
+        "Evaluations"
+      ]
+    },
+    {
+      "id": "recreyD5JASYjvmvB",
+      "name": "ICML 2027 position paper (SAIN Groningen)",
+      "status": "Project In-Progress",
+      "description": "A team from the SAIN Groningen chapter is writing a position paper for ICML 2027, the International Conference on Machine Learning. A first rough draft was planned for the end of November 2026.",
+      "tags": [
+        "Team Project"
+      ]
+    },
+    {
+      "id": "rec5sBoCIQBQLV2uR",
+      "name": "Can physics verify AI compute?",
+      "status": "Project In-Progress",
+      "description": "An advisory research internship at the University of Groningen on whether physical measurements could help verify how much computing power is used to train or run AI systems, something international agreements on AI would need. Starts in January 2027.",
+      "tags": [
+        "Governance and Policy"
+      ]
+    },
+    {
+      "id": "recNSIWbYeKAjTjBj",
+      "name": "AI Radiology (Utrecht incubation)",
+      "status": "",
+      "description": "An incubation team in Utrecht developing their challenge work on risk assessment, safety and governance of AI in medical imaging towards a publication.",
+      "tags": [
+        "Team Project"
+      ]
+    },
+    {
+      "id": "reciuGFbQmsBsivBC",
+      "name": "Multilinguality in LLMs (Utrecht incubation)",
+      "status": "Project In-Progress",
+      "description": "An incubation team in Utrecht studying how multilingual abilities are represented in language models, how benchmarks measure them, and where performance or safeguards differ between languages. They start with a literature review.",
+      "tags": [
+        "Evaluations",
+        "Team Project"
+      ]
+    },
+    {
+      "id": "recjS5pigFtJrMr0i",
+      "name": "Neural Networking (Utrecht incubation)",
+      "status": "Project In-Progress",
+      "description": "An incubation team in Utrecht turning their essay on adapting mechanisms from banking supervision to frontier AI governance into a research paper. They are looking for a mentor with experience in financial supervision or AI regulation.",
+      "tags": [
+        "Governance and Policy",
+        "Team Project"
+      ]
+    },
+    {
+      "id": "recvERkNLb3EyxJdU",
+      "name": "EMPO project (with PIK Potsdam)",
+      "status": "Project In-Progress",
+      "description": "A research project from the earlier SAIN Research Hub, run with researchers at the Potsdam Institute for Climate Impact Research. The team has resubmitted its paper to a conference.",
+      "tags": []
+    },
+    {
+      "id": "recrP9MzgClBKfWqN",
+      "name": "AI and arms control essay for the SAIN Substack",
+      "status": "Project In-Progress",
+      "description": "An essay by William Lippert on AI governance seen through the lens of arms control, getting final revisions and citations before it is published on the SAIN Substack.",
+      "tags": [
+        "Governance and Policy"
+      ]
+    },
+    {
+      "id": "recisQBrSZKX7NUqW",
+      "name": "First reviewed post on the SAIN Substack",
+      "status": "Project Completed",
+      "description": "The first post on the SAIN Substack to go through the Project Hub's review process, a small project anyone can start with.",
+      "tags": []
+    },
+    {
+      "id": "recZDF2rj8eU4mxyY",
+      "name": "Women for AI Safety (W4AIS)",
+      "status": "Project Accepted",
+      "description": "A new SAIN initiative that brings together women working on, or moving into, AI safety and AI governance in the Netherlands: to meet, share work, and find collaborators and mentors. A blog is part of the plan. Join from the start and help shape what it becomes.",
+      "details": "Open to anyone who wants to take part or help organise, whatever your background.\nApply through the Project Hub and mention W4AIS.",
+      "tags": [
+        "Societal Impact"
+      ]
+    },
+    {
+      "id": "recz9LYj0dBs3KEh6",
+      "name": "AI safety and the Netherlands, an event for civil servants",
+      "status": "Project In-Progress",
+      "description": "An event in The Hague for civil servants about AI safety and what it means for the Netherlands. Planned for late January or early February 2027.",
+      "tags": [
+        "Governance and Policy"
+      ]
+    },
+    {
+      "id": "recngHHq9PR5P1KMl",
+      "name": "Advanced AI governance course in The Hague",
+      "status": "Project In-Progress",
+      "description": "An advanced AI governance course for the first SAIN circle in The Hague, aimed at policy professionals. The format is being finalised.",
+      "tags": [
+        "Governance and Policy"
+      ]
+    },
+    {
+      "id": "recjwf6lzEM4qQUx7",
+      "name": "AI safety advice for the AI Cup 2027",
+      "status": "Project In-Progress",
+      "description": "SAIN supports the AI Cup 2027 challenge with an AI safety advisor, and may add a small team that works on the challenge alongside.",
+      "tags": []
+    },
+    {
+      "id": "rec7W1cuTCSzJP2NR",
+      "name": "SAIN Connect, a matching app for SAIN members",
+      "status": "Project In-Progress",
+      "description": "A small app that matches SAIN members for coffee chats and mentoring, so people new to AI safety find someone to talk to. Being tested within SAIN.",
+      "tags": []
+    },
+    {
+      "id": "recqOjWui0ZM1QV10",
+      "name": "Amsterdam West AI safety reading club",
+      "status": "Project Accepted",
+      "description": "A reading club in Amsterdam West: everyone reads the same AI safety paper or chapter beforehand, and then we discuss it together. Open to anyone, no technical background needed. The first session is being planned.",
+      "details": "Apply through the Project Hub and mention the reading club.",
+      "tags": []
     }
   ]
 }
