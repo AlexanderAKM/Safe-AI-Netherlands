@@ -484,6 +484,91 @@
   transform: translateY(16px);
 }
 
+/* The Project Hub hero drawing plays its own story once on arrival: the
+   observations land, the line is fitted through them (navy, then orange), the
+   two pages are pinned, the line repeats on the paper, and the question marks
+   fade as the question is answered. Pure CSS, so it needs no script; `both`
+   lands every part on its end state under reduced motion. */
+.fit-dot {
+  animation: fit-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.fit-line {
+  stroke-dasharray: 1;
+  animation: fit-draw 0.8s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.fit-line-navy { animation-delay: 1.05s; }
+.fit-line-orange { animation-delay: 1.8s; }
+.fit-line-mini {
+  animation-duration: 0.6s;
+  animation-delay: 3.05s;
+}
+.fit-arrive {
+  animation: fit-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) 2.5s both;
+}
+.fit-page {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: fit-pin 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.fit-page-brief { animation-delay: 2.55s; }
+.fit-page-paper { animation-delay: 2.7s; }
+.fit-pointer {
+  animation: fit-appear 0.5s ease-out 1.5s both;
+}
+.fit-questions {
+  animation: fit-answered 0.9s ease-out 3.3s both;
+}
+@keyframes fit-appear {
+  from { opacity: 0; }
+}
+@keyframes fit-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes fit-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+@keyframes fit-answered {
+  to { opacity: 0.35; }
+}
+
+/* The course-to-career path on /research. The steps rise one after another
+   and the "you" marker walks from the course onto the project. Armed by
+   ProjectPath only while it is still below the fold, like Reveal, so the
+   prerendered figure is the finished one. */
+.project-path-you {
+  bottom: 64%;
+  left: 50%;
+}
+.project-path[data-state="armed"] .project-path-step {
+  clip-path: inset(100% 0 0 0);
+}
+.project-path[data-state="armed"] .project-path-you {
+  opacity: 0;
+}
+.project-path[data-state="in"] .project-path-step {
+  animation: project-path-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+.project-path[data-state="in"] .project-path-you {
+  animation: project-path-walk 1.3s cubic-bezier(0.45, 0, 0.2, 1) 0.75s both;
+}
+@keyframes project-path-rise {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes project-path-walk {
+  0% { opacity: 0; bottom: 38%; left: 16.666%; }
+  14% { opacity: 1; bottom: 38%; left: 16.666%; }
+  48% { bottom: 38%; left: 33.333%; }
+  72% { bottom: 64%; left: 33.333%; }
+  100% { opacity: 1; bottom: 64%; left: 50%; }
+}
+
 /* The founding rings on the /new-chapters map draw in once on arrival, from
    their own centre, after the hero has risen. Pure CSS like the hero, with
    `both` so reduced motion lands them on their end state. */

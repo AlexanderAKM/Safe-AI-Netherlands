@@ -7,20 +7,32 @@ import { useTranslations } from "next-intl";
  * Hub actually does to a question. On the left, a scatter of observations and
  * two open question marks: the raw state of a research problem, where the
  * reader arrives. In the middle of the plot a single line is fitted through the
- * scatter, and it is fitted by two people, one seated and working, one standing
- * beside them with a hand up at the plot. That second figure is the supervisor,
- * which is the page's whole argument in one gesture: the line is not drawn by
- * the beginner alone.
+ * scatter, and it is fitted by three people: one seated and working, one
+ * standing beside them with a hand up at the plot, and one with a badge and a
+ * clipboard. The second is the supervisor and the third is SAIN's projects
+ * team, which is the page's whole argument in one picture: the line is not
+ * drawn by the beginner alone.
  *
  * The fitted line turns orange where it rises clear of the scatter and runs off
- * the plot onto a pinned page, whose one figure carries the same line in
- * miniature. A finding becomes a page somebody else can read. Orange is spent
- * on exactly that: the part of the trajectory the work is responsible for, and
+ * the plot onto two pinned pages: a paper whose one figure carries the same
+ * line in miniature, and a brief behind it, since not every finding is a
+ * paper. A finding becomes a page somebody else can read. Orange is spent on
+ * exactly that: the part of the trajectory the work is responsible for, and
  * its echo in print.
+ *
+ * It plays once on arrival (see the fit-* rules in globals.css): the dots
+ * land, the line is fitted, the pages are pinned, and the question marks fade.
  *
  * Navy linework on white, in the house stroke. No robots, no brains, no
  * network of dots.
  */
+/* The observations, in the order they land. */
+const dots: [number, number][] = [
+  [105, 358], [120, 378], [141, 333], [153, 353], [173, 339], [187, 310],
+  [201, 319], [215, 287], [229, 302], [247, 293], [259, 267], [273, 281],
+  [291, 247], [303, 263], [319, 229], [333, 245], [351, 214], [365, 228],
+];
+
 export default function FittingTheCurve() {
   const t = useTranslations("projectHub.hero");
   return (
@@ -42,41 +54,38 @@ export default function FittingTheCurve() {
         />
       </g>
 
-      {/* The raw question: two open question marks over the empty half of the plot. */}
-      <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity=".3">
-        <path d="M116 106 Q116 88 133 89 Q149 90 148 103 Q147 115 134 121 L134 131" />
-        <path d="M196 84 Q196 71 208 71 Q220 72 219 81 Q218 90 208 94 L208 101" />
-      </g>
-      <g fill="#021C4D" opacity=".3">
-        <circle cx="134" cy="140" r="2.6" />
-        <circle cx="208" cy="109" r="2.1" />
+      {/* The raw question: two open question marks over the empty half of the
+          plot. They fade once the line is fitted. */}
+      <g className="fit-questions">
+        <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity=".3">
+          <path d="M116 106 Q116 88 133 89 Q149 90 148 103 Q147 115 134 121 L134 131" />
+          <path d="M196 84 Q196 71 208 71 Q220 72 219 81 Q218 90 208 94 L208 101" />
+        </g>
+        <g fill="#021C4D" opacity=".3">
+          <circle cx="134" cy="140" r="2.6" />
+          <circle cx="208" cy="109" r="2.1" />
+        </g>
       </g>
 
       {/* The observations. */}
       <g fill="#021C4D" opacity=".55">
-        <circle cx="105" cy="358" r="3.2" />
-        <circle cx="120" cy="378" r="3.2" />
-        <circle cx="141" cy="333" r="3.2" />
-        <circle cx="153" cy="353" r="3.2" />
-        <circle cx="173" cy="339" r="3.2" />
-        <circle cx="187" cy="310" r="3.2" />
-        <circle cx="201" cy="319" r="3.2" />
-        <circle cx="215" cy="287" r="3.2" />
-        <circle cx="229" cy="302" r="3.2" />
-        <circle cx="247" cy="293" r="3.2" />
-        <circle cx="259" cy="267" r="3.2" />
-        <circle cx="273" cy="281" r="3.2" />
-        <circle cx="291" cy="247" r="3.2" />
-        <circle cx="303" cy="263" r="3.2" />
-        <circle cx="319" cy="229" r="3.2" />
-        <circle cx="333" cy="245" r="3.2" />
-        <circle cx="351" cy="214" r="3.2" />
-        <circle cx="365" cy="228" r="3.2" />
+        {dots.map(([cx, cy], i) => (
+          <circle
+            key={`${cx}-${cy}`}
+            cx={cx}
+            cy={cy}
+            r="3.2"
+            className="fit-dot"
+            style={{ animationDelay: `${(0.15 + i * 0.045).toFixed(3)}s` }}
+          />
+        ))}
       </g>
 
       {/* The fit. Navy while it is still inside the scatter. */}
       <path
         d="M100 366 C 158 342, 232 302, 302 258"
+        pathLength={1}
+        className="fit-line fit-line-navy"
         stroke="#021C4D"
         strokeWidth="2.4"
         strokeLinecap="round"
@@ -85,38 +94,55 @@ export default function FittingTheCurve() {
           onto the page. */}
       <path
         d="M302 258 C 350 228, 388 196, 412 158 C 442 112, 486 100, 528 108"
+        pathLength={1}
+        className="fit-line fit-line-orange"
         stroke="#FF6025"
         strokeWidth="2.6"
         strokeLinecap="round"
       />
 
-      {/* The printed page, pinned. */}
-      <g transform="rotate(-3 612 128)">
-        <rect x="534" y="48" width="156" height="162" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
-        <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
-          <path d="M552 74 L666 74 M552 86 L628 86 M552 188 L648 188 M552 197 L604 197" />
+      {/* The brief, pinned behind the paper: a title rule and a short list. */}
+      <g className="fit-page fit-page-brief">
+        <g transform="rotate(6 648 96)">
+          <rect x="598" y="26" width="112" height="140" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
+          <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
+            <path d="M612 46 L668 46 M676 62 L696 62 M676 74 L696 74 M676 86 L692 86" />
+          </g>
+          <circle cx="654" cy="26" r="5" fill="#021C4D" />
         </g>
-        <rect x="552" y="102" width="116" height="66" fill="#021C4D" fillOpacity=".05" stroke="#021C4D" strokeWidth="1.4" opacity=".55" />
-        <path
-          d="M560 158 C 582 152, 600 138, 616 124 C 630 112, 646 110, 660 108"
-          stroke="#FF6025"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <g fill="#021C4D" opacity=".45">
-          <circle cx="572" cy="152" r="1.8" />
-          <circle cx="594" cy="141" r="1.8" />
-          <circle cx="622" cy="123" r="1.8" />
-          <circle cx="644" cy="112" r="1.8" />
+      </g>
+
+      {/* The printed paper, pinned in front. */}
+      <g className="fit-page fit-page-paper">
+        <g transform="rotate(-3 612 128)">
+          <rect x="534" y="48" width="156" height="162" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
+          <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
+            <path d="M552 74 L666 74 M552 86 L628 86 M552 188 L648 188 M552 197 L604 197" />
+          </g>
+          <rect x="552" y="102" width="116" height="66" fill="#021C4D" fillOpacity=".05" stroke="#021C4D" strokeWidth="1.4" opacity=".55" />
+          <path
+            d="M560 158 C 582 152, 600 138, 616 124 C 630 112, 646 110, 660 108"
+            pathLength={1}
+            className="fit-line fit-line-mini"
+            stroke="#FF6025"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <g fill="#021C4D" opacity=".45">
+            <circle cx="572" cy="152" r="1.8" />
+            <circle cx="594" cy="141" r="1.8" />
+            <circle cx="622" cy="123" r="1.8" />
+            <circle cx="644" cy="112" r="1.8" />
+          </g>
+          <circle cx="612" cy="48" r="5" fill="#021C4D" />
         </g>
-        <circle cx="612" cy="48" r="5" fill="#021C4D" />
       </g>
 
       {/* Where the line leaves the plot and arrives on the page. */}
-      <circle cx="528" cy="108" r="4.5" fill="#FF6025" />
+      <circle cx="528" cy="108" r="4.5" fill="#FF6025" className="fit-arrive" />
 
-      {/* The two people fitting it. The seated one is working; the standing one
-          has a hand up at the plot. */}
+      {/* The three people fitting it. The seated one is working; the standing
+          one has a hand up at the plot; the third holds a clipboard. */}
       <g stroke="#021C4D" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
         {/* Desk and notebook. */}
         <path d="M486 390 L600 390 M496 390 L494 452 M588 390 L592 452" />
@@ -147,11 +173,26 @@ export default function FittingTheCurve() {
         <ellipse cx="624" cy="302" rx="15" ry="17" fill="#FFFFFF" />
         <path d="M609 300 Q606 279 625 279 Q643 280 640 301 L632 291 Q622 299 609 300 Z" fill="#021C4D" />
         <path d="M625 305 L626 306 M620 314 Q625 317 630 313" strokeWidth="2" />
+
+        {/* The projects team: a lanyard and badge, a clipboard held at the
+            side, keeping the project on track. */}
+        <path d="M671 394 L674 334 Q684 326 694 334 L699 394 Z" fill="#FFFFFF" />
+        <path d="M676 394 L673 452 M695 394 L699 452 M673 452 L661 454 M699 452 L711 454" />
+        <path d="M679 334 L685 354 L690 334" strokeWidth="1.6" opacity=".6" />
+        <rect x="680" y="354" width="10" height="12" fill="#FFFFFF" strokeWidth="1.6" />
+        <path d="M695 342 Q706 360 700 380" />
+        <path d="M675 342 Q664 356 668 372" />
+        <path d="M655 362 L673 358 L678 384 L660 388 Z" fill="#FFFFFF" />
+        <path d="M662 369 L671 367 M663 376 L672 374" strokeWidth="1.6" opacity=".45" />
+        <ellipse cx="684" cy="304" rx="15" ry="17" fill="#FFFFFF" />
+        <path d="M669 318 Q664 281 685 281 Q706 282 700 318 L696 296 Q684 303 672 298 Z" fill="#021C4D" />
+        <path d="M685 307 L686 308 M680 316 Q685 319 690 315" strokeWidth="2" />
       </g>
 
       {/* The gesture's target, drawn faintly so the pointing lands somewhere. */}
       <path
         d="M552 276 L436 160"
+        className="fit-pointer"
         stroke="#021C4D"
         strokeWidth="1.4"
         strokeDasharray="5 7"
