@@ -102,6 +102,7 @@
     "body": "Elk afgerond project komt hier terecht, in welke vorm ook: een paper, een beleidsnotitie, een tool of een post. Werk uit deze community is geaccepteerd op workshops van NeurIPS en ICLR, en daar komen de meeste eerste bijdragen in dit vakgebied terecht.",
     "featured": "Uitgelichte papers",
     "everything": "Alles wat tot nu toe is gepubliceerd",
+    "count": "{count, plural, one {# publicatie} other {# publicaties}}",
     "allPublications": "Alle publicaties uit de SAIN-community"
   },
   "start": {
@@ -126,6 +127,8 @@
       "media": "Schrijven en media"
     },
     "pickOne": "Kies er een voor me",
+    "showList": "Bekijk {count, plural, one {de ene manier} other {alle # manieren}} om in te stappen",
+    "hideList": "Verberg de lijst",
     "groups": {
       "evening": {
         "name": "Een avond",

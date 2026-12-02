@@ -21,6 +21,11 @@ import { Link } from "@/i18n/navigation";
    the visible rows, slowing down like a wheel, and opens the one it lands on;
    under reduced motion it opens a random row straight away.
 
+   The rows are folded under the tabs at first, so the page does not open on
+   a list of 26: the house disclosure row (a hairline, a caret that turns)
+   unfolds them, and so does choosing a tab or "Pick one for me", since both
+   ask to see the list.
+
    Its words are projectHub.menu; the page wraps it in <ClientMessages>. */
 
 const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
@@ -33,6 +38,7 @@ export default function ProjectMenu() {
   const [kind, setKind] = useState<MenuKind | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
+  const [listOpen, setListOpen] = useState(false);
   const spinning = useRef(false);
   const rows = useRef(new Map<string, HTMLButtonElement>());
 
@@ -41,15 +47,20 @@ export default function ProjectMenu() {
   function pickOne() {
     if (spinning.current || visible.length === 0) return;
     const target = Math.floor(Math.random() * visible.length);
+    setListOpen(true);
 
+    /* The row is focused a frame later, once an unfolded list has rendered:
+       nothing inside a closed <details> can take focus. */
     const land = () => {
       spinning.current = false;
       const item = visible[target];
       setLit(null);
       setOpen(item.id);
-      const row = rows.current.get(item.id);
-      row?.focus({ preventScroll: true });
-      row?.scrollIntoView({ block: "center", behavior: "smooth" });
+      requestAnimationFrame(() => {
+        const row = rows.current.get(item.id);
+        row?.focus({ preventScroll: true });
+        row?.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -87,6 +98,7 @@ export default function ProjectMenu() {
         onClick={() => {
           setKind(value);
           setOpen(null);
+          setListOpen(true);
         }}
         className={`min-h-[44px] cursor-pointer border-b-[3px] px-1 pt-1 text-label transition-colors duration-200 ${ease} ${
           pressed
@@ -194,25 +206,42 @@ export default function ProjectMenu() {
         </button>
       </div>
 
-      <div className="gap-x-16 lg:columns-2">
-        {menuGroups.map((group) => {
-          const inGroup = visible.filter((item) => item.group === group);
-          if (inGroup.length === 0) return null;
-          return (
-            <section key={group} aria-labelledby={`menu-group-${group}`} className="break-inside-avoid pt-9">
-              <h4 id={`menu-group-${group}`} className="font-serif text-title text-navy">
-                {t(`groups.${group}.name`)}
-              </h4>
-              <p className="mt-1 font-serif text-kicker-sm italic text-navy/60">{t(`groups.${group}.line`)}</p>
-              <ul role="list" className="mt-4 border-b border-navy/10">
-                {inGroup.map(row)}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      <details
+        open={listOpen}
+        onToggle={(event) => setListOpen(event.currentTarget.open)}
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-6 border-b border-navy/10 py-4 [&::-webkit-details-marker]:hidden">
+          <span className="text-label text-navy">
+            {listOpen ? t("hideList") : t("showList", { count: visible.length })}
+          </span>
+          <CaretDownIcon
+            size={14}
+            weight="bold"
+            aria-hidden="true"
+            className={`shrink-0 text-navy/50 transition-transform duration-300 ${listOpen ? "rotate-180" : ""}`}
+          />
+        </summary>
 
-      <p className="mt-8 max-w-[720px] text-footnote leading-5 text-navy/65">{t("legend")}</p>
+        <div className="gap-x-16 lg:columns-2">
+          {menuGroups.map((group) => {
+            const inGroup = visible.filter((item) => item.group === group);
+            if (inGroup.length === 0) return null;
+            return (
+              <section key={group} aria-labelledby={`menu-group-${group}`} className="break-inside-avoid pt-9">
+                <h4 id={`menu-group-${group}`} className="font-serif text-title text-navy">
+                  {t(`groups.${group}.name`)}
+                </h4>
+                <p className="mt-1 font-serif text-kicker-sm italic text-navy/60">{t(`groups.${group}.line`)}</p>
+                <ul role="list" className="mt-4 border-b border-navy/10">
+                  {inGroup.map(row)}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+
+        <p className="mt-8 max-w-[720px] text-footnote leading-5 text-navy/65">{t("legend")}</p>
+      </details>
     </div>
   );
 }

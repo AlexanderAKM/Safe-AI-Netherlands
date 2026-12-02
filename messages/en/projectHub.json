@@ -102,6 +102,7 @@
     "body": "Every finished project ends up here, whatever its form: a paper, a policy brief, a tool, or a post. Work from this community has been accepted at workshops at NeurIPS and ICLR, which is where most first contributions in this field land.",
     "featured": "Featured papers",
     "everything": "Everything published so far",
+    "count": "{count, plural, one {# publication} other {# publications}}",
     "allPublications": "All publications from the SAIN community"
   },
   "start": {
@@ -126,6 +127,8 @@
       "media": "Writing and media"
     },
     "pickOne": "Pick one for me",
+    "showList": "See {count, plural, one {the one way in} other {all # ways in}}",
+    "hideList": "Hide the list",
     "groups": {
       "evening": {
         "name": "An evening",

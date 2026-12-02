@@ -6,7 +6,7 @@ import { localeAlternates } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight, BookOpen, CaretDown } from "@phosphor-icons/react/dist/ssr";
 
 import Reveal from "@/components/landing/Reveal";
 import FittingTheCurve from "@/components/research/FittingTheCurve";
@@ -26,6 +26,7 @@ import {
   SUPERVISOR_INTEREST_FORM_URL,
 } from "@/data/research";
 import FormLanguageNote from "@/components/FormLanguageNote";
+import OpenOnHash from "@/components/OpenOnHash";
 
 export async function generateMetadata({
   params,
@@ -82,10 +83,12 @@ function InverseLink({ href, children, external = false }: {
   );
 }
 
-/* One step of the spine. The numeral is the page's own serif at the heading's
-   size, so its baseline lands on the title's without a nudge, and a 1px white
-   spine carries the eye from one step to the next. Same device as the landing's
-   research band, because it is the same journey told at length. */
+/* One step of the process, folded: the numeral and the title are the row,
+   and the step opens beneath them, so the band reads as three steps before it
+   is read as three sections. The numeral is the page's own serif at the
+   heading's size, so its baseline lands on the title's without a nudge. The
+   row is the house disclosure from the careers pages (a hairline, a caret that
+   turns), set on navy. */
 function Step({ step, id, title, children }: {
   step: string;
   id: string;
@@ -93,19 +96,22 @@ function Step({ step, id, title, children }: {
   children: ReactNode;
 }) {
   return (
-    <li
-      id={id}
-      className="relative scroll-mt-36 pb-12 before:absolute before:bottom-0 before:left-[19px] before:top-11 before:w-px before:bg-white/[0.08] last:pb-0 last:before:hidden md:pb-16"
-    >
-      <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-4">
-        <span aria-hidden="true" className="font-serif text-heading-sm tabular-nums text-white/40">
-          {step}
-        </span>
-        <div className="min-w-0">
+    <li className="border-t border-white/10 last:border-b">
+      <details id={id} className="group scroll-mt-36">
+        <summary className="grid cursor-pointer list-none grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-x-4 py-6 md:py-7 [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="font-serif text-heading-sm tabular-nums text-white/40">
+            {step}
+          </span>
           <h3 className="font-serif text-heading-sm">{title}</h3>
-          {children}
-        </div>
-      </div>
+          <CaretDown
+            size={14}
+            weight="bold"
+            aria-hidden="true"
+            className="self-center text-white/50 transition-transform duration-300 group-open:rotate-180"
+          />
+        </summary>
+        <div className="pb-10 pl-14 md:pb-12">{children}</div>
+      </details>
     </li>
   );
 }
@@ -121,6 +127,9 @@ export default function ResearchPage({
   const tA11y = useTranslations("common.a11y");
   return (
     <>
+      {/* The landing and the handbook link to #publications, which is folded. */}
+      <OpenOnHash />
+
       {/* Hero. The claim on the left, the argument of the page drawn on the
           right: a scatter, three people fitting a line through it, and the line
           leaving the plot as two pinned pages. White fades into paper in the last
@@ -323,9 +332,9 @@ export default function ResearchPage({
       </section>
 
       {/* The hall of fame: the page's proof, in its own band. The three
-          featured papers as cards, then the full record as chips. Navy, like
-          the landing's research band, so a paper met there looks the same
-          here. */}
+          featured papers as cards, then the full record as chips, folded.
+          Navy, like the landing's research band, so a paper met there looks
+          the same here. */}
       <section id="hall-of-fame" aria-labelledby="hall-of-fame-heading" className="scroll-mt-36 bg-navy text-white">
         <div className="shell band-research">
           <Reveal className="max-w-[760px]">
@@ -339,67 +348,82 @@ export default function ResearchPage({
             <h3 className="mt-10 font-serif text-kicker italic text-white/60">{t("hallOfFame.featured")}</h3>
             <FeaturedPublications />
 
-            <h3 className="mt-12 font-serif text-kicker italic text-white/60">{t("hallOfFame.everything")}</h3>
-          {/* The full record. The landing and the handbook both deep-link
-              to #publications, so the id belongs on the list itself.
-              Venues and titles are the papers' own, in English. */}
-          <ul
-            role="list"
-            id="publications"
-            aria-label={t("hallOfFame.allPublications")}
-            className="research-publications mt-6 grid scroll-mt-36 gap-3 sm:grid-cols-2 xl:grid-cols-3"
-          >
-            {publications.map((paper) => {
-              /* Hosted papers open in the reader on this site; any
-                 paper without a PDF here still goes to its source. */
-              const chip = (
-                <>
-                  <span lang="en" className="w-[118px] shrink-0 font-sans text-footnote font-medium text-orange md:w-[136px]">
-                    {paper.venueShort}
-                  </span>
-                  <span className="min-w-0 font-serif text-kicker-sm text-white">
-                    <span lang="en">{paper.chipTitle}</span>
-                    {paper.reader ? (
-                      <ArrowRight
-                        size={14}
-                        weight="regular"
-                        aria-hidden="true"
-                        className="ml-1 inline-block shrink-0 align-[-2px] text-white/70"
-                      />
-                    ) : (
-                      <>
-                        <ArrowUpRight
-                          size={14}
-                          weight="regular"
-                          aria-hidden="true"
-                          className="ml-1 inline-block shrink-0 align-[-2px] text-white/70"
-                        />
-                        <span className="sr-only"> {tA11y("opensInNewTab")}</span>
-                      </>
-                    )}
-                  </span>
-                </>
-              );
-              return (
-                <li key={paper.link} className="flex">
-                  {paper.reader ? (
-                    <Link href={paperHref(paper)} className="pub-chip w-full">
-                      {chip}
-                    </Link>
-                  ) : (
-                    <a
-                      href={paper.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pub-chip w-full"
-                    >
-                      {chip}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+            {/* The full record, folded under the featured three so the band
+                stays one screen of proof. The landing and the handbook both
+                deep-link to #publications, so the id belongs on the list
+                itself, and <OpenOnHash> opens the fold when they do. Venues
+                and titles are the papers' own, in English. */}
+            <details className="group mt-12 border-y border-white/15">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                <h3 className="font-serif text-kicker italic text-white/60">{t("hallOfFame.everything")}</h3>
+                <span className="flex shrink-0 items-center gap-3 font-sans text-footnote text-white/60">
+                  {t("hallOfFame.count", { count: publications.length })}
+                  <CaretDown
+                    size={14}
+                    weight="bold"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-open:rotate-180"
+                  />
+                </span>
+              </summary>
+              <ul
+                role="list"
+                id="publications"
+                aria-label={t("hallOfFame.allPublications")}
+                className="research-publications mt-1 grid scroll-mt-36 gap-3 pb-8 sm:grid-cols-2 xl:grid-cols-3"
+              >
+                {publications.map((paper) => {
+                  /* Hosted papers open in the reader on this site; any
+                     paper without a PDF here still goes to its source. */
+                  const chip = (
+                    <>
+                      <span lang="en" className="w-[118px] shrink-0 font-sans text-footnote font-medium text-orange md:w-[136px]">
+                        {paper.venueShort}
+                      </span>
+                      <span className="min-w-0 font-serif text-kicker-sm text-white">
+                        <span lang="en">{paper.chipTitle}</span>
+                        {paper.reader ? (
+                          <ArrowRight
+                            size={14}
+                            weight="regular"
+                            aria-hidden="true"
+                            className="ml-1 inline-block shrink-0 align-[-2px] text-white/70"
+                          />
+                        ) : (
+                          <>
+                            <ArrowUpRight
+                              size={14}
+                              weight="regular"
+                              aria-hidden="true"
+                              className="ml-1 inline-block shrink-0 align-[-2px] text-white/70"
+                            />
+                            <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+                          </>
+                        )}
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={paper.link} className="flex">
+                      {paper.reader ? (
+                        <Link href={paperHref(paper)} className="pub-chip w-full">
+                          {chip}
+                        </Link>
+                      ) : (
+                        <a
+                          href={paper.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pub-chip w-full"
+                        >
+                          {chip}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
           </Reveal>
         </div>
       </section>
@@ -453,8 +477,9 @@ export default function ResearchPage({
       </section>
 
       {/* The process: the same three steps every project takes, set on navy
-          as the page's explanation after the menu. Its last step points back
-          up to the hall of fame, where the papers themselves are. */}
+          as the page's explanation after the menu, each step folded to its
+          title. Its last step points back up to the hall of fame, where the
+          papers themselves are. */}
       <section id="process" aria-labelledby="process-heading" className="scroll-mt-36 bg-navy text-white">
         <div className="shell band-research">
           <Reveal className="max-w-[760px]">
@@ -467,9 +492,9 @@ export default function ResearchPage({
           </Reveal>
 
           <Reveal delay={0.05}>
-          <ol role="list" aria-label={t("process.stepsLabel")} className="mt-12 md:mt-16">
+          <ol role="list" aria-label={t("process.stepsLabel")} className="mt-10 md:mt-12">
             <Step step="01" id="choose" title={t("process.choose.title")}>
-              <p className="mt-5 max-w-[760px] text-body text-white/75">
+              <p className="max-w-[760px] text-body text-white/75">
                 {t("process.choose.intro")}
               </p>
 
@@ -503,7 +528,7 @@ export default function ResearchPage({
             </Step>
 
             <Step step="02" id="support" title={t("process.support.title")}>
-              <div className="mt-5 flex max-w-[760px] flex-col gap-4">
+              <div className="flex max-w-[760px] flex-col gap-4">
                 <p className="text-body text-white/75">
                   {t("process.support.apply")}
                 </p>
@@ -521,7 +546,7 @@ export default function ResearchPage({
             </Step>
 
             <Step step="03" id="publish" title={t("process.publish.title")}>
-              <div className="mt-5 flex max-w-[760px] flex-col gap-4">
+              <div className="flex max-w-[760px] flex-col gap-4">
                 <p className="text-body text-white/75">
                   {t("process.publish.complete")}
                 </p>
