@@ -21,7 +21,7 @@ import { useTranslations } from "next-intl";
  * its echo in print.
  *
  * It plays once on arrival (see the fit-* rules in globals.css): the dots
- * land, the line is fitted, the pages are pinned, and the question marks fade.
+ * land, the line is fitted, and the pages are pinned.
  *
  * Navy linework on white, in the house stroke. No robots, no brains, no
  * network of dots.
@@ -54,17 +54,14 @@ export default function FittingTheCurve() {
         />
       </g>
 
-      {/* The raw question: two open question marks over the empty half of the
-          plot. They fade once the line is fitted. */}
-      <g className="fit-questions">
-        <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity=".3">
-          <path d="M116 106 Q116 88 133 89 Q149 90 148 103 Q147 115 134 121 L134 131" />
-          <path d="M196 84 Q196 71 208 71 Q220 72 219 81 Q218 90 208 94 L208 101" />
-        </g>
-        <g fill="#021C4D" opacity=".3">
-          <circle cx="134" cy="140" r="2.6" />
-          <circle cx="208" cy="109" r="2.1" />
-        </g>
+      {/* The raw question: two open question marks over the empty half of the plot. */}
+      <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity=".3">
+        <path d="M116 106 Q116 88 133 89 Q149 90 148 103 Q147 115 134 121 L134 131" />
+        <path d="M196 84 Q196 71 208 71 Q220 72 219 81 Q218 90 208 94 L208 101" />
+      </g>
+      <g fill="#021C4D" opacity=".3">
+        <circle cx="134" cy="140" r="2.6" />
+        <circle cx="208" cy="109" r="2.1" />
       </g>
 
       {/* The observations. */}

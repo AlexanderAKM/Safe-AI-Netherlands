@@ -486,8 +486,7 @@
 
 /* The Project Hub hero drawing plays its own story once on arrival: the
    observations land, the line is fitted through them (navy, then orange), the
-   two pages are pinned, the line repeats on the paper, and the question marks
-   fade as the question is answered. Pure CSS, so it needs no script; `both`
+   two pages are pinned, and the line repeats on the paper. Pure CSS, so it needs no script; `both`
    lands every part on its end state under reduced motion. */
 .fit-dot {
   animation: fit-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -515,9 +514,6 @@
 .fit-pointer {
   animation: fit-appear 0.5s ease-out 1.5s both;
 }
-.fit-questions {
-  animation: fit-answered 0.9s ease-out 3.3s both;
-}
 @keyframes fit-appear {
   from { opacity: 0; }
 }
@@ -531,9 +527,6 @@
     opacity: 0;
     transform: translateY(-10px) rotate(-4deg);
   }
-}
-@keyframes fit-answered {
-  to { opacity: 0.35; }
 }
 
 /* The course-to-career path on /research. The steps rise one after another
