@@ -45,7 +45,9 @@ export default function ApplyForm({ linkClass }: { linkClass: string }) {
       {project && (
         <div className="mb-6">
           <p lang="en" className="font-serif text-title text-navy">{project.title}</p>
-          {project.supervisor && <p className="mt-1 text-caption text-navy/65">{project.supervisor}</p>}
+          {project.supervisors.length > 0 && (
+            <p className="mt-1 text-caption text-navy/65">{formatList(project.supervisors, locale)}</p>
+          )}
           {/* Whose students may apply, in orange as on the project cards. */}
           {project.universities.length > 0 && (
             <p className="mt-2 text-caption font-medium leading-[18px] text-orange-ink">

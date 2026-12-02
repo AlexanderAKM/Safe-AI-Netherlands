@@ -401,6 +401,17 @@ export const supervisors: Supervisor[] = [
     image: "/photos/supervisors/William_Lippert-800.jpg",
     imageSmall: "/photos/supervisors/William_Lippert-312.jpg",
   },
+  /* Joined December 2026. She co-supervises Filip's project on AI
+     narratives and is open to proposals of her own; position from her SAIN
+     agenda, which anyone with the link can read. */
+  {
+    name: "Gabriella Bollici",
+    position: "PhD candidate, Vrije Universiteit Amsterdam",
+    positionShort: "PhD candidate, VU Amsterdam",
+    image: "/photos/supervisors/Gabriella_Bollici-800.jpg",
+    imageSmall: "/photos/supervisors/Gabriella_Bollici-312.jpg",
+    agenda: "https://docs.google.com/document/d/1pRHCbX31F2Qwf4B6myZ_Wu2Wna3LVc1K6bb_-tXM-Cw/edit",
+  },
 ];
 
 /* Taking students first (open or limited), then those to be confirmed, then
@@ -431,16 +442,20 @@ const nameKey = (name: string) =>
     .trim()
     .toLowerCase();
 
-const agendas = new Map(
-  supervisors.flatMap((person) => (person.agenda ? [[nameKey(person.name), person.agenda] as const] : [])),
-);
+const byName = new Map(supervisors.map((person) => [nameKey(person.name), person] as const));
+
+/** The supervisor by this name, if they are listed here. The tracker
+    (src/data/tracker.ts) only knows a supervisor by the name in front of a
+    project's title, so this is how its cards find their portrait and
+    agenda. */
+export function supervisorOf(name?: string) {
+  return name ? byName.get(nameKey(name)) : undefined;
+}
 
 /** The research agenda of the supervisor by this name, if they are listed
-    here and have one. The tracker (src/data/tracker.ts) only knows a
-    supervisor by the name in front of a project's title, so this is how its
-    cards find the agenda to link to. */
+    here and have one. */
 export function agendaOf(name?: string) {
-  return name ? agendas.get(nameKey(name)) : undefined;
+  return supervisorOf(name)?.agenda;
 }
 
 /** Full or not yet confirmed: their portrait is greyed out. */

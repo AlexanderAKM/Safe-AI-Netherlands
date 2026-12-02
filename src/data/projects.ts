@@ -547,7 +547,9 @@ export function projectHubStats() {
   const open = projects.filter(isOpenProject);
   return {
     openProjects: open.length,
-    supervisors: new Set(open.map((project) => project.supervisor.name)).size,
+    /* Everyone in the supervisor list the fact links to, as with the
+       tracker (src/components/research/HeroFacts.tsx). */
+    supervisors: supervisors.length,
     publications: publications.length,
   };
 }
