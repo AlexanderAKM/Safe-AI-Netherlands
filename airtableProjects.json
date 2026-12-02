@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T23:39:01.342Z",
+  "updatedAt": "2026-12-02T11:16:21.864Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -433,6 +433,15 @@
       "description": "A reading club in Amsterdam West: everyone reads the same AI safety paper or chapter beforehand, and then we discuss it together. Open to anyone, no technical background needed. The first session is being planned.",
       "details": "Apply through the Project Hub and mention the reading club.",
       "tags": []
+    },
+    {
+      "id": "recmp9pvAKl52h5sn",
+      "name": "Co-written Substack piece on AI governance (William Lippert)",
+      "status": "",
+      "description": "A piece on AI governance co-written by William Lippert and a VU master's student, for the SAIN Substack.",
+      "tags": [
+        "Governance and Policy"
+      ]
     }
   ]
 }
