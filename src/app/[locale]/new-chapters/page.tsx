@@ -3,7 +3,6 @@ import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/metadata";
 import { localizePath, type Locale } from "@/i18n/routing";
-import { formatDate } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import {
   ArrowDown,
@@ -35,7 +34,6 @@ import {
   FOUNDING_ROLES,
   INCUBATION_MILESTONES,
   INCUBATION_STOPS,
-  SOFT_DEADLINE,
   buildFoundingApplicationUrl,
   type OfferIcon,
 } from "@/data/newChapters";
@@ -106,7 +104,6 @@ export default function NewChaptersPage({
   setRequestLocale(locale);
   const t = useTranslations("newChapters");
   const tA11y = useTranslations("common.a11y");
-  const deadline = formatDate(SOFT_DEADLINE, locale);
   const steps: TimelineStep[] = FOUNDING_APPLICATION_STEPS.map((step) => ({
     label: t(`apply.steps.${step}.label`),
     detail: t(`apply.steps.${step}.detail`),
@@ -143,7 +140,7 @@ export default function NewChaptersPage({
               <FormLanguageNote className="basis-full" />
             </div>
             <p className="font-sans text-caption text-navy/65">
-              {t("hero.deadline", { date: deadline })}
+              {t("hero.deadline")}
             </p>
           </Reveal>
           <Reveal hero delay={0.08} className="flex min-w-0 justify-center lg:justify-end">
@@ -446,7 +443,7 @@ export default function NewChaptersPage({
               {t("apply.heading")}
             </h2>
             <p className="mt-4 max-w-[760px] font-sans text-body text-navy/74">
-              {t("apply.intro", { date: deadline })}
+              {t("apply.intro")}
             </p>
 
             <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
@@ -504,7 +501,7 @@ export default function NewChaptersPage({
               {t("close.heading")}
             </h2>
             <p className="mt-4 max-w-[560px] font-sans text-body text-white/78">
-              {t("close.body", { date: deadline })}
+              {t("close.body")}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:shrink-0">

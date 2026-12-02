@@ -17,7 +17,7 @@
     "heading": "Start SAIN in Eindhoven, Delft of Den Haag.",
     "intro": "SAIN heeft chapters in Groningen, Amsterdam en Utrecht. Deze winter starten we er nog drie: in Eindhoven, Delft en Den Haag. Elke stad krijgt een startteam van vier mensen: een Chapter Director, een Education Lead, een Events Lead en een Communications Lead. Alle vier de rollen zijn betaald en parttime.",
     "readRoles": "Bekijk de vier rollen",
-    "deadline": "Streefdatum {date}. We bekijken sollicitaties doorlopend, en wie vroeg solliciteert, heeft voorrang."
+    "deadline": "We bekijken sollicitaties doorlopend, en wie vroeg solliciteert, heeft voorrang."
   },
   "map": {
     "title": "De chapters van SAIN in Nederland",
@@ -340,7 +340,7 @@
   },
   "apply": {
     "heading": "Eén formulier, en half december een besluit.",
-    "intro": "We bekijken sollicitaties doorlopend, en wie vroeg solliciteert, heeft voorrang. De streefdatum is {date}.",
+    "intro": "We bekijken sollicitaties doorlopend, en wie vroeg solliciteert, heeft voorrang.",
     "steps": {
       "form": {
         "label": "Sollicitatieformulier",
@@ -379,6 +379,6 @@
   },
   "close": {
     "heading": "Drie nieuwe chapters. Twaalf mensen om ze te starten.",
-    "body": "Solliciteer uiterlijk {date}. We lezen elke week sollicitaties, dus wie vroeg solliciteert, hoort ook vroeg iets."
+    "body": "We bekijken sollicitaties doorlopend, en wie vroeg solliciteert, heeft voorrang."
   }
 }

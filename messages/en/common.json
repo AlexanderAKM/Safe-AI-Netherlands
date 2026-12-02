@@ -36,7 +36,6 @@
     "weAreHiring": "We are hiring",
     "startingTeamsShort": "Paid starting teams wanted in three new cities",
     "startingTeamsLong": "Paid starting teams wanted in Eindhoven, Delft and The Hague",
-    "applyBy": ", apply by {date}",
     "allOpenPositions": "All open positions",
     "seeOpenPositions": "See open positions"
   },
@@ -67,6 +66,7 @@
       "newsletter": "Newsletter",
       "vision": "Vision",
       "theoryOfChange": "Theory of Change",
+      "privacyPolicy": "Privacy Policy",
       "codeOfConduct": "Code of Conduct"
     }
   },

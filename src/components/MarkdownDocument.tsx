@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 
-/* The renderer behind /about/vision, /about/theory-of-change,
+/* The renderer behind /about/vision, /about/theory-of-change, /privacy,
    /about/code-of-conduct and /research/handbook.
 
    These are SAIN documents, so they are set like documents: a serif claim for
@@ -451,19 +451,25 @@ export default function MarkdownDocument({
           );
         }
 
+        /* A table is set like the rest of the document: no filled header, no
+           box, body-size text, hairlines between rows, and the text column's
+           own edges, so it reads as part of the page rather than a widget
+           dropped into it. The first column names the row, so it is the
+           row's header, in navy. On a phone the columns would not fit, so
+           each row becomes a small entry: its name, then each other column
+           under its own label. */
         return (
-          <div
-            key={index}
-            className="mt-7 overflow-x-auto border-t border-navy/14"
-          >
-            <table className="w-full min-w-[540px] border-collapse text-left">
+          <div key={index} className="mt-7">
+            <table className="hidden w-full border-collapse text-left sm:table">
               <thead>
-                <tr className="bg-cream">
-                  {block.headers.map((header) => (
+                <tr className="border-b border-navy/14">
+                  {block.headers.map((header, headerIndex) => (
                     <th
                       key={header}
                       scope="col"
-                      className="border-b border-navy/14 px-4 py-3 align-bottom font-sans text-footnote font-medium text-navy/70"
+                      className={`py-2.5 align-bottom font-sans text-footnote font-medium text-navy/55 ${
+                        headerIndex === 0 ? "pr-5" : "px-5 last:pr-0"
+                      }`}
                     >
                       {renderInline(header, `table-${index}-header-${header}`, english)}
                     </th>
@@ -473,18 +479,71 @@ export default function MarkdownDocument({
               <tbody>
                 {block.rows.map((row, rowIndex) => (
                   <tr key={rowIndex} className="border-b border-navy/10">
-                    {row.map((cell, cellIndex) => (
-                      <td
-                        key={cellIndex}
-                        className="px-4 py-3 align-top font-sans text-caption leading-[21px] text-navy/78"
-                      >
-                        {renderInline(cell, `table-${index}-${rowIndex}-${cellIndex}`, english)}
-                      </td>
-                    ))}
+                    {row.map((cell, cellIndex) => {
+                      const content = renderInline(
+                        cell,
+                        `table-${index}-${rowIndex}-${cellIndex}`,
+                        english,
+                      );
+                      return cellIndex === 0 ? (
+                        <th
+                          key={cellIndex}
+                          scope="row"
+                          /* A short row name stays on one line, so the
+                             column is as wide as its names, not squeezed
+                             to a word per line; a long one may wrap. */
+                          className={`py-4 pr-5 align-top font-sans text-[15px] font-medium leading-6 text-navy ${
+                            stripFormatting(cell.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"), english)
+                              .length <= 32
+                              ? "whitespace-nowrap"
+                              : ""
+                          }`}
+                        >
+                          {content}
+                        </th>
+                      ) : (
+                        <td
+                          key={cellIndex}
+                          className="px-5 py-4 align-top font-sans text-[15px] leading-6 text-navy/74 last:pr-0"
+                        >
+                          {content}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>
             </table>
+
+            <ul className="flex flex-col border-t border-navy/14 sm:hidden">
+              {block.rows.map((row, rowIndex) => (
+                <li key={rowIndex} className="border-b border-navy/10 py-4">
+                  <p className="font-medium text-navy">
+                    {renderInline(row[0] ?? "", `table-${index}-${rowIndex}-name`, english)}
+                  </p>
+                  <dl className="mt-2 flex flex-col gap-2">
+                    {row.slice(1).map((cell, cellIndex) => (
+                      <div key={cellIndex}>
+                        <dt className="font-sans text-footnote font-medium text-navy/55">
+                          {renderInline(
+                            block.headers[cellIndex + 1] ?? "",
+                            `table-${index}-${rowIndex}-label-${cellIndex}`,
+                            english,
+                          )}
+                        </dt>
+                        <dd className="text-[15px] leading-6 text-navy/74">
+                          {renderInline(
+                            cell,
+                            `table-${index}-${rowIndex}-stacked-${cellIndex}`,
+                            english,
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
           </div>
         );
       })}

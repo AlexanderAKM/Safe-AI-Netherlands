@@ -32,6 +32,7 @@ src/
     [locale]/             # Every page, written once, for every language
       page.tsx            # Homepage
       about/              # About, plus the vision / theory of change / code of conduct documents
+      privacy/            # The privacy policy (docs/privacy_policy.md) at /privacy
       community/          # Community and chapter overview
       courses/            # Free courses
       research/           # Project hub, handbook and paper pages
@@ -118,7 +119,7 @@ Rules that the checks enforce:
 | `community` | `/community` |
 | `projectHub` | `/research`, `/research/apply`, `/research/handbook`, `/research/papers/...` |
 | `chapters` | `/chapters/amsterdam`, `/chapters/groningen` (+ events), `/chapters/utrecht` |
-| `about` | `/about`, `/about/vision`, `/about/theory-of-change`, `/about/code-of-conduct` |
+| `about` | `/about`, `/about/vision`, `/about/theory-of-change`, `/about/code-of-conduct`, `/privacy` |
 | `getInvolved` | `/get-involved` |
 | `team` | `/team` |
 | `contact` | `/contact` |
@@ -129,7 +130,7 @@ Rules that the checks enforce:
 
 Project data from Airtable and supervisor bios, paper titles and the paper
 pages, people's names, the embedded forms, and the long documents: the
-Project Hub handbook, Vision, Theory of Change and Code of Conduct. Their
+Project Hub handbook, Vision, Theory of Change, Code of Conduct and Privacy Policy. Their
 Dutch pages show the English with a short note, and point search engines to
 the English page. To translate a document, add `docs/nl/<file>.md`
 (`docs/nl/README.md`).

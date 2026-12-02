@@ -17,7 +17,7 @@
     "heading": "Start SAIN in Eindhoven, Delft or The Hague.",
     "intro": "SAIN has chapters in Groningen, Amsterdam and Utrecht. This winter we are starting three more: Eindhoven, Delft and The Hague. Each city gets a starting team of four people: a Chapter Director, an Education Lead, an Events Lead and a Communications Lead. All four roles are paid and part-time.",
     "readRoles": "Read the four roles",
-    "deadline": "Soft deadline {date}. Applications are reviewed on a rolling basis, with priority to early applicants."
+    "deadline": "Applications are reviewed on a rolling basis, with priority given to early applicants."
   },
   "map": {
     "title": "SAIN’s chapters in the Netherlands",
@@ -340,7 +340,7 @@
   },
   "apply": {
     "heading": "One form, and a decision by mid-December.",
-    "intro": "Applications are reviewed on a rolling basis, with priority to early applicants. The soft deadline is {date}.",
+    "intro": "Applications are reviewed on a rolling basis, with priority given to early applicants.",
     "steps": {
       "form": {
         "label": "Application form",
@@ -379,6 +379,6 @@
   },
   "close": {
     "heading": "Three new chapters. Twelve people to start them.",
-    "body": "Apply by {date}. We read applications every week, so applying early means hearing back early."
+    "body": "Applications are reviewed on a rolling basis, with priority given to early applicants."
   }
 }

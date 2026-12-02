@@ -1,4 +1,4 @@
-import { sainDocuments } from "@/data/sainDocuments";
+import { privacyPolicy, sainDocuments } from "@/data/sainDocuments";
 import { publications } from "@/data/research";
 import { hasDocumentIn } from "@/i18n/documents";
 import { SITE_URL } from "@/i18n/metadata";
@@ -39,6 +39,10 @@ const routes: Route[] = [
     path: `/about/${document.slug}`,
     translated: hasDocumentIn(document.fileName, "nl"),
   })),
+  {
+    path: privacyPolicy.href,
+    translated: hasDocumentIn(privacyPolicy.fileName, "nl"),
+  },
   // The papers hosted in the reader, from the same list as the pages.
   ...publications.flatMap((paper) =>
     paper.reader ? [{ path: `/research/papers/${paper.reader.slug}`, translated: false }] : [],

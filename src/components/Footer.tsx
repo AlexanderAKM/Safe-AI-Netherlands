@@ -69,6 +69,7 @@ const socials: FooterLink[] = [
 const documents: FooterLink[] = [
   { key: "vision", href: "/about/vision" },
   { key: "theoryOfChange", href: "/about/theory-of-change" },
+  { key: "privacyPolicy", href: "/privacy" },
   { key: "codeOfConduct", href: "/about/code-of-conduct" },
 ];
 
@@ -181,7 +182,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
           <p className="font-sans text-footnote text-white/60">
             &copy; {new Date().getFullYear()} Safe AI Netherlands
           </p>
-          <div className="flex flex-wrap gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 sm:flex-1 sm:justify-center">
             {documents.map((document) => (
               <Link
                 key={document.href}

@@ -1,17 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { hasOpenPositions } from "@/data/openPositions";
-import {
-  SOFT_DEADLINE,
-  STARTING_TEAMS_RECRUITING,
-} from "@/data/newChapters";
+import { STARTING_TEAMS_RECRUITING } from "@/data/newChapters";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { formatDate } from "@/i18n/format";
 import { Link, usePathname } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 
 /* The authorship shell: a civic broadcast strip, then the header. The strip
    scrolls away once read; the header pins to the top for the rest of the page.
@@ -82,7 +77,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   /* The path without its language prefix, so /nl/courses lights Courses. */
   const pathname = usePathname();
-  const locale = useLocale() as Locale;
   const t = useTranslations("common.nav");
   const tHiring = useTranslations("common.hiringBar");
 
@@ -120,11 +114,6 @@ export default function Navbar() {
             </span>
             <span className="hidden sm:inline">
               {tHiring("startingTeamsLong")}
-            </span>
-            <span className="hidden lg:inline">
-              {tHiring("applyBy", {
-                date: formatDate(SOFT_DEADLINE, locale, "dayMonth"),
-              })}
             </span>
           </Link>
           {hasOpenPositions && (
