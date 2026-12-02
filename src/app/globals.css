@@ -484,51 +484,6 @@
   transform: translateY(16px);
 }
 
-/* The Project Hub hero drawing plays its own story once on arrival: the
-   observations land, the line is fitted through them (navy, then orange), the
-   two pages are pinned, and the line repeats on the paper. Pure CSS, so it needs no script; `both`
-   lands every part on its end state under reduced motion. */
-.fit-dot {
-  animation: fit-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.fit-line {
-  stroke-dasharray: 1;
-  animation: fit-draw 0.8s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-.fit-line-navy { animation-delay: 1.05s; }
-.fit-line-orange { animation-delay: 1.8s; }
-.fit-line-mini {
-  animation-duration: 0.6s;
-  animation-delay: 3.05s;
-}
-.fit-arrive {
-  animation: fit-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) 2.5s both;
-}
-.fit-page {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: fit-pin 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.fit-page-brief { animation-delay: 2.55s; }
-.fit-page-paper { animation-delay: 2.7s; }
-.fit-pointer {
-  animation: fit-appear 0.5s ease-out 1.5s both;
-}
-@keyframes fit-appear {
-  from { opacity: 0; }
-}
-@keyframes fit-draw {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  8% { opacity: 1; }
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes fit-pin {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) rotate(-4deg);
-  }
-}
-
 /* The course-to-career path on /research. The steps rise one after another
    and the "you" marker walks from the course onto the project. Armed by
    ProjectPath only while it is still below the fold, like Reveal, so the

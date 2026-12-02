@@ -20,13 +20,12 @@ import { useTranslations } from "next-intl";
  * exactly that: the part of the trajectory the work is responsible for, and
  * its echo in print.
  *
- * It plays once on arrival (see the fit-* rules in globals.css): the dots
- * land, the line is fitted, and the pages are pinned.
+ * It does not animate, like the other section drawings on the site.
  *
  * Navy linework on white, in the house stroke. No robots, no brains, no
  * network of dots.
  */
-/* The observations, in the order they land. */
+/* The observations. */
 const dots: [number, number][] = [
   [105, 358], [120, 378], [141, 333], [153, 353], [173, 339], [187, 310],
   [201, 319], [215, 287], [229, 302], [247, 293], [259, 267], [273, 281],
@@ -66,23 +65,14 @@ export default function FittingTheCurve() {
 
       {/* The observations. */}
       <g fill="#021C4D" opacity=".55">
-        {dots.map(([cx, cy], i) => (
-          <circle
-            key={`${cx}-${cy}`}
-            cx={cx}
-            cy={cy}
-            r="3.2"
-            className="fit-dot"
-            style={{ animationDelay: `${(0.15 + i * 0.045).toFixed(3)}s` }}
-          />
+        {dots.map(([cx, cy]) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.2" />
         ))}
       </g>
 
       {/* The fit. Navy while it is still inside the scatter. */}
       <path
         d="M100 366 C 158 342, 232 302, 302 258"
-        pathLength={1}
-        className="fit-line fit-line-navy"
         stroke="#021C4D"
         strokeWidth="2.4"
         strokeLinecap="round"
@@ -91,52 +81,44 @@ export default function FittingTheCurve() {
           onto the page. */}
       <path
         d="M302 258 C 350 228, 388 196, 412 158 C 442 112, 486 100, 528 108"
-        pathLength={1}
-        className="fit-line fit-line-orange"
         stroke="#FF6025"
         strokeWidth="2.6"
         strokeLinecap="round"
       />
 
       {/* The brief, pinned behind the paper: a title rule and a short list. */}
-      <g className="fit-page fit-page-brief">
-        <g transform="rotate(6 648 96)">
-          <rect x="598" y="26" width="112" height="140" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
-          <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
-            <path d="M612 46 L668 46 M676 62 L696 62 M676 74 L696 74 M676 86 L692 86" />
-          </g>
-          <circle cx="654" cy="26" r="5" fill="#021C4D" />
+      <g transform="rotate(6 648 96)">
+        <rect x="598" y="26" width="112" height="140" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
+        <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
+          <path d="M612 46 L668 46 M676 62 L696 62 M676 74 L696 74 M676 86 L692 86" />
         </g>
+        <circle cx="654" cy="26" r="5" fill="#021C4D" />
       </g>
 
       {/* The printed paper, pinned in front. */}
-      <g className="fit-page fit-page-paper">
-        <g transform="rotate(-3 612 128)">
-          <rect x="534" y="48" width="156" height="162" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
-          <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
-            <path d="M552 74 L666 74 M552 86 L628 86 M552 188 L648 188 M552 197 L604 197" />
-          </g>
-          <rect x="552" y="102" width="116" height="66" fill="#021C4D" fillOpacity=".05" stroke="#021C4D" strokeWidth="1.4" opacity=".55" />
-          <path
-            d="M560 158 C 582 152, 600 138, 616 124 C 630 112, 646 110, 660 108"
-            pathLength={1}
-            className="fit-line fit-line-mini"
-            stroke="#FF6025"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <g fill="#021C4D" opacity=".45">
-            <circle cx="572" cy="152" r="1.8" />
-            <circle cx="594" cy="141" r="1.8" />
-            <circle cx="622" cy="123" r="1.8" />
-            <circle cx="644" cy="112" r="1.8" />
-          </g>
-          <circle cx="612" cy="48" r="5" fill="#021C4D" />
+      <g transform="rotate(-3 612 128)">
+        <rect x="534" y="48" width="156" height="162" fill="#FFFFFF" stroke="#021C4D" strokeWidth="2.2" />
+        <g stroke="#021C4D" strokeWidth="2.2" strokeLinecap="round" opacity=".35">
+          <path d="M552 74 L666 74 M552 86 L628 86 M552 188 L648 188 M552 197 L604 197" />
         </g>
+        <rect x="552" y="102" width="116" height="66" fill="#021C4D" fillOpacity=".05" stroke="#021C4D" strokeWidth="1.4" opacity=".55" />
+        <path
+          d="M560 158 C 582 152, 600 138, 616 124 C 630 112, 646 110, 660 108"
+          stroke="#FF6025"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <g fill="#021C4D" opacity=".45">
+          <circle cx="572" cy="152" r="1.8" />
+          <circle cx="594" cy="141" r="1.8" />
+          <circle cx="622" cy="123" r="1.8" />
+          <circle cx="644" cy="112" r="1.8" />
+        </g>
+        <circle cx="612" cy="48" r="5" fill="#021C4D" />
       </g>
 
       {/* Where the line leaves the plot and arrives on the page. */}
-      <circle cx="528" cy="108" r="4.5" fill="#FF6025" className="fit-arrive" />
+      <circle cx="528" cy="108" r="4.5" fill="#FF6025" />
 
       {/* The three people fitting it. The seated one is working; the standing
           one has a hand up at the plot; the third holds a clipboard. */}
@@ -189,7 +171,6 @@ export default function FittingTheCurve() {
       {/* The gesture's target, drawn faintly so the pointing lands somewhere. */}
       <path
         d="M552 276 L436 160"
-        className="fit-pointer"
         stroke="#021C4D"
         strokeWidth="1.4"
         strokeDasharray="5 7"
