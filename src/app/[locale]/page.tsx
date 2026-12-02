@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import ClientMessages from "@/i18n/ClientMessages";
 import { localeAlternates } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
-import { formatDate } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 
 import Affiliations from "@/components/landing/Affiliations";
@@ -21,7 +20,6 @@ import HeroChart from "@/components/landing/HeroChart";
 import SectionOrbits from "@/components/landing/SectionOrbits";
 import { COMMUNITY_JOIN_URL } from "@/data/siteContact";
 import {
-  SOFT_DEADLINE,
   STARTING_TEAMS_RECRUITING,
 } from "@/data/newChapters";
 import {
@@ -140,7 +138,6 @@ export default function Home({
               >
                 <span>
                   {t.rich("hero.hiring", {
-                    date: formatDate(SOFT_DEADLINE, locale, "dayMonth"),
                     strong: (chunks) => (
                       <span className="font-semibold text-navy">{chunks}</span>
                     ),

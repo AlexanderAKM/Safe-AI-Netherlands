@@ -116,6 +116,11 @@
         "eyebrow": "How we work together",
         "title": "Code of Conduct",
         "description": "Behavioral standards for everyone who takes part in SAIN activities, and how concerns are reported and handled."
+      },
+      "privacyPolicy": {
+        "eyebrow": "How we handle your data",
+        "title": "Privacy Policy",
+        "description": "Which personal data SAIN processes and why, how long we keep it, who we share it with, and how you can exercise your rights."
       }
     },
     "read": "Read document",
