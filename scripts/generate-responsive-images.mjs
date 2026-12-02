@@ -88,6 +88,7 @@ const TARGETS = [
       "photos/supervisors/Emile_van_Krieken.jpg",
       "photos/supervisors/Peter_Bloem.jpg",
       "photos/supervisors/William_Lippert.jpg",
+      "photos/supervisors/Gabriella_Bollici.jpg",
     ],
     widths: [312, 800],
   },
