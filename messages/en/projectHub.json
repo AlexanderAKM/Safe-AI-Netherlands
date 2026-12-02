@@ -469,7 +469,7 @@
     "readerLabel": "The paper",
     "next": {
       "heading": "Write the next one",
-      "body": "Work like this is what the Project Hub is for. It matches you with a supervisor, arranges compute, and takes a project from open question to published finding."
+      "body": "Work like this is what the Project Hub is for. It matches you with a supervisor, takes a project from open question to published finding, and in some cases arranges compute."
     }
   },
   "reader": {

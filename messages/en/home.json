@@ -57,9 +57,9 @@
         "title": "Supervised matching",
         "description": "Connect with PhD+ supervisors for structured, mentored AI Safety research."
       },
-      "compute": {
-        "title": "Compute & support",
-        "description": "Access compute and logistical support for your project or open collaboration."
+      "support": {
+        "title": "Project support",
+        "description": "Coordination and logistical support for your project or open collaboration, and compute in some cases."
       },
       "network": {
         "title": "National network",
@@ -79,7 +79,7 @@
       },
       "support": {
         "title": "Work with support",
-        "body": "SAIN helps coordinate research and arrange compute according to project needs. Develop your work with supervisor feedback or independent collaborators.",
+        "body": "Develop your work with supervisor feedback or independent collaborators. SAIN helps coordinate the research, and for some projects it can also arrange compute.",
         "agendas": "Explore our supervisors’ research agendas",
         "becomeSupervisor": "Become a supervisor"
       },
