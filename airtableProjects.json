@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-02T11:16:21.864Z",
+  "updatedAt": "2026-12-03T13:35:45.990Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
-      "name": "Filip Ilievski: How memes, reels and headlines shape public narratives about AI",
+      "name": "Filip Ilievski & Gabriella Bollici: How memes, reels and headlines shape public narratives about AI",
       "status": "Project Accepted",
       "description": "How do different media (memes, reels, news headlines), independently and together, shape societal narratives about AI and its harms and benefits? Combines social-science frameworks with AI modelling. Looking for experience with vision language models or LLMs, knowledge graphs and machine learning (e.g. clustering), plus interest in social media and computational social science. Room for more than one student; aim is a publication at a venue like ICWSM or *ACL. VU Amsterdam.",
       "details": "Formats like memes and reels carry viewpoints in an ambiguous visual grammar that polarises quickly and blurs truth and opinion, and speculative and imminent risk.\nOpen choices: which formats, how to collect data, which theory to frame them with, how to model and store the knowledge, how much platform context to include, and how to bring in different socio-cultural perspectives.",
@@ -441,6 +441,35 @@
       "description": "A piece on AI governance co-written by William Lippert and a VU master's student, for the SAIN Substack.",
       "tags": [
         "Governance and Policy"
+      ]
+    },
+    {
+      "id": "reczNtUQMKDU2O6dG",
+      "name": "Gabriella Bollici: Open project",
+      "status": "Project Accepted",
+      "description": "Gabriella is open to project proposals on AI and political narratives in online media (memes, reels, news headlines). Bring your own project idea in this area. VU Amsterdam. Her research agenda: https://docs.google.com/document/d/1pRHCbX31F2Qwf4B6myZ_Wu2Wna3LVc1K6bb_-tXM-Cw/edit",
+      "tags": []
+    },
+    {
+      "id": "recajKoOH7t3nitMZ",
+      "name": "Sandro Pezzelle: Sycophancy, sandbagging and manipulation in LLMs",
+      "status": "Project In-Progress",
+      "description": "Language models sometimes behave in ways that border on manipulation: telling users what they want to hear (sycophancy), hiding what they can do (sandbagging), or breaking rules to reach a goal (cheating). The EU AI Act prohibits some manipulative and deceptive AI behaviour, but where that line sits is unclear. This MSc thesis maps and categorises LLM behaviours that could count as manipulative, and develops ways to measure whether and how strongly models show them.",
+      "tags": [
+        "Master's Thesis",
+        "Evaluations",
+        "Governance and Policy"
+      ]
+    },
+    {
+      "id": "recKvPGhOQ4ukRVhm",
+      "name": "Erman Acar: Identity spoofing and manipulation in multi-agent AI systems",
+      "status": "Project Accepted",
+      "description": "What happens when an attacker manipulates one AI agent and then uses it to influence other agents? Do agents blindly trust a sender's claimed identity and follow its instructions, or can they recognise and resist such attempts? This MSc thesis studies identity spoofing and manipulation in multi-agent AI systems, and can empirically test controls for agent identity, trust between agents and secure communication, such as those proposed in the ACAAI framework.",
+      "tags": [
+        "Master's Thesis",
+        "Multi-agent",
+        "Security and Privacy"
       ]
     }
   ]
