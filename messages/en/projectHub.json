@@ -30,6 +30,7 @@
     "heading": "The step between a course and a career",
     "body": "The Project Hub is where you do your first real piece of AI Safety work, with someone who already works on it. Supervisors across the Netherlands list the questions they want answered. You apply, the projects team introduces you, and you work on it together until there is something to publish.",
     "reasonsIntro": "Why people apply:",
+    "more": "Why people apply, and where a project leads",
     "reasons": {
       "show": "You have something to show. Fellowships, PhD programmes and employers ask what you have done, and a finished project is the answer.",
       "notAlone": "You do not do it alone. There is a supervisor who knows the field, and a community around the work.",
@@ -67,7 +68,8 @@
       "unaffiliated": "People with no formal affiliation"
     },
     "remote": "Remote participation works. Applications are rolling, so you can apply whenever you are ready, and for supervised projects you hear back within a working week.",
-    "notAJob": "One thing the hub is not: a job. SAIN does not pay stipends or salaries; participation is voluntary and educational. What SAIN does provide is supervision, coordination, and, within reason, help with compute costs and conference travel."
+    "notAJob": "One thing the hub is not: a job. SAIN does not pay stipends or salaries; participation is voluntary and educational. What SAIN does provide is supervision, coordination, and, within reason, help with compute costs and conference travel.",
+    "more": "Who can apply, and what SAIN does and does not offer"
   },
   "process": {
     "heading": "From open question to published finding",
@@ -102,12 +104,13 @@
     "body": "Every finished project ends up here, whatever its form: a paper, a policy brief, a tool, or a post. Work from this community has been accepted at workshops at NeurIPS and ICLR, which is where most first contributions in this field land.",
     "featured": "Featured papers",
     "everything": "Everything published so far",
-    "count": "{count, plural, one {# publication} other {# publications}}",
+    "more": "The featured papers, and all {count} publications",
     "allPublications": "All publications from the SAIN community"
   },
   "start": {
     "heading": "Start at the size that fits you",
     "intro": "One application form covers every project on this page. If a thesis is more than you can take on right now, start smaller: most of the menu below you can begin this week.",
+    "more": "The application form, and {count} ways in",
     "form": {
       "heading": "The application form",
       "body": "It takes about ten minutes. Name up to three open projects or describe your own idea, and say how many hours a week you are sure of. The projects team gets back to you within a working week."
@@ -127,8 +130,6 @@
       "media": "Writing and media"
     },
     "pickOne": "Pick one for me",
-    "showList": "See {count, plural, one {the one way in} other {all # ways in}}",
-    "hideList": "Hide the list",
     "groups": {
       "evening": {
         "name": "An evening",

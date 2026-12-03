@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /* Links can point into a closed <details>: outreach messages to a role
    (/new-chapters#director), the landing and the handbook to the full list of
    publications (/research#publications). A closed one would land the reader
-   on a one-line summary, so open the <details> the hash names, or the one it
+   on a one-line summary, so open the <details> the hash names, and any it
    sits in, on arrival and whenever the hash changes. Renders nothing.
 
    Chrome already opens a closed <details> when a fragment link lands inside
@@ -18,9 +18,18 @@ export default function OpenOnHash() {
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (!id) return;
       const target = document.getElementById(id);
-      const details = target?.closest("details");
-      if (target && details && !details.open) {
-        details.open = true;
+      let opened = false;
+      for (
+        let details = target?.closest("details");
+        details;
+        details = details.parentElement?.closest("details")
+      ) {
+        if (!details.open) {
+          details.open = true;
+          opened = true;
+        }
+      }
+      if (target && opened) {
         requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
       }
     };

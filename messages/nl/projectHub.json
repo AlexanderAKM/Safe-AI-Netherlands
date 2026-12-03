@@ -30,6 +30,7 @@
     "heading": "De stap tussen een cursus en een carrière",
     "body": "In de Project Hub doe je je eerste echte stuk werk in AI-veiligheid, samen met iemand die er al aan werkt. Begeleiders uit heel Nederland zetten de vragen klaar die ze beantwoord willen zien. Jij meldt je aan, het projectteam brengt jullie in contact, en jullie werken er samen aan tot er iets te publiceren valt.",
     "reasonsIntro": "Waarom mensen zich aanmelden:",
+    "more": "Waarom mensen zich aanmelden, en waar een project naartoe leidt",
     "reasons": {
       "show": "Je hebt iets om te laten zien. Fellowships, promotietrajecten en werkgevers vragen wat je hebt gedaan, en een afgerond project is het antwoord.",
       "notAlone": "Je doet het niet alleen. Er is een begeleider die het vakgebied kent, en een community rond het werk.",
@@ -67,7 +68,8 @@
       "unaffiliated": "Mensen die nergens formeel aan verbonden zijn"
     },
     "remote": "Op afstand meedoen kan prima. Je kunt je doorlopend aanmelden, dus wanneer je er klaar voor bent, en bij begeleide projecten hoor je binnen een werkweek van ons.",
-    "notAJob": "Eén ding is de hub niet: een baan. SAIN betaalt geen vergoedingen of salarissen; meedoen is vrijwillig en bedoeld om van te leren. Wat SAIN wel biedt, is begeleiding, coördinatie en, binnen redelijke grenzen, hulp bij de kosten van rekenkracht en bij reizen naar conferenties."
+    "notAJob": "Eén ding is de hub niet: een baan. SAIN betaalt geen vergoedingen of salarissen; meedoen is vrijwillig en bedoeld om van te leren. Wat SAIN wel biedt, is begeleiding, coördinatie en, binnen redelijke grenzen, hulp bij de kosten van rekenkracht en bij reizen naar conferenties.",
+    "more": "Wie zich kan aanmelden, en wat SAIN wel en niet biedt"
   },
   "process": {
     "heading": "Van open vraag tot gepubliceerd resultaat",
@@ -102,12 +104,13 @@
     "body": "Elk afgerond project komt hier terecht, in welke vorm ook: een paper, een beleidsnotitie, een tool of een post. Werk uit deze community is geaccepteerd op workshops van NeurIPS en ICLR, en daar komen de meeste eerste bijdragen in dit vakgebied terecht.",
     "featured": "Uitgelichte papers",
     "everything": "Alles wat tot nu toe is gepubliceerd",
-    "count": "{count, plural, one {# publicatie} other {# publicaties}}",
+    "more": "De uitgelichte papers, en alle {count} publicaties",
     "allPublications": "Alle publicaties uit de SAIN-community"
   },
   "start": {
     "heading": "Begin op de schaal die bij je past",
     "intro": "Eén aanmeldformulier geldt voor elk project op deze pagina. Is een scriptie nu nog te veel? Begin dan kleiner: met het meeste uit de lijst hieronder kun je deze week al aan de slag.",
+    "more": "Het aanmeldformulier, en {count} manieren om in te stappen",
     "form": {
       "heading": "Het aanmeldformulier",
       "body": "Het kost ongeveer tien minuten. Noem maximaal drie open projecten of beschrijf je eigen idee, en geef aan hoeveel uur per week je zeker kunt vrijmaken. Het projectteam reageert binnen een werkweek."
@@ -127,8 +130,6 @@
       "media": "Schrijven en media"
     },
     "pickOne": "Kies er een voor me",
-    "showList": "Bekijk {count, plural, one {de ene manier} other {alle # manieren}} om in te stappen",
-    "hideList": "Verberg de lijst",
     "groups": {
       "evening": {
         "name": "Een avond",
