@@ -85,6 +85,7 @@ const TARGETS = [
       "photos/supervisors/Satchit_Chatterji.jpg",
       "photos/supervisors/Sandro_Pezzelle.jpg",
       "photos/supervisors/Fausto_Carcassi.jpg",
+      "photos/supervisors/Erman_Acar.webp",
       "photos/supervisors/Emile_van_Krieken.jpg",
       "photos/supervisors/Peter_Bloem.jpg",
       "photos/supervisors/William_Lippert.jpg",
