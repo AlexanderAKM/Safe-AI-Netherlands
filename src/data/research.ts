@@ -368,6 +368,17 @@ export const supervisors: Supervisor[] = [
     agenda:
       "https://docs.google.com/document/d/1JDNKwhsbOJD3kSR2SDvOnIV_xlM1ozEOpYvySRanREQ/edit?usp=sharing",
   },
+  /* Joined December 2026. Position from the bio he gave SAIN. He has no SAIN
+     agenda yet, so his portrait links nowhere; his topic is a project in the
+     Airtable tracker. The source is his photo less a black strip along its
+     top, 634px square, so there is no 800 rung. */
+  {
+    name: "Erman Acar",
+    position: "Assistant Professor of Safe and Explainable AI in Finance, University of Amsterdam",
+    positionShort: "Assistant Professor, University of Amsterdam",
+    image: "/photos/supervisors/Erman_Acar.webp",
+    imageSmall: "/photos/supervisors/Erman_Acar-312.webp",
+  },
   /* Joined October 2026. Position from his SAIN agenda, which describes him
      as an assistant professor at the VU working on neurosymbolic machine
      learning. */
