@@ -7,3 +7,7 @@ pull request is merged or closed.
 `07` to `12` were added on 2 December 2026, after Sofia's review: the hero no
 longer animates, three parts of the page are folded, and compute is no longer
 front and centre on the landing page.
+
+`13` to `18` were added on 3 December 2026: every band after the people and
+the projects folds behind one row, and `08`, `09`, `10` and `12` (the earlier
+nested folds) no longer match the page.
