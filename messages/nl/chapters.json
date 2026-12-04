@@ -313,7 +313,8 @@
               "meta": "wo 9 dec · 18.00-19.30 uur · locatie volgt",
               "detail": "De EU AI Act en de hiaten erin, het EU AI Office en de GPAI Code of Practice, het Nederlandse AI-landschap."
             }
-          }
+          },
+          "curriculum": "Lees het volledige curriculum, week voor week"
         }
       },
       "footnote": "Deze cursussen worden zelfstandig georganiseerd door SAIN Utrecht en zijn niet verbonden aan de Universiteit Utrecht.",
@@ -321,7 +322,7 @@
       "research": "Het chapter bouwt aan een onderzoekstrack: red-teaming van taalmodellen, veiligheidsevaluatie, interpretability en het gedrag van agents. De Project Hub gaat in oktober 2026 van start."
     },
     "team": {
-      "body": "SAIN Utrecht wordt geleid door Riccardo Campanella. Het team groeit op vier gebieden: onderwijs, evenementen, communicatie en onderzoek. Het werk van het chapter wordt gefinancierd door BERI, met begeleiding van Pathfinder."
+      "body": "SAIN Utrecht wordt geleid door Riccardo Campanella. Het team groeit op vier gebieden: onderwijs, evenementen, communicatie en onderzoek."
     },
     "record": {
       "heading": "Dit is al gebeurd in Utrecht",
