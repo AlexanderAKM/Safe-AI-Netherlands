@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowRightIcon,
@@ -18,7 +19,7 @@ import {
 } from "@/components/research/CardDisclosure";
 import CardApplyLabel from "@/components/research/CardApplyLabel";
 import { Count, OWN_IDEA_MAILTO, chipClass } from "@/components/research/ProjectBrowser";
-import { APPLY_PATH, PROJECTS_EMAIL, agendaOf } from "@/data/research";
+import { APPLY_PATH, PROJECTS_EMAIL, agendaOf, supervisorOf } from "@/data/research";
 import {
   trackerStatuses,
   universityOrder,
@@ -126,7 +127,7 @@ function matches(project: TrackerProject, query: string, labels: Labels) {
   if (!query) return true;
   const text = [
     project.title,
-    project.supervisor ?? "",
+    ...project.supervisors,
     project.summary,
     ...(project.details ?? []),
     labels.status(project.status),
@@ -212,6 +213,101 @@ function ChipGroup({ label, options }: { label: string; options: Option[] }) {
   );
 }
 
+/* Web addresses in a summary or a detail line, made links. Airtable's text is
+   plain, so an address the team types in ("Her research agenda: https://...")
+   would otherwise be text a reader has to copy. The link names the site it
+   goes to ("docs.google.com"), not the whole address, which would run across
+   a phone screen; a full stop or bracket after it stays text. Links sit above
+   the card's stretched toggle (z-10), as the supervisor's link does. */
+const WEB_ADDRESS = /https?:\/\/[^\s<>"]*[^\s<>"().,;:!?']/g;
+
+function LinkedText({ text }: { text: string }) {
+  const tA11y = useTranslations("common.a11y");
+  const parts: (string | { href: string; host: string })[] = [];
+  let last = 0;
+  for (const match of Array.from(text.matchAll(WEB_ADDRESS))) {
+    let url: URL;
+    try {
+      url = new URL(match[0]);
+    } catch {
+      continue;
+    }
+    parts.push(text.slice(last, match.index), { href: url.href, host: url.hostname.replace(/^www\./, "") });
+    last = match.index + match[0].length;
+  }
+  parts.push(text.slice(last));
+  return (
+    <>
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a
+            key={i}
+            href={part.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex items-baseline gap-0.5 font-medium text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+          >
+            {part.host}
+            <ArrowUpRightIcon size={12} aria-hidden="true" className="translate-y-[1px] self-center" />
+            <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+          </a>
+        ),
+      )}
+    </>
+  );
+}
+
+/* Who supervises, each with their portrait when they are among the
+   supervisors on this page (src/data/research.ts), so a project with two
+   supervisors shows both faces and both names. The portraits are small
+   squares in the same navy hairline as the supervisor row, never circles;
+   they are decoration beside the name, so they have no alt text. The lead
+   supervisor's name links to their website when Airtable has one; a name
+   with no portrait yet still shows. */
+function Supervisors({ project }: { project: TrackerProject }) {
+  const tA11y = useTranslations("common.a11y");
+  return (
+    <ul role="list" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+      {project.supervisors.map((name, i) => {
+        const person = supervisorOf(name);
+        const website = i === 0 ? project.website : undefined;
+        return (
+          <li key={name} className="flex items-center gap-2.5 text-caption leading-[18px]">
+            {person && (
+              <span className="block size-9 shrink-0 overflow-hidden border border-navy/20">
+                <Image
+                  src={person.imageSmall}
+                  alt=""
+                  width={312}
+                  height={312}
+                  sizes="36px"
+                  className="size-full object-cover"
+                />
+              </span>
+            )}
+            {website ? (
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex items-center gap-1 font-medium text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+              >
+                {name}
+                <ArrowUpRightIcon size={13} aria-hidden="true" />
+                <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+              </a>
+            ) : (
+              <span className="font-medium text-navy">{name}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /* Open is navy, in progress orange (taken, for now), completed and full
    eased back: completed with a hollow mark, full with a pale one. */
 function StatusLabel({ status }: { status: TrackerStatus }) {
@@ -247,20 +343,22 @@ function StatusLabel({ status }: { status: TrackerStatus }) {
    the line in under it and nudges its arrow, as on the board.
 
    A card opens the way the hand-kept cards do (CardDisclosure), to the
-   project's Details from Airtable as a list and a link to the supervisor's
+   project's Details from Airtable as a list and a link to each supervisor's
    full research agenda, found by their name among the supervisors in
-   src/data/research.ts. The details open above the foot, so Apply stays at
-   the bottom. A card with neither has nothing to open: its title is plain
-   text and it has no caret. */
+   src/data/research.ts (named, when there is more than one). The details
+   open above the foot, so Apply stays at the bottom. A card with neither has
+   nothing to open: its title is plain text and it has no caret. */
 function TrackerRow({ project }: { project: TrackerProject }) {
   const t = useTranslations("projectHub.tracker");
   const tFinder = useTranslations("projectHub.finder");
-  const tA11y = useTranslations("common.a11y");
   const locale = useLocale() as Locale;
   const disclosure = useCardDisclosure();
   const full = project.status === "full";
-  const agenda = agendaOf(project.supervisor);
-  const opens = Boolean(project.details || agenda);
+  const agendas = project.supervisors.flatMap((name) => {
+    const href = agendaOf(name);
+    return href ? [{ name, href }] : [];
+  });
+  const opens = Boolean(project.details || agendas.length > 0);
   return (
     <li
       className={`flex flex-col border border-navy/12 ${
@@ -288,25 +386,12 @@ function TrackerRow({ project }: { project: TrackerProject }) {
           ))}
         </ul>
       )}
-      {project.supervisor && (
-        <p className="mt-2 text-caption leading-[18px] text-navy/65">
-          {project.website ? (
-            <a
-              href={project.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center gap-1 font-medium text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
-            >
-              {project.supervisor}
-              <ArrowUpRightIcon size={13} aria-hidden="true" />
-              <span className="sr-only"> {tA11y("opensInNewTab")}</span>
-            </a>
-          ) : (
-            <span className="font-medium text-navy">{project.supervisor}</span>
-          )}
+      {project.supervisors.length > 0 && <Supervisors project={project} />}
+      {project.summary && (
+        <p lang="en" className="mt-3 max-w-[820px] text-[15px] leading-6 text-navy/78">
+          <LinkedText text={project.summary} />
         </p>
       )}
-      {project.summary && <p lang="en" className="mt-3 max-w-[820px] text-[15px] leading-6 text-navy/78">{project.summary}</p>}
       </div>
       {opens && (
         <CardDetails disclosure={disclosure}>
@@ -317,16 +402,18 @@ function TrackerRow({ project }: { project: TrackerProject }) {
                   key={i}
                   className="relative pl-4 text-[14.5px] leading-[23px] text-navy/74 before:absolute before:left-0 before:top-[9px] before:size-1.5 before:bg-navy/30"
                 >
-                  {line}
+                  <LinkedText text={line} />
                 </li>
               ))}
             </ul>
           )}
-          {agenda && (
-            <p>
-              <DetailsLink href={agenda}>{t("fullAgenda")}</DetailsLink>
+          {agendas.map(({ name, href }) => (
+            <p key={name}>
+              <DetailsLink href={href}>
+                {agendas.length > 1 ? t("fullAgendaOf", { name }) : t("fullAgenda")}
+              </DetailsLink>
             </p>
-          )}
+          ))}
         </CardDetails>
       )}
       {/* Pinned to the card's foot, so the way in lines up across a row.

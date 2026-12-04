@@ -340,6 +340,8 @@ Hover: border to full white.
 
 **Supervisor portrait.** 140px square tile, 1px white/20 border brightening to white/50; portrait zooms 1.04 inside; serif title-sm name with the orange hover rule; footnote white/70 role. Left-aligned captions, wrapping flex row.
 
+**Supervisor on a project card.** Each supervisor of a tracker project, in a wrapping row under the tags: a 36px square portrait in a 1px navy/20 hairline (the same square, at caption scale, never a circle) beside the name in caption-size medium navy. The portrait is decoration (empty alt); the lead supervisor's name carries their website link. A project with two supervisors shows both faces and names; a supervisor not yet in the supervisor list shows their name alone.
+
 **Career row.** Full width, padding 18×22, gap 24px, `border-top: 1px solid navy/10`. 26px orange stroke icon (Phosphor light, 1.4-ish stroke). Do not put the icon in a coloured tile.
 
 **Funnel (on /about).** Widths 432, 356, 292, 240, 196. Height 86. Trapezoid SVG stroke navy at about 30 to 34%. Fills navy at about 3.5 to 4.5% until the last band, which is solid accent. Origin is a 7px accent dot and an accent arrow. Terminus is a 1×10 strong-hairline stem and a 7px accent dot. Container `filter: drop-shadow(0 2px 16px #00000033)`. Labels IBM Plex Serif 16 → 13px, white on the last band.
