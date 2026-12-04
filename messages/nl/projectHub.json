@@ -110,7 +110,14 @@
   "start": {
     "heading": "Begin op de schaal die bij je past",
     "intro": "Eén aanmeldformulier geldt voor elk project op deze pagina. Is een scriptie nu nog te veel? Begin dan kleiner: met het meeste uit de lijst hieronder kun je deze week al aan de slag.",
-    "more": "Het aanmeldformulier, en {count} manieren om in te stappen",
+    "helpRun": {
+      "kicker": "Hulp gezocht",
+      "heading": "Help de Project Hub zelf draaien",
+      "body": "De Project Hub is nieuw, en het team erachter is nog klein. De meeste mensen die nu helpen, koppelen studenten aan scriptiebegeleiders. Alles op landelijk niveau, en alles buiten de universiteiten, ligt nog vooral bij één persoon. Geef er een paar uur per week aan en help projecten van de grond te krijgen: begeleiders vinden, mensen aan elkaar voorstellen, projecten op koers houden. Omdat de hub net begint, bepaal je mee wat hij wordt.",
+      "action": "Laat ons weten dat je wilt helpen",
+      "time": "Een paar uur per week, zo lang als het je past"
+    },
+    "more": "Het aanmeldformulier, {count} manieren om in te stappen, en een rad om aan te draaien",
     "form": {
       "heading": "Het aanmeldformulier",
       "body": "Het kost ongeveer tien minuten. Noem maximaal drie open projecten of beschrijf je eigen idee, en geef aan hoeveel uur per week je zeker kunt vrijmaken. Het projectteam reageert binnen een werkweek."
@@ -130,6 +137,16 @@
       "media": "Schrijven en media"
     },
     "pickOne": "Kies er een voor me",
+    "wheel": {
+      "label": "Een rad met één vak voor elke manier om in te stappen. Het donkerblauwe vak is meehelpen met de Project Hub.",
+      "heading": "Laat het rad beslissen",
+      "intro": "Oranje of wit, het maakt niet uit. Draai, en probeer gewoon wat eruit komt. Met de meeste kun je deze week al beginnen, en je kunt altijd opnieuw draaien.",
+      "spin": "Draai",
+      "spinButton": "Draai aan het rad",
+      "spinning": "Het rad draait…",
+      "landed": "Het rad zegt",
+      "spinAgain": "Draai opnieuw"
+    },
     "groups": {
       "evening": {
         "name": "Een avond",
@@ -149,6 +166,7 @@
       }
     },
     "matched": "met een begeleider",
+    "highlightLabel": "hulp gezocht",
     "result": "Je eindigt met",
     "first": "Eerste stap",
     "tellUs": "Laat ons weten dat je begint",
@@ -279,6 +297,12 @@
         "time": "3 weken",
         "result": "Een overzicht dat ons, en anderen, laat zien met wie we moeten praten.",
         "first": "Kies een sector die je van binnenuit kent: de zorg, de financiële sector of de overheid."
+      },
+      "runTheHub": {
+        "name": "Help de Project Hub draaien",
+        "time": "Een paar uur per week",
+        "result": "Projecten die van de grond kwamen omdat jij hielp, en inspraak in wat de hub wordt.",
+        "first": "Mail het projectteam hoeveel uur je hebt en wat je graag oppakt."
       },
       "thesis": {
         "name": "Bachelor- of masterscriptie",

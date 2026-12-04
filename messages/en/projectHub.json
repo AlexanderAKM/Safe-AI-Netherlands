@@ -110,7 +110,14 @@
   "start": {
     "heading": "Start at the size that fits you",
     "intro": "One application form covers every project on this page. If a thesis is more than you can take on right now, start smaller: most of the menu below you can begin this week.",
-    "more": "The application form, and {count} ways in",
+    "helpRun": {
+      "kicker": "Help wanted",
+      "heading": "Help run the Project Hub itself",
+      "body": "The Project Hub is new, and the team behind it is still small. Most of the people helping today match students with thesis supervisors. Everything at the national level, and everything outside universities, still rests mainly on one person. Give it a few hours a week and help get projects off the ground: finding supervisors, introducing people, keeping projects on track. Because the hub is just starting out, you help shape what it becomes.",
+      "action": "Tell us you want to help",
+      "time": "A few hours a week, for as long as suits you"
+    },
+    "more": "The application form, {count} ways in, and a wheel to spin",
     "form": {
       "heading": "The application form",
       "body": "It takes about ten minutes. Name up to three open projects or describe your own idea, and say how many hours a week you are sure of. The projects team gets back to you within a working week."
@@ -130,6 +137,16 @@
       "media": "Writing and media"
     },
     "pickOne": "Pick one for me",
+    "wheel": {
+      "label": "A wheel with one slice for each way in. The navy slice is helping run the Project Hub.",
+      "heading": "Leave it to the wheel",
+      "intro": "Orange or white, it does not matter. Spin, and give whatever it lands on a first go. Most of these you can start this week, and you can always spin again.",
+      "spin": "Spin",
+      "spinButton": "Spin the wheel",
+      "spinning": "Spinning…",
+      "landed": "The wheel says",
+      "spinAgain": "Spin again"
+    },
     "groups": {
       "evening": {
         "name": "An evening",
@@ -149,6 +166,7 @@
       }
     },
     "matched": "with a supervisor",
+    "highlightLabel": "help wanted",
     "result": "You end with",
     "first": "First move",
     "tellUs": "Tell us you are starting",
@@ -279,6 +297,12 @@
         "time": "3 weeks",
         "result": "An overview that tells us, and others, who to talk to.",
         "first": "Pick a sector you know from the inside: healthcare, finance or government."
+      },
+      "runTheHub": {
+        "name": "Help run the Project Hub",
+        "time": "A few hours a week",
+        "result": "Projects that got off the ground because you helped, and a say in what the hub becomes.",
+        "first": "Email the projects team with the hours you have and what you would like to pick up."
       },
       "thesis": {
         "name": "Bachelor’s or master’s thesis",

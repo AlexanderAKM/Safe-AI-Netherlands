@@ -17,7 +17,7 @@ import HeroFacts from "@/components/research/HeroFacts";
 import ProjectFinder from "@/components/research/ProjectFinder";
 import ProjectMenu from "@/components/research/ProjectMenu";
 import ProjectPath from "@/components/research/ProjectPath";
-import { menuItems } from "@/data/projectMenu";
+import { HIGHLIGHT_ID, menuItems, startMail } from "@/data/projectMenu";
 import {
   paperHref,
   publications,
@@ -429,9 +429,11 @@ export default function ResearchPage({
         </div>
       </section>
 
-      {/* Start at the size that fits you. The invitation stays open; the
-          application form, as one row under the fold's hairline, and the menu
-          of smaller ways in fold beneath it. */}
+      {/* Start at the size that fits you. The invitation stays open, and so
+          does the one way in the hub is asking for: help running the hub
+          itself, on paper with an orange rule, the way the page marks joining.
+          The application form, as one row under the fold's hairline, and the
+          menu of smaller ways in (with the wheel) fold beneath it. */}
       <section id="start" aria-labelledby="start-heading" className="scroll-mt-36 bg-white">
         <div className="shell band-section">
           <div className="flex max-w-[760px] flex-col gap-4">
@@ -440,6 +442,27 @@ export default function ResearchPage({
             </h2>
             <p className="font-sans text-body text-navy/74">{t("start.intro")}</p>
           </div>
+
+          <aside
+            aria-labelledby="help-run-heading"
+            className="mt-8 max-w-[920px] border-l-[3px] border-orange bg-cream px-6 py-6 md:mt-10 md:px-8 md:py-7"
+          >
+            <p className="font-sans text-footnote font-medium text-orange-ink">{t("start.helpRun.kicker")}</p>
+            <h3 id="help-run-heading" className="mt-2 font-serif text-title text-navy">
+              {t("start.helpRun.heading")}
+            </h3>
+            <p className="mt-3 font-sans text-body text-navy/74">{t("start.helpRun.body")}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={startMail(HIGHLIGHT_ID)}
+                className="inline-flex items-center gap-2 font-sans text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+              >
+                {t("start.helpRun.action")}
+                <ArrowRight size={16} weight="regular" aria-hidden="true" />
+              </a>
+              <span className="font-sans text-footnote text-navy/65">{t("start.helpRun.time")}</span>
+            </div>
+          </aside>
 
           <SectionFold
             label={t("start.more", { count: menuItems.length })}

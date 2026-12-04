@@ -4,9 +4,17 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRightIcon, CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { APPLY_PATH, PROJECTS_EMAIL } from "@/data/research";
-import { menuGroups, menuItems, menuKinds, type MenuItem, type MenuKind } from "@/data/projectMenu";
+import { APPLY_PATH } from "@/data/research";
+import {
+  menuGroups,
+  menuItems,
+  menuKinds,
+  startMail,
+  type MenuItem,
+  type MenuKind,
+} from "@/data/projectMenu";
 import { Link } from "@/i18n/navigation";
+import ProjectWheel from "./ProjectWheel";
 
 /* "Don't know where to start?": every way into AI Safety work that SAIN can
    help with, sorted by the time it takes, from an evening to a semester.
@@ -19,7 +27,11 @@ import { Link } from "@/i18n/navigation";
 
    The tabs filter by kind. "Pick one for me" runs a short highlight around
    the visible rows, slowing down like a wheel, and opens the one it lands on;
-   under reduced motion it opens a random row straight away.
+   under reduced motion it opens a random row straight away. Above the tabs,
+   <ProjectWheel> offers the same chance as a wheel to spin.
+
+   The one highlighted way in (helping run the hub itself) carries a "help
+   wanted" mark in its row.
 
    Its words are projectHub.menu; the page wraps it in <ClientMessages>. */
 
@@ -102,11 +114,6 @@ export default function ProjectMenu() {
   const row = (item: MenuItem) => {
     const isOpen = open === item.id;
     const panelId = `menu-${item.id}`;
-    /* The subject stays English in every language: it is what the projects
-       team's inbox sees, not page text. */
-    const startMail = `mailto:${PROJECTS_EMAIL}?subject=${encodeURIComponent(
-      `Project Hub: I am starting (${item.id})`,
-    )}`;
     return (
       <li key={item.id} className="border-t border-navy/10">
         <button
@@ -126,6 +133,9 @@ export default function ProjectMenu() {
             {t(`items.${item.id}.name`)}
             {item.matched ? (
               <span className="ml-2 font-serif text-kicker-sm italic text-navy/55">{t("matched")}</span>
+            ) : null}
+            {item.highlight ? (
+              <span className="ml-2 font-sans text-footnote font-medium text-orange-ink">{t("highlightLabel")}</span>
             ) : null}
           </span>
           <span
@@ -169,7 +179,7 @@ export default function ProjectMenu() {
                     <ArrowRightIcon size={16} weight="regular" aria-hidden="true" />
                   </Link>
                 ) : (
-                  <a href={startMail} className={linkClass}>
+                  <a href={startMail(item.id)} className={linkClass}>
                     {t("tellUs")}
                     <ArrowRightIcon size={16} weight="regular" aria-hidden="true" />
                   </a>
@@ -184,6 +194,10 @@ export default function ProjectMenu() {
 
   return (
     <div>
+      <div className="mb-12">
+        <ProjectWheel />
+      </div>
+
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-navy pb-3">
         <div role="group" aria-label={t("filterLabel")} className="-mb-3 flex flex-wrap gap-x-6">
           {tab(null, t("kinds.all"))}
