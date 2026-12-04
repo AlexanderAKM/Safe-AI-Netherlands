@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:35:45.990Z",
+  "updatedAt": "2026-12-04T17:22:42.199Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -470,6 +470,35 @@
         "Master's Thesis",
         "Multi-agent",
         "Security and Privacy"
+      ]
+    },
+    {
+      "id": "recpq5BQkhLmelN9a",
+      "name": "Live map of AI safety research (Jasper Blank)",
+      "status": "Project Accepted",
+      "description": "A live map of AI safety research made by Jasper Blank. Papers and posts from arXiv, LessWrong and the Alignment Forum are sorted into research areas, drawn as flowers and based on the Shallow Review of Technical AI Safety, and researchers' open questions are linked to the papers working on them. The map updates daily and language models place the papers, so some placements are wrong. Help review it so it is good enough to share widely: check placements and coverage in an area you know, and test how easy it is to use.",
+      "details": "Live version: jasperblank.com/ai-safety-map\nCheck the model-made placements and question links in an area you know well, and note how often they are wrong.\nLook for missing papers, agendas or sources.\nTest it as a newcomer: is it clear what you are looking at, and does it work on a phone and with a keyboard?\nSuggest what would make it easier to trust and reuse, such as a way to report wrong placements, a clearer note on method, and source credits.\nGood for researchers who know an AI safety area well, and for people with UX or web design experience.",
+      "tags": []
+    },
+    {
+      "id": "recPDGORJXuhNE3ez",
+      "name": "AI 2040 NL: is the Netherlands ready for disruptive AI? (Jasper Blank)",
+      "status": "Project Accepted",
+      "description": "An essay in Dutch by Jasper Blank, part of his AI 2040 NL series. It argues that the Netherlands builds its dikes against a storm that comes once in ten thousand years, yet its economic forecasts and national budget barely account for a disruptive AI scenario. It ends with four policy recommendations, such as having the CPB model an AI scenario, and includes a dashboard of CPB data. Help review it so it is ready to publish: check the sources and figures, add the strongest counterarguments, and sharpen the recommendations.",
+      "details": "Draft: jasperblank.com/ai2040netherlands (in Dutch, a first article version)\nFact-check: every claim and figure should have a source in the text, and the figures should agree with each other.\nAdd the strongest counterarguments, so the piece holds up with policymakers.\nHelp finish the methodology section and the dashboard, where the AI scenario is not yet calculated.\nGood for Dutch speakers with a background in economics, policy or AI governance. Editing and data visualisation skills are welcome too.",
+      "tags": [
+        "Governance and Policy",
+        "Societal Impact"
+      ]
+    },
+    {
+      "id": "recP3QBhmItYqB3JS",
+      "name": "EU-India middle power collaboration on AI safety (Varun Jain)",
+      "status": "Project Accepted",
+      "description": "India and the EU together hold nearly two billion people, yet neither can move the frontier AI labs on its own. This project, led by Varun Jain, works out how the two could combine their weight as middle powers: for example by recognising each other's pre-deployment safety evaluations (the EU AI Office and the IndiaAI Mission), and by writing the same safety clauses into public procurement. The first output is a piece for the SAIN Substack. Join to research, source and co-write it.",
+      "details": "Starting point: Varun's half-page outline of the idea.\nStill needed: sources for the key claims, and who would have to act first, and how.\nFrictions to work through: the EU's statutory approach versus India's lighter one, data rules under the GDPR and India's data protection act, and whether to bring in the UK AI Security Institute and other Indo-Pacific middle powers.\nRemote. Good for people with a background in EU or Indian AI policy, trade or international relations. Collaborators from India are welcome.",
+      "tags": [
+        "Governance and Policy"
       ]
     }
   ]
