@@ -61,6 +61,10 @@ const DEVPOST_URL =
    device rather than the mobile one it was shared as. */
 const TECHNICAL_CURRICULUM_URL =
   "https://docs.google.com/document/d/1ycd9NJtLUWyyIQW9g6HnKEwz96iGelOTQR_QXxJsGB4/";
+/* The November 2026 AI Governance curriculum ("1st iteration"), the same
+   plain /d/<id>/ form. */
+const GOVERNANCE_CURRICULUM_URL =
+  "https://docs.google.com/document/d/1VBHxuRsH3esOswVo6Olgrvaz3wdmfokwryyjDW6iRJc/";
 
 /* Role titles are under team.roles in the messages. */
 const team: readonly TeamMember[] = [
@@ -264,6 +268,10 @@ export default function UtrechtPage({
         session("governance.sessions.policymakerTools"),
         session("governance.sessions.europe"),
       ],
+      curriculum: {
+        label: t("programs.courses.governance.curriculum"),
+        href: GOVERNANCE_CURRICULUM_URL,
+      },
     },
   ];
 
