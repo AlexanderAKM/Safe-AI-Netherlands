@@ -11,3 +11,7 @@ front and centre on the landing page.
 `13` to `18` were added on 3 December 2026: every band after the people and
 the projects folds behind one row, and `08`, `09`, `10` and `12` (the earlier
 nested folds) no longer match the page.
+
+`19` to `23` were added on 4 December 2026: the "Help run the Project Hub"
+card and menu row, and the wheel before and after a spin (`23` is a phone,
+in Dutch).
