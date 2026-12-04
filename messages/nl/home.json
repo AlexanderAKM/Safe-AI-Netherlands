@@ -57,9 +57,9 @@
         "title": "Matching met begeleiders",
         "description": "Doe gestructureerd onderzoek naar AI-veiligheid, onder persoonlijke begeleiding van iemand met minimaal een PhD."
       },
-      "compute": {
-        "title": "Rekenkracht en ondersteuning",
-        "description": "Krijg toegang tot rekenkracht en logistieke ondersteuning voor je project of een open samenwerking."
+      "support": {
+        "title": "Projectondersteuning",
+        "description": "Coördinatie en logistieke ondersteuning voor je project of een open samenwerking, en in sommige gevallen rekenkracht."
       },
       "network": {
         "title": "Landelijk netwerk",
@@ -79,7 +79,7 @@
       },
       "support": {
         "title": "Werk met ondersteuning",
-        "body": "SAIN helpt het onderzoek te coördineren en regelt rekenkracht naar wat het project nodig heeft. Ontwikkel je werk met feedback van een begeleider of met onafhankelijke medeonderzoekers.",
+        "body": "Ontwikkel je werk met feedback van een begeleider of met onafhankelijke medeonderzoekers. SAIN helpt het onderzoek te coördineren en kan voor sommige projecten ook rekenkracht regelen.",
         "agendas": "Bekijk de onderzoeksagenda’s van onze begeleiders",
         "becomeSupervisor": "Word begeleider"
       },

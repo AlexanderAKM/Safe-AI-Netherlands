@@ -25,7 +25,7 @@ import ChapterPrints from "@/components/landing/ChapterPrints";
 import CommunityPrints from "@/components/landing/CommunityPrints";
 import ChapterMap from "@/components/expansion/ChapterMap";
 import FoundingRoleDisclosure from "@/components/expansion/FoundingRoleDisclosure";
-import OpenOnHash from "@/components/expansion/OpenOnHash";
+import OpenOnHash from "@/components/OpenOnHash";
 import type { TimelineStep } from "@/data/openPositions";
 import {
   FOUNDING_APPLICATION_STEPS,

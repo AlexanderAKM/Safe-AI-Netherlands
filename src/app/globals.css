@@ -484,6 +484,39 @@
   transform: translateY(16px);
 }
 
+/* The course-to-career path on /research. The steps rise one after another
+   and the "you" marker walks from the course onto the project. Armed by
+   ProjectPath only while it is still below the fold, like Reveal, so the
+   prerendered figure is the finished one. */
+.project-path-you {
+  bottom: 64%;
+  left: 50%;
+}
+.project-path[data-state="armed"] .project-path-step {
+  clip-path: inset(100% 0 0 0);
+}
+.project-path[data-state="armed"] .project-path-you {
+  opacity: 0;
+}
+.project-path[data-state="in"] .project-path-step {
+  animation: project-path-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+.project-path[data-state="in"] .project-path-you {
+  animation: project-path-walk 1.3s cubic-bezier(0.45, 0, 0.2, 1) 0.75s both;
+}
+@keyframes project-path-rise {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes project-path-walk {
+  0% { opacity: 0; bottom: 38%; left: 16.666%; }
+  14% { opacity: 1; bottom: 38%; left: 16.666%; }
+  48% { bottom: 38%; left: 33.333%; }
+  72% { bottom: 64%; left: 33.333%; }
+  100% { opacity: 1; bottom: 64%; left: 50%; }
+}
+
 /* The founding rings on the /new-chapters map draw in once on arrival, from
    their own centre, after the hero has risen. Pure CSS like the hero, with
    `both` so reduced motion lands them on their end state. */
