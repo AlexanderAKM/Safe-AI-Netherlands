@@ -183,6 +183,7 @@
     },
     "apply": "Apply",
     "fullAgenda": "Read the full research agenda",
+    "fullAgendaOf": "Read {name}’s full research agenda",
     "updated": "Updated {date} at {hour}:{minute}"
   },
   "applyPage": {

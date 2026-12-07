@@ -12,10 +12,14 @@ import snapshot from "./airtableProjects.json";
    only public fields: never a supervisor's email, never Notes.
 
    The view's Name reads "Supervisor: Project title", so the supervisor's name
-   comes from there. Status is the team's own: an accepted project is one open
-   to students, and a full one is still offered but not taking anyone new for
-   now. A record with any other status, or none, is left out rather than
-   guessed at.
+   comes from there; a project with more than one reads "Supervisor & Second
+   supervisor: Project title". The names are the team's to write: the
+   Supervisor link (which shows emails) never leaves Airtable.
+
+   Status is the team's own: an accepted project is one open to students,
+   and a full one is still offered but not taking anyone new for now. A
+   record with any other status, or none, is left out rather than guessed
+   at.
 
    A local test build can point the page at another copy with
    NEXT_PUBLIC_TRACKER_DATA_URL; the live site leaves it unset. */
@@ -29,7 +33,10 @@ export type TrackerStatus = "open" | "in-progress" | "completed" | "full";
 export type TrackerProject = {
   id: string;
   title: string;
-  supervisor?: string;
+  /* In the order the Name gives them, the lead first; empty when the Name
+     has no "Supervisor: " in front. */
+  supervisors: string[];
+  /* The lead supervisor's website, from Airtable. */
   website?: string;
   status: TrackerStatus;
   summary: string;
@@ -125,6 +132,14 @@ function webHref(value: string) {
   }
 }
 
+/* The names in front of the title, "Filip Ilievski & Gabriella Bollici",
+   one by one. */
+const supervisorNames = (names: string) =>
+  names
+    .split(/\s*&\s*/)
+    .map((name) => name.trim())
+    .filter(Boolean);
+
 /* Reads the file the fetch script writes. It also reads the copy loaded from
    GitHub, so nothing in it is taken on trust: a file that is not the tracker
    gives undefined, and the page keeps what it has. Sorted by status and
@@ -147,7 +162,7 @@ export function readTracker(data: unknown): Tracker | undefined {
         {
           id: text(record.id) || name,
           title: named ? named[2] : name,
-          supervisor: named?.[1],
+          supervisors: named ? supervisorNames(named[1]) : [],
           website: webHref(text(record.website)),
           status,
           summary: text(record.description),

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useLiveTracker } from "@/components/research/useLiveTracker";
-import { publications } from "@/data/research";
+import { publications, supervisors } from "@/data/research";
 import { projectHubStats } from "@/data/projects";
 
 /* Counted rather than typed. The old hero carried "6+ Active Projects  ·  20+
@@ -11,10 +11,14 @@ import { projectHubStats } from "@/data/projects";
    number on this page has to be checkable by the reader, because the reader
    is the sort who checks.
 
-   So the numbers come from the same list the projects section shows: the
-   Project Team's tracker (its open projects, and the supervisors behind
-   them), or the hand-kept list when the tracker cannot be loaded. Each
-   counted fact links down to the section it counts.
+   So each number counts the section it links down to. Open projects come
+   from the same list the projects section shows: the Project Team's tracker,
+   or the hand-kept list when the tracker cannot be loaded. Supervisors are
+   the people in the supervisor list (src/data/research.ts), all of them,
+   so the number is the count of faces the reader finds under it. It used to
+   count the names in front of open projects in the tracker instead, which
+   left out supervisors without an open project and could disagree with the
+   list it links to (9 above a list of 13).
 
    The quiet version of a stat row: checkable facts on a hairline. The
    separators are drawn rather than typed, so a screen reader reads the facts
@@ -30,7 +34,7 @@ export default function HeroFacts() {
       ? projectHubStats()
       : {
           openProjects: open.length,
-          supervisors: new Set(open.flatMap((project) => (project.supervisor ? [project.supervisor] : []))).size,
+          supervisors: supervisors.length,
           publications: publications.length,
         };
   const facts = [

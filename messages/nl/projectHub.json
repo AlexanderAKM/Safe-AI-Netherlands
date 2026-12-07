@@ -183,6 +183,7 @@
     },
     "apply": "Aanmelden",
     "fullAgenda": "Lees de volledige onderzoeksagenda",
+    "fullAgendaOf": "Lees de volledige onderzoeksagenda van {name}",
     "updated": "Bijgewerkt op {date} om {hour}.{minute} uur"
   },
   "applyPage": {
