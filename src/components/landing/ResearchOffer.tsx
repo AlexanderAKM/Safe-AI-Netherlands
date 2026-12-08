@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
-import { Cpu, FileText, Globe, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { FileText, Globe, Lifebuoy, UsersThree } from "@phosphor-icons/react/dist/ssr";
 
 /**
  * What the hub gives a researcher, as one strip under the band's claim.
  *
  * These four used to sit inside step one, which made step one carry the whole
  * offer while steps two and three then repeated half of it in prose: step two
- * already says supervisor feedback and compute, step three already shows the
+ * already says supervisor feedback and coordination, step three already shows the
  * NeurIPS and ICLR papers. None of the four is about *choosing a project*, so
  * none of them belonged to that step. Up here they are read by everyone, and
  * the three steps are left as the narrative they were written to be.
@@ -22,7 +22,7 @@ import { Cpu, FileText, Globe, UsersThree } from "@phosphor-icons/react/dist/ssr
  */
 const offer = [
   { id: "matching", icon: UsersThree },
-  { id: "compute", icon: Cpu },
+  { id: "support", icon: Lifebuoy },
   { id: "network", icon: Globe },
   { id: "publication", icon: FileText },
 ];
