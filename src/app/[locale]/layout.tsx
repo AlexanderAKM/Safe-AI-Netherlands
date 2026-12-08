@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
@@ -22,9 +22,14 @@ export function generateStaticParams() {
   return prefixedLocales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: { params: Params }) {
-  if (!isPrefixedLocale(params.locale)) return {};
-  return siteMetadata(params.locale);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!isPrefixedLocale(locale)) return {};
+  return siteMetadata(locale);
 }
 
 export default function LocaleLayout({
@@ -32,11 +37,12 @@ export default function LocaleLayout({
   params,
 }: {
   children: ReactNode;
-  params: Params;
+  params: Promise<Params>;
 }) {
+  const { locale } = use(params);
   // /en/... and any unknown prefix: English is at the root.
-  if (!isPrefixedLocale(params.locale)) notFound();
-  setRequestLocale(params.locale);
+  if (!isPrefixedLocale(locale)) notFound();
+  setRequestLocale(locale);
 
-  return <SiteShell locale={params.locale}>{children}</SiteShell>;
+  return <SiteShell locale={locale}>{children}</SiteShell>;
 }

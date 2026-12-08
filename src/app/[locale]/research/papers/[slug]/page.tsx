@@ -1,3 +1,4 @@
+import { use } from "react";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -55,26 +56,35 @@ export function generateStaticParams(): Params[] {
   return readable.map((paper) => ({ slug: paper.reader.slug }));
 }
 
-export function generateMetadata({ params }: { params: LocaleParams }): Metadata {
-  const paper = findPaper(params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<LocaleParams>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const paper = findPaper(slug);
   if (!paper) return {};
   return {
     title: paper.chipTitle,
     description: paper.featured?.summary ?? `${paper.title}. ${paper.venue}.`,
     alternates: localeAlternates({
-      locale: params.locale,
+      locale,
       path: `/research/papers/${paper.reader.slug}`,
       englishOnly: true,
     }),
   };
 }
 
-export default function PaperPage({ params }: { params: LocaleParams }) {
-  const { locale } = params;
+export default function PaperPage({
+  params,
+}: {
+  params: Promise<LocaleParams>;
+}) {
+  const { locale, slug } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("projectHub");
   const tA11y = useTranslations("common.a11y");
-  const paper = findPaper(params.slug);
+  const paper = findPaper(slug);
   if (!paper) notFound();
   const source = paperSourceName(paper, t("paper.projectPage"));
   const pdf = paper.reader.pdf;

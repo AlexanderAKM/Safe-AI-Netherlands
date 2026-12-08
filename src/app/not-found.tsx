@@ -1,4 +1,4 @@
-import NextNotFound from "next/dist/client/components/not-found-error";
+import NextNotFound from "next/dist/client/components/builtin/not-found";
 
 import SiteShell from "@/components/SiteShell";
 

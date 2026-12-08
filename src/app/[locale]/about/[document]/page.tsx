@@ -9,10 +9,10 @@ import DocumentView from "@/components/DocumentView";
 import { getSainDocument, sainDocuments } from "@/data/sainDocuments";
 
 type DocumentPageProps = {
-  params: {
+  params: Promise<{
     locale: Locale;
     document: string;
-  };
+  }>;
 };
 
 export function generateStaticParams() {
@@ -24,14 +24,15 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: DocumentPageProps): Promise<Metadata> {
-  const document = getSainDocument(params.document);
+  const { locale, document: slug } = await params;
+  const document = getSainDocument(slug);
 
   if (!document) {
     return {};
   }
 
   const t = await getTranslations({
-    locale: params.locale,
+    locale,
     namespace: `about.documents.items.${document.key}`,
   });
 
@@ -39,7 +40,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: localeAlternates({
-      locale: params.locale,
+      locale,
       path: `/about/${document.slug}`,
       /* Until docs/nl/<file> exists, the Dutch page is the English text: it
          names the English page as canonical, and neither page claims a Dutch
@@ -50,15 +51,15 @@ export async function generateMetadata({
 }
 
 export default async function DocumentPage({ params }: DocumentPageProps) {
-  const { locale } = params;
+  const { locale, document: slug } = await params;
   setRequestLocale(locale);
   /* The first read without an explicit locale fixes the locale of the whole
-     render, header and footer included. It happens here, before anything is
-     awaited, as the sync pages' useTranslations does it: the root not-found
+     render, header and footer included. It happens here, before anything but
+     the params is awaited, as the sync pages' useTranslations does it: the root not-found
      element, which every page renders, calls setRequestLocale("en"), and a
      later first read would put this page's shell and links in English. */
   await getTranslations("about");
-  const document = getSainDocument(params.document);
+  const document = getSainDocument(slug);
 
   if (!document) {
     notFound();

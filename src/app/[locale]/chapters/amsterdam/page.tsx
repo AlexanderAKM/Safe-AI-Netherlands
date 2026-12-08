@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 
 import ChapterClose from "@/components/chapters/ChapterClose";
 import ChapterHero from "@/components/chapters/ChapterHero";
@@ -33,9 +33,9 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
-  const { locale } = params;
+  const { locale } = await params;
   const t = await getTranslations({
     locale,
     namespace: "chapters.amsterdam.metadata",
@@ -108,9 +108,9 @@ const pastEvents = pastEventsThisYear(
 export default function AmsterdamPage({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }) {
-  const { locale } = params;
+  const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("chapters.amsterdam");
   const tChapters = useTranslations("chapters");

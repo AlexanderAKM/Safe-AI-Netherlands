@@ -16,10 +16,10 @@ export function generateStaticParams() {
   return localeStaticParams();
 }
 
-export function generateMetadata({ params }: { params: Params }) {
-  return localeMetadata({ params: { ...params, locale: "en" } });
+export async function generateMetadata({ params }: { params: Promise<Params> }) {
+  return localeMetadata({ params: Promise.resolve({ ...(await params), locale: "en" as const }) });
 }
 
-export default function EnglishPage({ params }: { params: Params }) {
-  return <Page params={{ ...params, locale: "en" }} />;
+export default async function EnglishPage({ params }: { params: Promise<Params> }) {
+  return <Page params={Promise.resolve({ ...(await params), locale: "en" as const })} />;
 }
