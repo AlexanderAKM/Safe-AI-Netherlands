@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:22:42.199Z",
+  "updatedAt": "2026-12-08T02:24:22.828Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -499,6 +499,29 @@
       "details": "Starting point: Varun's half-page outline of the idea.\nStill needed: sources for the key claims, and who would have to act first, and how.\nFrictions to work through: the EU's statutory approach versus India's lighter one, data rules under the GDPR and India's data protection act, and whether to bring in the UK AI Security Institute and other Indo-Pacific middle powers.\nRemote. Good for people with a background in EU or Indian AI policy, trade or international relations. Collaborators from India are welcome.",
       "tags": [
         "Governance and Policy"
+      ]
+    },
+    {
+      "id": "reczEJkAyjr9XGHJN",
+      "name": "Michiel Rollier: Start an AI safety community in Ghent",
+      "status": "Project Accepted",
+      "description": "Michiel, a physicist based in Ghent who is moving into AI safety, is setting up an AI safety community in Ghent, Belgium, with support from SAIN. The first steps are finding the people in and around Ghent who care about AI safety, running a first meetup or discussion group, and seeing whether there is enough energy for a lasting local group. Live in or near Ghent, or elsewhere in Flanders, and want to help build it? Join and get in touch with Michiel.",
+      "details": "For anyone in or near Ghent: students, researchers and professionals\nWays to help: organising meetups, running a reading or discussion group, reaching out to the university and local organisations\nSAIN shares its playbook for starting a local group and helps with the first steps",
+      "tags": [
+        "Team Project"
+      ],
+      "website": "https://michielrollier.be/"
+    },
+    {
+      "id": "recSJRLnGVYuNVkWJ",
+      "name": "Tjebbe Boersma: Handing the state to AI agents: what changes, what we lose, and where to stop",
+      "status": "Project Accepted",
+      "description": "AI agents are starting to take over work that civil servants do today: answering freedom-of-information requests, handling objections, deciding on permits and benefits. If that continues, it won't just make government cheaper. It changes who actually exercises power over citizens, who can still understand and correct those decisions, and whether people stay in control at all. This project looks at that shift and writes the result up as a chapter of a Dutch-language GovTech handbook. The central question: if AI agents take over a large share of government processes, where does human judgement disappear, what risks does that create for citizens and for society's ability to correct course, and where should agents not be deployed at all?",
+      "details": "Part 1, one real process up close: pick a real government process (e.g. a Woo request at a ministry or an objection procedure at a municipality), interview the civil servants who run it, and find where the human judgement sits, what an agent could take over, and what could go wrong at scale\nPart 2, civil servants vs. an LLM: score typical government processes on discretion, legal consequences for citizens, reversibility, volume, and how hard it is to take the work back once humans have lost the skill; compare civil servants' scores (via a short questionnaire) with an LLM's, and explain the differences\nPart 3, where not to deploy agents: argue from the cases and your technical knowledge, starting from Prof. Mireille Hildebrandt's Question Zero: does automating this actually deliver anything, all things considered?\nOutput: a chapter for the GovTech handbook, plus a SAIN Substack post for a general audience\nFor 2 to 4 people interested in AI governance and public administration; interviews are with Dutch civil servants, so at least part of the team speaks Dutch\nAbout 4 hours a week for 8 to 10 weeks\nTjebbe organises and arranges introductions to civil servants; a government advisor with governance and AI experience reviews your plan of attack and first draft",
+      "tags": [
+        "Governance and Policy",
+        "Societal Impact",
+        "Team Project"
       ]
     }
   ]
