@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { formatList } from "@/i18n/format";
@@ -41,9 +41,9 @@ const JOIN_MAILTO = `mailto:${INFO_EMAIL}?subject=Joining SAIN`;
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
-  const { locale } = params;
+  const { locale } = await params;
   const t = await getTranslations({
     locale,
     namespace: "openPositions.metadata",
@@ -358,9 +358,9 @@ function StandingApplication() {
 export default function CareersPage({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }) {
-  const { locale } = params;
+  const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("openPositions");
   const tA11y = useTranslations("common.a11y");

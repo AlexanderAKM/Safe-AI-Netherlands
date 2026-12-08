@@ -5,7 +5,7 @@ import ClientMessages from "@/i18n/ClientMessages";
 import { localeAlternates } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen } from "@phosphor-icons/react/dist/ssr";
 
 import Reveal from "@/components/landing/Reveal";
@@ -27,9 +27,9 @@ import FormLanguageNote from "@/components/FormLanguageNote";
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
-  const { locale } = params;
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projectHub.metadata" });
   return {
     title: t("title"),
@@ -107,9 +107,9 @@ function Step({ step, id, title, children }: {
 export default function ResearchPage({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }) {
-  const { locale } = params;
+  const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("projectHub");
   const tA11y = useTranslations("common.a11y");

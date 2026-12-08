@@ -10,13 +10,14 @@ import type { Locale } from "@/i18n/routing";
 /* The privacy policy, at the short address /privacy (docs/privacy_policy.md).
    Laid out like the governing documents under /about. */
 
-type PrivacyPageProps = { params: { locale: Locale } };
+type PrivacyPageProps = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({
   params,
 }: PrivacyPageProps): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({
-    locale: params.locale,
+    locale,
     namespace: `about.documents.items.${privacyPolicy.key}`,
   });
 
@@ -24,7 +25,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: localeAlternates({
-      locale: params.locale,
+      locale,
       path: privacyPolicy.href,
       englishOnly: !hasDocumentIn(privacyPolicy.fileName, "nl"),
     }),
@@ -32,7 +33,7 @@ export async function generateMetadata({
 }
 
 export default async function PrivacyPage({ params }: PrivacyPageProps) {
-  const { locale } = params;
+  const { locale } = await params;
   setRequestLocale(locale);
   // First read before anything is awaited: see about/[document]/page.tsx.
   await getTranslations("about");

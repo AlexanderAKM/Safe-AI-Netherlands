@@ -65,6 +65,9 @@ function urlFor(path: string, locale: (typeof routing.locales)[number]) {
   return `${SITE_URL}${localizePath(path || "/", locale)}`;
 }
 
+// Written once at build time into the static export (required since Next 15).
+export const dynamic = "force-static";
+
 export async function GET() {
   const lastmod = new Date().toISOString();
 

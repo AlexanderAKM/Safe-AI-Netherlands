@@ -15,7 +15,8 @@
  * `npm run i18n:check` runs the --check form, in CI as well.
  *
  * A page in app/[locale] must export a default component that takes
- * `params` (with `locale`). If it exports generateMetadata or
+ * `params`, a Promise of the route params with `locale`, as Next 15
+ * passes them. If it exports generateMetadata or
  * generateStaticParams, the English file passes them through;
  * generateStaticParams is called without arguments, so it must not depend
  * on the locale.
@@ -72,15 +73,15 @@ function wrapperFor(source, rel) {
     }
     if (hasMetadata) {
       lines.push(
-        "export function generateMetadata({ params }: { params: Params }) {",
-        '  return localeMetadata({ params: { ...params, locale: "en" } });',
+        "export async function generateMetadata({ params }: { params: Promise<Params> }) {",
+        '  return localeMetadata({ params: Promise.resolve({ ...(await params), locale: "en" as const }) });',
         "}",
         "",
       );
     }
     lines.push(
-      "export default function EnglishPage({ params }: { params: Params }) {",
-      '  return <Page params={{ ...params, locale: "en" }} />;',
+      "export default async function EnglishPage({ params }: { params: Promise<Params> }) {",
+      '  return <Page params={Promise.resolve({ ...(await params), locale: "en" as const })} />;',
       "}",
       "",
     );
@@ -88,14 +89,14 @@ function wrapperFor(source, rel) {
     if (hasMetadata) {
       lines.push(
         "export function generateMetadata() {",
-        '  return localeMetadata({ params: { locale: "en" } });',
+        '  return localeMetadata({ params: Promise.resolve({ locale: "en" as const }) });',
         "}",
         "",
       );
     }
     lines.push(
       "export default function EnglishPage() {",
-      '  return <Page params={{ locale: "en" }} />;',
+      '  return <Page params={Promise.resolve({ locale: "en" as const })} />;',
       "}",
       "",
     );

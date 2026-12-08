@@ -1,3 +1,4 @@
+import { use } from "react";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,9 +18,9 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
-  const { locale } = params;
+  const { locale } = await params;
   const t = await getTranslations({
     locale,
     namespace: "chapters.groningenEvents.metadata",
@@ -72,9 +73,9 @@ function eventWhen(
 export default function GroningenEventsArchivePage({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }) {
-  const { locale } = params;
+  const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("chapters.groningenEvents");
   const tWhen = useTranslations("chapters.groningenEvents.event.when");

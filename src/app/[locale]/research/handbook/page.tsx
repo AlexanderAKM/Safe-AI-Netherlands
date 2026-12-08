@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -32,9 +32,9 @@ import FormLanguageNote from "@/components/FormLanguageNote";
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
-  const { locale } = params;
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projectHub.handbook.metadata" });
   return {
     title: t("title"),
@@ -234,9 +234,9 @@ function Mode({ n, name, children }: { n: number; name: string; children: ReactN
 export default function ProjectHubHandbookPage({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }) {
-  const { locale } = params;
+  const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("projectHub");
   const tA11y = useTranslations("common.a11y");

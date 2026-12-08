@@ -331,7 +331,7 @@ function ChipRow({ label, note, children }: { label: string; note?: ReactNode; c
    height is its height minus its open details. Re-measured whenever the grid
    or any card resizes, which covers opening, closing, filtering and the
    window width. */
-function useRestRowHeights(gridRef: RefObject<HTMLUListElement>, shown: Project[]) {
+function useRestRowHeights(gridRef: RefObject<HTMLUListElement | null>, shown: Project[]) {
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;

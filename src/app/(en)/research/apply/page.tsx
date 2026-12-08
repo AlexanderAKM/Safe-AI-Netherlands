@@ -10,9 +10,9 @@ import Page, {
 } from "@/app/[locale]/research/apply/page";
 
 export function generateMetadata() {
-  return localeMetadata({ params: { locale: "en" } });
+  return localeMetadata({ params: Promise.resolve({ locale: "en" as const }) });
 }
 
 export default function EnglishPage() {
-  return <Page params={{ locale: "en" }} />;
+  return <Page params={Promise.resolve({ locale: "en" as const })} />;
 }
