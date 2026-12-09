@@ -286,11 +286,12 @@ function StatusLabel({ status }: { status: TrackerStatus }) {
 }
 
 /* What the supervisor has said about room for more people, read with the
-   way in: "2 places" or "Full" from their open places, then their own line
-   ("VU master's only"), as the team writes it in English. Only a project
-   open to students says how many places: a full one's foot already says it
-   is full, so it shows only the note, and one already running or done shows
-   neither. Nothing at all when nobody has said. */
+   way in: "2 places" from their open places, then their own line ("VU
+   master's only"), as the team writes it in English. Only a project open to
+   students says how many places: a full one's foot already says it is full
+   (one with 0 places is read as full, src/data/tracker.ts), so it shows
+   only the note, and one already running or done shows neither. Nothing at
+   all when nobody has said. */
 function AvailabilityLine({ project }: { project: TrackerProject }) {
   const t = useTranslations("projectHub.tracker");
   const places = project.status === "open" ? project.places : undefined;

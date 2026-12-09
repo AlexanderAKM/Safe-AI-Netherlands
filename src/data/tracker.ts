@@ -24,6 +24,9 @@ import snapshot from "./airtableProjects.json";
    Size, Chapter and the supervisor's open places and capacity note are
    newer fields, and a copy written before them has none of them: each is
    left out of a project when empty, and the page shows nothing for it.
+   An accepted project whose supervisors have 0 open places between them is
+   read as full, so it takes no applications until one of them has room,
+   without anyone having to change its status.
 
    A local test build can point the page at another copy with
    NEXT_PUBLIC_TRACKER_DATA_URL; the live site leaves it unset. */
@@ -220,19 +223,20 @@ export function readTracker(data: unknown): Tracker | undefined {
       const status = STATUSES[text(record.status)];
       if (!name || !status) return [];
       const named = name.match(/^([^:]{2,60}):\s+(.+)$/);
+      const places = numbers(record.openPlaces).length > 0 ? Math.max(...numbers(record.openPlaces)) : undefined;
       return [
         {
           id: text(record.id) || name,
           title: named ? named[2] : name,
           supervisors: named ? supervisorNames(named[1]) : [],
           website: webHref(text(record.website)),
-          status,
+          status: status === "open" && places === 0 ? "full" : status,
           summary: text(record.description),
           details: detailLines(text(record.details)),
           ...sortTags(texts(record.tags)),
           size: SIZES[text(record.size).toLowerCase()],
           chapters: texts(record.chapters),
-          places: numbers(record.openPlaces).length > 0 ? Math.max(...numbers(record.openPlaces)) : undefined,
+          places,
           capacityNote: Array.from(new Set(texts(record.capacityNotes))).join("; ") || undefined,
         },
       ];
