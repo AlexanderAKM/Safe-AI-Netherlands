@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -18,37 +18,56 @@ import {
   useCardDisclosure,
 } from "@/components/research/CardDisclosure";
 import CardApplyLabel from "@/components/research/CardApplyLabel";
-import { Count, OWN_IDEA_MAILTO, chipClass } from "@/components/research/ProjectBrowser";
+import { OWN_IDEA_MAILTO } from "@/components/research/ProjectBrowser";
+import ProjectFilterPanel, { type FilterGroupView } from "@/components/research/ProjectFilterPanel";
+import {
+  AVAILABILITIES,
+  FILTER_GROUPS,
+  NO_CHAPTER,
+  NO_FILTERS,
+  filtersFromSearch,
+  isFiltered,
+  narrows,
+  optionsOf,
+  passes,
+  searchWithFilters,
+  valuesOf,
+  type FilterGroup,
+  type Filters,
+} from "@/components/research/projectFilters";
 import { APPLY_PATH, PROJECTS_EMAIL, agendaOf, supervisorOf } from "@/data/research";
 import {
+  knownTags,
+  trackerSizes,
   trackerStatuses,
-  universityOrder,
   type Tracker,
   type TrackerProject,
+  type TrackerSize,
   type TrackerStatus,
 } from "@/data/tracker";
 import { formatList } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { intlLocale, type Locale } from "@/i18n/routing";
 
-/* The Project Team's tracker, in the site's own language: a search, the
-   filters, and the projects as a ruled list.
+/* The Project Team's tracker, in the site's own language: a search, five
+   filter groups (size, topic, who can join, where, availability; see
+   projectFilters.ts), and the projects as a ruled list.
 
-   The filters are all in sight from the start, topic first, since that is
-   what most readers look for; then who can apply (a "VU Only" tag and the
-   like) and thesis level, which come from the tags in Airtable; and the
-   status last, whose counts are the tracker's numbers at a glance. A tag
-   filter shows only once some project carries a tag for it, so an untagged
-   tracker never shows filters that all say 0. As in the hand-kept browser,
-   every answer shows how many projects it would leave.
+   A group shows only once choosing in it could change the list, so a field
+   the team has not filled in yet shows no filter that says 0 everywhere.
+   Every answer shows how many projects it would leave. The filters live in
+   the address (?topic=interpretability&who=masters), so a filtered list can
+   be shared; the address is read once the page is in the browser, and
+   rewritten in place as filters change, without adding to the history.
 
    It opens on its first six, with a button for the rest. Each card opens in
    turn to more about its project (TrackerRow).
 
    Its words are projectHub.finder and projectHub.tracker, which the page
-   hands it through <ClientMessages>. The projects themselves (titles,
-   summaries, topics, details) are Airtable's, in English in every
-   language. */
+   hands it through <ClientMessages>. The tags the site knows (topics, who
+   can join) are named in the reader's language; the projects themselves
+   (titles, summaries, details, a supervisor's capacity note) are Airtable's,
+   in English in every language. */
 
 const PREVIEW_COUNT = 6;
 
@@ -75,44 +94,34 @@ function updatedOn(iso: string, locale: Locale) {
   return { date, hour: part("hour"), minute: part("minute") };
 }
 
-/* A project with no "... Only" tag is open to everyone; one with no thesis
-   tag is not a thesis. */
-const EVERYONE = "everyone";
-const NOT_A_THESIS = "not a thesis";
-const whoOf = (project: TrackerProject) => (project.universities.length ? project.universities : [EVERYONE]);
-const thesesOf = (project: TrackerProject) => (project.theses.length ? project.theses : [NOT_A_THESIS]);
+type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-/* The value of each filter's first answer, which clears the rest. */
-const ALL = "all";
+/* The "... Only" tags, which a card says in its foot ("VU students only")
+   rather than as a tag beside the topics. */
+const UNIVERSITY_TAGS = new Set(["vu", "uva", "rug", "uu"]);
+const isUniversityTag = (value: string) => UNIVERSITY_TAGS.has(value) || / only$/i.test(value);
 
-type Translate = (key: string, values?: Record<string, string>) => string;
-
-/* The thesis tags the site can name in the reader's language, under
-   tracker.theses. Any other tag shows as Airtable writes it. */
-const THESIS_TAGS: Record<string, string> = {
-  "master's thesis": "masters",
-  "bachelor's thesis": "bachelors",
-  "thesis (level open)": "levelOpen",
-};
-
-/* What the chips, the rows and the search call a status, a "who can apply"
-   answer and a thesis tag, in the reader's language. `t` reads
-   projectHub.tracker; `tFinder` projectHub.finder. */
+/* What the chips, the cards and the search call a status, a tag, a size, a
+   chapter and an availability, in the reader's language. `t` reads
+   projectHub.tracker. A tag the site has no words for yet shows as Airtable
+   writes it. */
 const statusName = (status: TrackerStatus, t: Translate) =>
   t(`statuses.${trackerStatuses.find((item) => item.value === status)?.key ?? status}`);
-const whoName = (who: string, tFinder: Translate) =>
-  who === EVERYONE ? tFinder("who.everyone") : tFinder("who.studentsOnly", { universities: who });
-function thesisName(thesis: string, t: Translate) {
-  if (thesis === NOT_A_THESIS) return t("theses.none");
-  const key = THESIS_TAGS[thesis.toLowerCase()];
-  return key ? t(`theses.${key}`) : thesis;
-}
+const tagName = (value: string, t: Translate) => (knownTags.has(value) ? t(`tags.${value}`) : value);
 
 type Labels = {
   status: (status: TrackerStatus) => string;
-  who: (who: string) => string;
-  thesis: (thesis: string) => string;
+  tag: (value: string) => string;
+  /* A filter answer: "Small", "Interpretability", "No chapter", "Has places". */
+  option: (group: FilterGroup, value: string) => string;
 };
+
+/* Labels the site writes are in the reader's language; a tag it does not
+   know yet and a chapter's name are as Airtable writes them, in English. */
+const optionLang = (group: FilterGroup, value: string) =>
+  ((group === "topic" || group === "who") && !knownTags.has(value)) || (group === "where" && value !== NO_CHAPTER)
+    ? "en"
+    : undefined;
 
 /* Universities by every name people search for: "UvA" finds a project whose
    description says "University of Amsterdam", and the other way round. */
@@ -131,11 +140,16 @@ function matches(project: TrackerProject, query: string, labels: Labels) {
     project.summary,
     ...(project.details ?? []),
     labels.status(project.status),
-    project.universities.map(labels.who).join(" "),
-    ...project.theses,
-    /* The tags as the chips name them, so "scriptie" finds a thesis too. */
-    ...project.theses.map(labels.thesis),
+    ...project.universities,
+    /* The tags as Airtable writes them and as the chips name them, so
+       "scriptie" finds a thesis too. */
     ...project.topics,
+    ...project.who,
+    ...project.topics.map(labels.tag),
+    ...project.who.map(labels.tag),
+    project.size ? labels.option("size", project.size) : "",
+    ...project.chapters,
+    project.capacityNote ?? "",
   ].join(" ");
   const haystack = [text, ...UNIVERSITY_NAMES.filter(([pattern]) => pattern.test(text)).map(([, names]) => names)]
     .join(" ")
@@ -153,65 +167,8 @@ function matches(project: TrackerProject, query: string, labels: Labels) {
     );
 }
 
-type Filters = {
-  query: string;
-  statuses: TrackerStatus[];
-  who: string[];
-  theses: string[];
-  topics: string[];
-};
-
-const NO_FILTERS: Filters = { query: "", statuses: [], who: [], theses: [], topics: [] };
-
-/* Within a filter one answer is enough ("VU or UvA"); across filters a
-   project must match each. `skip` leaves one filter out, so that filter's own
-   counts say what choosing an answer would leave. */
-function passes(project: TrackerProject, filters: Filters, labels: Labels, skip?: keyof Filters) {
-  const any = (values: string[], chosen: string[]) => chosen.length === 0 || values.some((v) => chosen.includes(v));
-  return (
-    (skip === "query" || matches(project, filters.query, labels)) &&
-    (skip === "statuses" || any([project.status], filters.statuses)) &&
-    (skip === "who" || any(whoOf(project), filters.who)) &&
-    (skip === "theses" || any(thesesOf(project), filters.theses)) &&
-    (skip === "topics" || any(project.topics, filters.topics))
-  );
-}
-
 const toggle = (list: string[], value: string) =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-
-/* A filter's answers as chips. The first chip is the filter's "all", which
-   clears the rest; a chip that would leave nothing is faded, not hidden. They
-   wrap from md; on a phone the row scrolls sideways instead, fading at its
-   right edge to say "more this way", so the filters do not push the projects
-   off the first screen. */
-type Option = { value: string; label: string; n: number; on: boolean; onClick: () => void };
-
-function ChipGroup({ label, options }: { label: string; options: Option[] }) {
-  return (
-    <div>
-      <p className="mb-1.5 font-sans text-footnote text-navy/60">{label}</p>
-      <div
-        role="group"
-        aria-label={label}
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={option.on}
-            onClick={option.onClick}
-            className={`${chipClass(option.on)} ${option.n === 0 && !option.on ? "opacity-45" : ""}`}
-          >
-            {option.label}
-            <Count n={option.n} active={option.on} />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* Web addresses in a summary or a detail line, made links. Airtable's text is
    plain, so an address the team types in ("Her research agenda: https://...")
@@ -328,6 +285,39 @@ function StatusLabel({ status }: { status: TrackerStatus }) {
   );
 }
 
+/* What the supervisor has said about room for more people, read with the
+   way in: "2 places" or "Full" from their open places, then their own line
+   ("VU master's only"), as the team writes it in English. Only a project
+   open to students says how many places: a full one's foot already says it
+   is full, so it shows only the note, and one already running or done shows
+   neither. Nothing at all when nobody has said. */
+function AvailabilityLine({ project }: { project: TrackerProject }) {
+  const t = useTranslations("projectHub.tracker");
+  const places = project.status === "open" ? project.places : undefined;
+  const note = project.status === "open" || project.status === "full" ? project.capacityNote : undefined;
+  if (places === undefined && !note) return null;
+  return (
+    <p className="inline-flex flex-wrap items-center gap-x-2 text-caption leading-[18px]">
+      {places !== undefined && (
+        <span className={`inline-flex items-center gap-2 font-medium ${places > 0 ? "text-navy" : "text-navy/70"}`}>
+          <span aria-hidden="true" className={`size-2 ${places > 0 ? "bg-navy" : "bg-navy/30"}`} />
+          {t("places", { count: places })}
+        </span>
+      )}
+      {places !== undefined && note && (
+        <span aria-hidden="true" className="text-navy/40">
+          ·
+        </span>
+      )}
+      {note && (
+        <span lang="en" className="text-navy/70">
+          {note}
+        </span>
+      )}
+    </p>
+  );
+}
+
 /* A full project reads as set aside rather than switched off, as on the
    hand-kept cards: a cream-tinted white and its text eased back to 80%. Each
    card stands on its own, with the page showing between them.
@@ -347,7 +337,11 @@ function StatusLabel({ status }: { status: TrackerStatus }) {
    full research agenda, found by their name among the supervisors in
    src/data/research.ts (named, when there is more than one). The details
    open above the foot, so Apply stays at the bottom. A card with neither has
-   nothing to open: its title is plain text and it has no caret. */
+   nothing to open: its title is plain text and it has no caret.
+
+   Under the title, one quiet line says how big the project is and which
+   chapter runs it, when Airtable says; the tags follow, the kinds of work it
+   can be (a thesis, a team project) in orange and its topics in grey. */
 function TrackerRow({ project }: { project: TrackerProject }) {
   const t = useTranslations("projectHub.tracker");
   const tFinder = useTranslations("projectHub.finder");
@@ -359,6 +353,11 @@ function TrackerRow({ project }: { project: TrackerProject }) {
     return href ? [{ name, href }] : [];
   });
   const opens = Boolean(project.details || agendas.length > 0);
+  const meta = [
+    ...(project.size ? [t(`sizes.${project.size}`)] : []),
+    ...project.chapters.map((name) => t("chapter", { name })),
+  ];
+  const kinds = project.who.filter((value) => !isUniversityTag(value));
   return (
     <li
       className={`flex flex-col border border-navy/12 ${
@@ -372,16 +371,34 @@ function TrackerRow({ project }: { project: TrackerProject }) {
         </h3>
         {opens && <CardCaret open={disclosure.open} />}
       </div>
-      {project.theses.length + project.topics.length > 0 && (
-        <ul role="list" className="mb-2 mt-1 flex flex-wrap gap-1.5">
-          {project.theses.map((thesis) => (
-            <li key={thesis} className="border border-orange/50 px-2 py-[3px] text-[12px] leading-4 text-orange-ink">
-              {thesisName(thesis, t)}
+      {meta.length > 0 && (
+        <p className="mt-1 text-caption leading-[18px] text-navy/60">
+          {meta.map((item, i) => (
+            <Fragment key={item}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              {item}
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {kinds.length + project.topics.length > 0 && (
+        <ul role="list" className={`mb-2 flex flex-wrap gap-1.5 ${meta.length > 0 ? "mt-2.5" : "mt-1"}`}>
+          {kinds.map((value) => (
+            <li
+              key={value}
+              lang={knownTags.has(value) ? undefined : "en"}
+              className="border border-orange/50 px-2 py-[3px] text-[12px] leading-4 text-orange-ink"
+            >
+              {tagName(value, t)}
             </li>
           ))}
-          {project.topics.map((topic) => (
-            <li key={topic} lang="en" className="bg-navy/[0.05] px-2 py-1 text-[12px] leading-4 text-navy/70">
-              {topic}
+          {project.topics.map((value) => (
+            <li
+              key={value}
+              lang={knownTags.has(value) ? undefined : "en"}
+              className="bg-navy/[0.05] px-2 py-1 text-[12px] leading-4 text-navy/70"
+            >
+              {tagName(value, t)}
             </li>
           ))}
         </ul>
@@ -417,20 +434,22 @@ function TrackerRow({ project }: { project: TrackerProject }) {
         </CardDetails>
       )}
       {/* Pinned to the card's foot, so the way in lines up across a row.
-          Whose students may apply sits beside it, in orange as on the
-          hand-kept cards: it is the line that decides whether a project is
-          for the reader, so it is read with the way in. */}
+          The availability and whose students may apply sit beside it, the
+          latter in orange as on the hand-kept cards: they are the lines that
+          decide whether a project is for the reader, so they are read with
+          the way in. */}
       <div className={`mx-5 mt-auto pb-5 md:mx-6 md:pb-6 ${full ? "opacity-80" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-navy/10 pt-3.5">
-          {project.universities.length > 0 ? (
-            <p className="text-caption font-medium leading-[18px] text-orange-ink">
-              {tFinder("who.studentsOnly", {
-                universities: formatList(project.universities, locale, "disjunction"),
-              })}
-            </p>
-          ) : (
-            <span />
-          )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <AvailabilityLine project={project} />
+            {project.universities.length > 0 && (
+              <p className="text-caption font-medium leading-[18px] text-orange-ink">
+                {tFinder("who.studentsOnly", {
+                  universities: formatList(project.universities, locale, "disjunction"),
+                })}
+              </p>
+            )}
+          </div>
           {project.status === "open" ? (
             <Link
               href={`${APPLY_PATH}?project=${encodeURIComponent(project.id)}`}
@@ -461,111 +480,64 @@ export default function ProjectTracker({ tracker }: { tracker: Tracker }) {
   const set = (patch: Partial<Filters>) => setFilters((current) => ({ ...current, ...patch }));
   const [expanded, setExpanded] = useState(false);
 
+  /* The page is built without an address, so the filters in it are read
+     once the page is in the browser; only then are later changes written
+     back, or the empty first render would wipe them. */
+  const [addressRead, setAddressRead] = useState(false);
+  useEffect(() => {
+    setFilters(filtersFromSearch(window.location.search));
+    setAddressRead(true);
+  }, []);
+  useEffect(() => {
+    if (!addressRead) return;
+    const { pathname, search, hash } = window.location;
+    const next = searchWithFilters(search, filters);
+    if (next !== search) window.history.replaceState(window.history.state, "", `${pathname}${next}${hash}`);
+  }, [filters, addressRead]);
+
   const labels = useMemo<Labels>(
     () => ({
       status: (status) => statusName(status, t),
-      who: (who) => whoName(who, tFinder),
-      thesis: (thesis) => thesisName(thesis, t),
+      tag: (value) => tagName(value, t),
+      option: (group, value) => {
+        if (group === "size") {
+          return trackerSizes.includes(value as TrackerSize) ? t(`filters.sizes.${value}`) : value;
+        }
+        if (group === "topic" || group === "who") return tagName(value, t);
+        if (group === "where") return value === NO_CHAPTER ? t("filters.noChapter") : value;
+        return (AVAILABILITIES as string[]).includes(value) ? t(`filters.availability.${value}`) : value;
+      },
     }),
-    [t, tFinder],
+    [t],
+  );
+  const search = useCallback(
+    (project: TrackerProject, query: string) => matches(project, query, labels),
+    [labels],
   );
 
   const projects = tracker.projects;
   const shown = useMemo(
-    () => projects.filter((project) => passes(project, filters, labels)),
-    [projects, filters, labels],
+    () => projects.filter((project) => passes(project, filters, search)),
+    [projects, filters, search],
   );
   const visible = expanded ? shown : shown.slice(0, PREVIEW_COUNT);
-  const countWithout = (skip: keyof Filters, test: (project: TrackerProject) => boolean) =>
-    projects.filter((project) => passes(project, filters, labels, skip) && test(project)).length;
 
-  /* The answers each filter offers: only what some project is tagged with. */
-  const universities = useMemo(() => {
-    const present = new Set(projects.flatMap((project) => project.universities));
-    return [
-      ...universityOrder.filter((name) => present.has(name)),
-      ...Array.from(present).filter((name) => !universityOrder.includes(name)),
-    ];
-  }, [projects]);
-  const theses = useMemo(
-    () => Array.from(new Set(projects.flatMap((project) => project.theses))).sort((a, b) => a.localeCompare(b)),
-    [projects],
-  );
-  const topics = useMemo(
-    () => Array.from(new Set(projects.flatMap((project) => project.topics))).sort((a, b) => a.localeCompare(b)),
-    [projects],
-  );
-  const active =
-    filters.query !== "" ||
-    filters.statuses.length > 0 ||
-    filters.who.length > 0 ||
-    filters.theses.length > 0 ||
-    filters.topics.length > 0;
-
-  const topicOptions: Option[] = [
-    {
-      value: ALL,
-      label: tFinder("allTopics"),
-      n: countWithout("topics", () => true),
-      on: filters.topics.length === 0,
-      onClick: () => set({ topics: [] }),
-    },
-    ...topics.map((topic) => ({
-      value: topic,
-      label: topic,
-      n: countWithout("topics", (project) => project.topics.includes(topic)),
-      on: filters.topics.includes(topic),
-      onClick: () => set({ topics: toggle(filters.topics, topic) }),
-    })),
-  ];
-  const whoOptions: Option[] = [
-    {
-      value: ALL,
-      label: tFinder("who.all"),
-      n: countWithout("who", () => true),
-      on: filters.who.length === 0,
-      onClick: () => set({ who: [] }),
-    },
-    ...[EVERYONE, ...universities].map((who) => ({
-      value: who,
-      label: labels.who(who),
-      n: countWithout("who", (project) => whoOf(project).includes(who)),
-      on: filters.who.includes(who),
-      onClick: () => set({ who: toggle(filters.who, who) }),
-    })),
-  ];
-  const thesisOptions: Option[] = [
-    {
-      value: ALL,
-      label: t("anyThesis"),
-      n: countWithout("theses", () => true),
-      on: filters.theses.length === 0,
-      onClick: () => set({ theses: [] }),
-    },
-    ...[...theses, NOT_A_THESIS].map((thesis) => ({
-      value: thesis,
-      label: labels.thesis(thesis),
-      n: countWithout("theses", (project) => thesesOf(project).includes(thesis)),
-      on: filters.theses.includes(thesis),
-      onClick: () => set({ theses: toggle(filters.theses, thesis) }),
-    })),
-  ];
-  const statusOptions: Option[] = [
-    {
-      value: ALL,
-      label: t("allStatuses"),
-      n: countWithout("statuses", () => true),
-      on: filters.statuses.length === 0,
-      onClick: () => set({ statuses: [] }),
-    },
-    ...trackerStatuses.map(({ value }) => ({
+  const groups: FilterGroupView[] = FILTER_GROUPS.filter(
+    (group) => narrows(projects, group) || filters[group].length > 0,
+  ).map((group) => ({
+    group,
+    label: t(`filters.groups.${group}`),
+    options: optionsOf(projects, group, filters[group]).map((value) => ({
       value,
-      label: labels.status(value),
-      n: countWithout("statuses", (project) => project.status === value),
-      on: filters.statuses.includes(value),
-      onClick: () => set({ statuses: toggle(filters.statuses, value) as TrackerStatus[] }),
+      label: labels.option(group, value),
+      lang: optionLang(group, value),
+      n: projects.filter((project) => passes(project, filters, search, group) && valuesOf(project, group).includes(value))
+        .length,
+      on: filters[group].includes(value),
     })),
-  ];
+  }));
+  const active = isFiltered(filters);
+  const clearAll = () => setFilters(NO_FILTERS);
 
   return (
     <div className="flex flex-col gap-6">
@@ -598,10 +570,12 @@ export default function ProjectTracker({ tracker }: { tracker: Tracker }) {
           </label>
         </div>
 
-        {topics.length > 0 && <ChipGroup label={tFinder("topic")} options={topicOptions} />}
-        {universities.length > 0 && <ChipGroup label={tFinder("who.label")} options={whoOptions} />}
-        {theses.length > 0 && <ChipGroup label={tFinder("thesis")} options={thesisOptions} />}
-        <ChipGroup label={t("status")} options={statusOptions} />
+        {groups.length > 0 && (
+          <ProjectFilterPanel
+            groups={groups}
+            onToggle={(group, value) => set({ [group]: toggle(filters[group], value) })}
+          />
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -614,11 +588,11 @@ export default function ProjectTracker({ tracker }: { tracker: Tracker }) {
         {active && (
           <button
             type="button"
-            onClick={() => setFilters(NO_FILTERS)}
+            onClick={clearAll}
             className="inline-flex items-center gap-1.5 text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy"
           >
             <XIcon size={14} aria-hidden="true" />
-            {tFinder("clearFilters")}
+            {t("filters.clearAll")}
           </button>
         )}
       </div>
@@ -653,10 +627,10 @@ export default function ProjectTracker({ tracker }: { tracker: Tracker }) {
           <p className="text-body text-navy/74">{tFinder("noMatch")}</p>
           <button
             type="button"
-            onClick={() => setFilters(NO_FILTERS)}
+            onClick={clearAll}
             className="text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy"
           >
-            {tFinder("clearFilters")}
+            {t("filters.clearAll")}
           </button>
           <p className="text-caption text-navy/60">
             {tFinder.rich("ownIdea", {

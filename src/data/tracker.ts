@@ -21,6 +21,10 @@ import snapshot from "./airtableProjects.json";
    record with any other status, or none, is left out rather than guessed
    at.
 
+   Size, Chapter and the supervisor's open places and capacity note are
+   newer fields, and a copy written before them has none of them: each is
+   left out of a project when empty, and the page shows nothing for it.
+
    A local test build can point the page at another copy with
    NEXT_PUBLIC_TRACKER_DATA_URL; the live site leaves it unset. */
 
@@ -29,6 +33,12 @@ export const TRACKER_DATA_URL =
   "https://raw.githubusercontent.com/AlexanderAKM/Safe-AI-Netherlands/tracker-data/airtableProjects.json";
 
 export type TrackerStatus = "open" | "in-progress" | "completed" | "full";
+
+/* Airtable's Size: small is 2 to 4 weeks with a chapter team member, medium
+   1 to 3 months with an advisor, supervised a thesis or paper with a
+   supervisor. */
+export type TrackerSize = "small" | "medium" | "supervised";
+export const trackerSizes: TrackerSize[] = ["small", "medium", "supervised"];
 
 export type TrackerProject = {
   id: string;
@@ -43,12 +53,26 @@ export type TrackerProject = {
   /* More about the project, shown when its card is opened: Airtable's
      Details field, one point per line. Left out when the field is empty. */
   details?: string[];
-  /* Whose students may apply ("VU", "UvA"); empty means everyone. */
-  universities: string[];
-  /* The thesis levels it can count as ("Master's thesis"); empty means none. */
-  theses: string[];
-  /* Every other tag: topics, and kinds of project such as a team project. */
+  /* What it is about: keys of TOPIC_TAGS, or a tag the site does not know
+     yet, as Airtable writes it. */
   topics: string[];
+  /* Who can join it: keys of WHO_TAGS (the thesis levels, a university only,
+     a team project), or an unknown tag of that kind as Airtable writes it. */
+  who: string[];
+  /* Whose students may apply ("VU", "UvA"), from the "... Only" tags; empty
+     means everyone. */
+  universities: string[];
+  size?: TrackerSize;
+  /* The chapters that run it, by name ("Amsterdam"); empty when the hub runs
+     it. */
+  chapters: string[];
+  /* How many more people its supervisor can take on: 0 is full. With two
+     supervisors, the larger number, since either can take someone on.
+     Left out when nobody has said. */
+  places?: number;
+  /* The supervisor's one line on availability ("VU master's only"), in
+     English as the team writes it. */
+  capacityNote?: string;
 };
 
 export type Tracker = {
@@ -77,6 +101,8 @@ export const trackerStatuses: { value: TrackerStatus; key: string }[] = [
 
 const statusRank = (status: TrackerStatus) => trackerStatuses.findIndex((item) => item.value === status);
 
+const SIZES: Record<string, TrackerSize> = { small: "small", medium: "medium", supervised: "supervised" };
+
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 /* Airtable's tags are in title case ("Formal Methods"); the site writes
@@ -87,27 +113,63 @@ const sentenceCase = (tag: string) =>
     .map((word, i) => (i === 0 || /^[A-Z]{2,}$/.test(word) ? word : word.toLowerCase()))
     .join(" ");
 
-/* The university abbreviations as students write them. */
-const UNIVERSITIES: Record<string, string> = { VU: "VU", UVA: "UvA", RUG: "RUG", UU: "UU" };
-export const universityOrder = Object.values(UNIVERSITIES);
+/* Project Tags mixes two kinds of tag, sorted here by name: what a project
+   is about, and who can join it. The values are the keys of their labels in
+   messages/<locale>/projectHub.json, under tracker.tags, in the order the
+   filters list them. Airtable's names are matched without regard to case or
+   stray spaces ("Security and Privacy " has one). */
+export const TOPIC_TAGS: Record<string, string> = {
+  interpretability: "interpretability",
+  "alignment and rl": "alignment",
+  evaluations: "evaluations",
+  "governance and policy": "governance",
+  "societal impact": "societal",
+  "multi-agent": "multiAgent",
+  "formal methods": "formalMethods",
+  "security and privacy": "security",
+};
+export const WHO_TAGS: Record<string, string> = {
+  "bachelor's thesis": "bachelors",
+  "master's thesis": "masters",
+  "thesis (level open)": "thesisOpen",
+  "vu only": "vu",
+  "uva only": "uva",
+  "rug only": "rug",
+  "uu only": "uu",
+  "team project": "team",
+  "ellis honours project": "ellis",
+};
+export const topicOrder = Object.values(TOPIC_TAGS);
+export const whoOrder = Object.values(WHO_TAGS);
+export const knownTags = new Set([...topicOrder, ...whoOrder]);
 
-/* Project Tags mixes three kinds of tag: "VU Only" and the like say whose
-   students may apply, a tag with "thesis" in it says the project can be a
-   thesis at that level, and the rest are topics and kinds of project. Sorted
-   by pattern rather than by a fixed list, so a tag added in Airtable lands in
-   the right filter on its own. */
+/* The university abbreviations as students write them, for "VU students
+   only" on a card and the application form. */
+const UNIVERSITIES: Record<string, string> = { vu: "VU", uva: "UvA", rug: "RUG", uu: "UU" };
+
+/* A tag the site does not know yet still lands somewhere sensible: "... Only"
+   or anything with "thesis" in it is about who can join, the rest is a
+   topic, written in sentence case as the site writes its own. */
 function sortTags(tags: string[]) {
-  const universities: string[] = [];
-  const theses: string[] = [];
   const topics: string[] = [];
+  const who: string[] = [];
+  const universities: string[] = [];
   for (const tag of tags) {
-    const only = tag.match(/^(.+?)\s+only$/i);
-    if (only) universities.push(UNIVERSITIES[only[1].toUpperCase()] ?? only[1]);
-    else if (/thesis/i.test(tag)) theses.push(sentenceCase(tag));
-    else topics.push(sentenceCase(tag));
+    const name = tag.replace(/\s+/g, " ").trim();
+    const key = name.toLowerCase();
+    const only = name.match(/^(.+?) only$/i);
+    if (TOPIC_TAGS[key]) topics.push(TOPIC_TAGS[key]);
+    else if (WHO_TAGS[key]) who.push(WHO_TAGS[key]);
+    else if (only || /thesis/i.test(name)) who.push(sentenceCase(name));
+    else topics.push(sentenceCase(name));
+    if (only) universities.push(UNIVERSITIES[only[1].toLowerCase()] ?? only[1]);
   }
-  return { universities, theses, topics };
+  return { topics, who, universities };
 }
+
+const numbers = (value: unknown) =>
+  Array.isArray(value) ? value.filter((n): n is number => Number.isInteger(n) && n >= 0) : [];
+const texts = (value: unknown) => (Array.isArray(value) ? value.map(text).filter(Boolean) : []);
 
 /* The Details field as a list: one point per line, blank lines dropped, and
    any bullet typed in front of a line ("- ", "• ") left to the list's own
@@ -167,7 +229,11 @@ export function readTracker(data: unknown): Tracker | undefined {
           status,
           summary: text(record.description),
           details: detailLines(text(record.details)),
-          ...sortTags(Array.isArray(record.tags) ? record.tags.map(text).filter(Boolean) : []),
+          ...sortTags(texts(record.tags)),
+          size: SIZES[text(record.size).toLowerCase()],
+          chapters: texts(record.chapters),
+          places: numbers(record.openPlaces).length > 0 ? Math.max(...numbers(record.openPlaces)) : undefined,
+          capacityNote: Array.from(new Set(texts(record.capacityNotes))).join("; ") || undefined,
         },
       ];
     })
