@@ -1,24 +1,61 @@
 name: Auto-approve webdev PRs
 
-# Personal repos only offer Read/Write for collaborators, so the webdev
-# can't get a Maintain role to bypass the required-review ruleset. This
-# auto-approves her PRs instead; everyone else still needs a real review.
-# Re-runs on each push since stale reviews are dismissed on push.
+# Personal repos only offer Read/Write for collaborators, so nobody but the
+# owner can get a Maintain role to bypass the required-review ruleset. This
+# approves PRs from the people who look after a part of the site instead:
+#
+# - The webdev (SofiaKstk): every PR.
+# - The Project Hub lead (TjebbeHB): only PRs that change nothing but the
+#   Project Hub, the files PROJECT_HUB lists below. A PR that also touches
+#   anything else (another page, shared components, packages, workflows)
+#   is left for a real review.
+#
+# Everyone else still needs a real review. Re-runs on each push, since stale
+# reviews are dismissed on push.
+#
+# It runs on pull_request_target, so it always uses this file as it is on
+# main: a pull request cannot change its own rules by editing this file. It
+# never checks out or runs the pull request's code; it only reads the list
+# of changed files from the API, which keeps pull_request_target safe.
+#
 # Requires: Settings -> Actions -> General -> Workflow permissions ->
 # "Allow GitHub Actions to create and approve pull requests".
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
+  contents: read
   pull-requests: write
 
 jobs:
   auto-approve:
-    if: github.event.pull_request.user.login == 'SofiaKstk'
+    if: >-
+      github.event.pull_request.user.login == 'SofiaKstk' ||
+      github.event.pull_request.user.login == 'TjebbeHB'
     runs-on: ubuntu-latest
     steps:
       - name: Approve PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr review "${{ github.event.pull_request.html_url }}" --approve
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          FILES_URL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files
+          # The Project Hub: /research, /research/apply, /research/handbook
+          # and the paper pages (not /research/opportunities), their
+          # components, data, texts, supervisor photos and papers, and the
+          # scripts that fetch the tracker and size the photos.
+          PROJECT_HUB: >-
+            ^(src/app/(\[locale\]|\(en\))/research/(page\.tsx|apply/|handbook/|papers/)|src/app/research/apply/|src/components/research/|src/data/(research|tracker|projects|projectMenu)\.ts$|src/data/airtableProjects\.json$|messages/(en|nl)/projectHub\.json$|public/photos/supervisors/|public/papers/|scripts/(fetch-airtable-projects|generate-responsive-images)\.mjs$)
+        run: |
+          if [ "$AUTHOR" = "TjebbeHB" ]; then
+            # Every path the PR touches, including the old name of a moved file.
+            gh api --paginate "$FILES_URL" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
+            outside=$(grep -Ev "$PROJECT_HUB" files.txt || true)
+            if [ ! -s files.txt ] || [ -n "$outside" ]; then
+              echo "Not only the Project Hub, so this PR needs a real review. Outside it:"
+              echo "$outside"
+              exit 0
+            fi
+          fi
+          gh pr review "$PR_URL" --approve
