@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T02:24:22.828Z",
+  "updatedAt": "2026-12-09T16:50:13.196Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -13,7 +13,14 @@
         "Master's Thesis",
         "VU Only"
       ],
-      "website": "ilievski.info"
+      "website": "ilievski.info",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "VU master's theses only"
+      ]
     },
     {
       "id": "recFpFMViwSwPV51f",
@@ -26,7 +33,14 @@
         "Master's Thesis",
         "VU Only"
       ],
-      "website": "https://emilevankrieken.com/"
+      "website": "https://emilevankrieken.com/",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "VU master's theses only"
+      ]
     },
     {
       "id": "recyj6Gvvrcakcmpw",
@@ -39,6 +53,10 @@
         "Master's Thesis",
         "UVA Only",
         "ELLIS Honours Project"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -51,7 +69,14 @@
         "Interpretability",
         "Formal Methods"
       ],
-      "website": "faustocarcassi.com"
+      "website": "faustocarcassi.com",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "Prefers to work in person in Amsterdam"
+      ]
     },
     {
       "id": "rec0FSCfyZfbP8fjo",
@@ -62,7 +87,14 @@
       "tags": [
         "Interpretability"
       ],
-      "website": "faustocarcassi.com"
+      "website": "faustocarcassi.com",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "Prefers to work in person in Amsterdam"
+      ]
     },
     {
       "id": "reclVmsNzJ4vgcoXN",
@@ -73,7 +105,14 @@
       "tags": [
         "Alignment and RL"
       ],
-      "website": "faustocarcassi.com"
+      "website": "faustocarcassi.com",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "Prefers to work in person in Amsterdam"
+      ]
     },
     {
       "id": "rec1RWnUFPEoZ7CU7",
@@ -85,7 +124,14 @@
         "Security and Privacy",
         "Societal Impact"
       ],
-      "website": "faustocarcassi.com"
+      "website": "faustocarcassi.com",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "Prefers to work in person in Amsterdam"
+      ]
     },
     {
       "id": "recFzZoZ8hLrxTOep",
@@ -97,7 +143,14 @@
         "Multi-agent",
         "Interpretability"
       ],
-      "website": "faustocarcassi.com"
+      "website": "faustocarcassi.com",
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "capacityNotes": [
+        "Prefers to work in person in Amsterdam"
+      ]
     },
     {
       "id": "reczCBm9JbjkHcWEf",
@@ -110,6 +163,10 @@
         "Alignment and RL",
         "Bachelor's Thesis",
         "Master's Thesis"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -122,6 +179,10 @@
         "Alignment and RL",
         "Master's Thesis",
         "Bachelor's Thesis"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -134,6 +195,10 @@
         "Evaluations",
         "Bachelor's Thesis",
         "Master's Thesis"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -146,6 +211,10 @@
         "Societal Impact",
         "Bachelor's Thesis",
         "Master's Thesis"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -157,6 +226,10 @@
       "tags": [
         "Security and Privacy",
         "Alignment and RL"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Groningen"
       ]
     },
     {
@@ -166,6 +239,10 @@
       "description": "Measure how well current vision-language models understand and narrate visual events, and whether human behavioural and cognitive patterns can improve them. Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Evaluations"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -175,6 +252,10 @@
       "description": "How do LLMs and vision-language models handle language with several readings, missing information, or an implied message, and can linguistics boost their understanding? Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Evaluations"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -184,6 +265,10 @@
       "description": "Find the circuits in LLMs and vision-language models responsible for a specific behaviour, and ask whether they mirror the cognitive and neural mechanisms seen in humans. Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Interpretability"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -194,6 +279,10 @@
       "tags": [
         "Evaluations",
         "Multi-agent"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -205,6 +294,16 @@
       "tags": [
         "Interpretability",
         "Evaluations"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "openPlaces": [
+        0
+      ],
+      "capacityNotes": [
+        "Away until at least January 2027"
       ]
     },
     {
@@ -215,6 +314,16 @@
       "details": "Adapting the scope can mean smaller toy experiments on a specific phenomenon, or finding relevant compute.",
       "tags": [
         "Alignment and RL"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "openPlaces": [
+        0
+      ],
+      "capacityNotes": [
+        "Away until at least January 2027"
       ]
     },
     {
@@ -224,6 +333,16 @@
       "description": "Explore how LLMs themselves can improve reward functions and align them with different moral values. RL on LLMs is compute-intensive, so the scope adapts to the resources available. VU Amsterdam.",
       "tags": [
         "Alignment and RL"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "openPlaces": [
+        0
+      ],
+      "capacityNotes": [
+        "Away until at least January 2027"
       ]
     },
     {
@@ -233,7 +352,8 @@
       "description": "Anything on developing and aligning self-improving agents: scalable oversight, debate, self-play, iterated distillation and amplification. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Alignment and RL"
-      ]
+      ],
+      "size": "Supervised"
     },
     {
       "id": "rec0M2I4B10hwDcvx",
@@ -242,7 +362,8 @@
       "description": "Detect and steer safety-relevant behaviours in LLMs, for example with conceptors as steering matrices. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Interpretability"
-      ]
+      ],
+      "size": "Supervised"
     },
     {
       "id": "recInM1KotrnZeIle",
@@ -251,7 +372,8 @@
       "description": "Study recurrent and hybrid transformer-recurrent LLMs, including how they implement retrieval, in the mechanistic interpretability style of earlier AISIG projects. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Interpretability"
-      ]
+      ],
+      "size": "Supervised"
     },
     {
       "id": "rec0q0VODO10cPIVV",
@@ -264,6 +386,10 @@
         "Alignment and RL",
         "Master's Thesis",
         "VU Only"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -273,6 +399,10 @@
       "description": "Research direction: AI governance and arms control. William can help with thesis conception, development, research and reviews, meeting almost every week, and has 5 to 10 hours a week for it. The Hague.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "The Hague"
       ]
     },
     {
@@ -282,6 +412,10 @@
       "description": "Research direction: AI and crime intelligence analysis. William can help with thesis conception, development, research and reviews, meeting almost every week, and has 5 to 10 hours a week for it. The Hague.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "The Hague"
       ]
     },
     {
@@ -290,7 +424,11 @@
       "status": "Project Accepted",
       "description": "How fast are frontier AI capabilities actually accelerating — and would we notice a trend-break in time to act? Today's best capability tracking (Epoch AI's data, METR's time-horizon measurements) is research-grade: excellent analysis, but not built as infrastructure that regulators, labs, or safety institutes could rely on for consequential decisions. If timelines shorten sharply, the evidence needs to be reproducible, auditable, and hard to fudge — not a chart in a blog post.\n\nThis project applies production MLOps discipline to frontier capability monitoring. The work: (1) define a small set of signals from public sources (e.g. METR time-horizons, benchmark trajectories); (2) build an aggregation layer that flags trend-breaks rather than producing a composite score; (3) prototype the evidence chain — versioned data sourcing, reproducible pipelines, auditable methodology — which is the differentiated gap. The output is a working demo plus a write-up, intended as a contribution to existing efforts (Epoch, METR) rather than a rival, and as a test of whether \"decision-grade monitoring\" is a real bottleneck in the ecosystem.",
       "tags": [],
-      "website": "https://www.linkedin.com/in/dgontzes/"
+      "website": "https://www.linkedin.com/in/dgontzes/",
+      "size": "Medium",
+      "chapters": [
+        "Amsterdam"
+      ]
     },
     {
       "id": "rec3WhDZ0izq0L71h",
@@ -302,7 +440,11 @@
         "Evaluations",
         "Security and Privacy"
       ],
-      "website": "Linkedin - https://www.linkedin.com/in/jeremias-lino-ferrao/, Website - jlferrao.com"
+      "website": "Linkedin - https://www.linkedin.com/in/jeremias-lino-ferrao/, Website - jlferrao.com",
+      "size": "Medium",
+      "chapters": [
+        "Groningen"
+      ]
     },
     {
       "id": "reckAYgxwxo84KtNC",
@@ -312,6 +454,10 @@
       "tags": [
         "Societal Impact",
         "Evaluations"
+      ],
+      "size": "Small",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -321,6 +467,10 @@
       "description": "A team from the SAIN Groningen chapter is writing a position paper for ICML 2027, the International Conference on Machine Learning. A first rough draft was planned for the end of November 2026.",
       "tags": [
         "Team Project"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Groningen"
       ]
     },
     {
@@ -330,6 +480,10 @@
       "description": "An advisory research internship at the University of Groningen on whether physical measurements could help verify how much computing power is used to train or run AI systems, something international agreements on AI would need. Starts in January 2027.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Groningen"
       ]
     },
     {
@@ -339,6 +493,10 @@
       "description": "An incubation team in Utrecht developing their challenge work on risk assessment, safety and governance of AI in medical imaging towards a publication.",
       "tags": [
         "Team Project"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Utrecht"
       ]
     },
     {
@@ -349,6 +507,10 @@
       "tags": [
         "Evaluations",
         "Team Project"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Utrecht"
       ]
     },
     {
@@ -359,6 +521,10 @@
       "tags": [
         "Governance and Policy",
         "Team Project"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Utrecht"
       ]
     },
     {
@@ -366,7 +532,8 @@
       "name": "EMPO project (with PIK Potsdam)",
       "status": "Project In-Progress",
       "description": "A research project from the earlier SAIN Research Hub, run with researchers at the Potsdam Institute for Climate Impact Research. The team has resubmitted its paper to a conference.",
-      "tags": []
+      "tags": [],
+      "size": "Medium"
     },
     {
       "id": "recrP9MzgClBKfWqN",
@@ -375,14 +542,16 @@
       "description": "An essay by William Lippert on AI governance seen through the lens of arms control, getting final revisions and citations before it is published on the SAIN Substack.",
       "tags": [
         "Governance and Policy"
-      ]
+      ],
+      "size": "Small"
     },
     {
       "id": "recisQBrSZKX7NUqW",
       "name": "First reviewed post on the SAIN Substack",
       "status": "Project Completed",
       "description": "The first post on the SAIN Substack to go through the Project Hub's review process, a small project anyone can start with.",
-      "tags": []
+      "tags": [],
+      "size": "Small"
     },
     {
       "id": "recZDF2rj8eU4mxyY",
@@ -392,6 +561,10 @@
       "details": "Open to anyone who wants to take part or help organise, whatever your background.\nApply through the Project Hub and mention W4AIS.",
       "tags": [
         "Societal Impact"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -401,6 +574,10 @@
       "description": "An event in The Hague for civil servants about AI safety and what it means for the Netherlands. Planned for late January or early February 2027.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "The Hague"
       ]
     },
     {
@@ -410,6 +587,10 @@
       "description": "An advanced AI governance course for the first SAIN circle in The Hague, aimed at policy professionals. The format is being finalised.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Medium",
+      "chapters": [
+        "The Hague"
       ]
     },
     {
@@ -417,14 +598,16 @@
       "name": "AI safety advice for the AI Cup 2027",
       "status": "Project In-Progress",
       "description": "SAIN supports the AI Cup 2027 challenge with an AI safety advisor, and may add a small team that works on the challenge alongside.",
-      "tags": []
+      "tags": [],
+      "size": "Medium"
     },
     {
       "id": "rec7W1cuTCSzJP2NR",
       "name": "SAIN Connect, a matching app for SAIN members",
       "status": "Project In-Progress",
       "description": "A small app that matches SAIN members for coffee chats and mentoring, so people new to AI safety find someone to talk to. Being tested within SAIN.",
-      "tags": []
+      "tags": [],
+      "size": "Medium"
     },
     {
       "id": "recqOjWui0ZM1QV10",
@@ -432,7 +615,11 @@
       "status": "Project Accepted",
       "description": "A reading club in Amsterdam West: everyone reads the same AI safety paper or chapter beforehand, and then we discuss it together. Open to anyone, no technical background needed. The first session is being planned.",
       "details": "Apply through the Project Hub and mention the reading club.",
-      "tags": []
+      "tags": [],
+      "size": "Small",
+      "chapters": [
+        "Amsterdam"
+      ]
     },
     {
       "id": "recmp9pvAKl52h5sn",
@@ -441,6 +628,10 @@
       "description": "A piece on AI governance co-written by William Lippert and a VU master's student, for the SAIN Substack.",
       "tags": [
         "Governance and Policy"
+      ],
+      "size": "Small",
+      "chapters": [
+        "The Hague"
       ]
     },
     {
@@ -448,7 +639,11 @@
       "name": "Gabriella Bollici: Open project",
       "status": "Project Accepted",
       "description": "Gabriella is open to project proposals on AI and political narratives in online media (memes, reels, news headlines). Bring your own project idea in this area. VU Amsterdam. Her research agenda: https://docs.google.com/document/d/1pRHCbX31F2Qwf4B6myZ_Wu2Wna3LVc1K6bb_-tXM-Cw/edit",
-      "tags": []
+      "tags": [],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ]
     },
     {
       "id": "recajKoOH7t3nitMZ",
@@ -459,6 +654,10 @@
         "Master's Thesis",
         "Evaluations",
         "Governance and Policy"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
       ]
     },
     {
@@ -470,6 +669,16 @@
         "Master's Thesis",
         "Multi-agent",
         "Security and Privacy"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ],
+      "openPlaces": [
+        1
+      ],
+      "capacityNotes": [
+        "Master's thesis together with the AP"
       ]
     },
     {
@@ -478,7 +687,8 @@
       "status": "Project Accepted",
       "description": "A live map of AI safety research made by Jasper Blank. Papers and posts from arXiv, LessWrong and the Alignment Forum are sorted into research areas, drawn as flowers and based on the Shallow Review of Technical AI Safety, and researchers' open questions are linked to the papers working on them. The map updates daily and language models place the papers, so some placements are wrong. Help review it so it is good enough to share widely: check placements and coverage in an area you know, and test how easy it is to use.",
       "details": "Live version: jasperblank.com/ai-safety-map\nCheck the model-made placements and question links in an area you know well, and note how often they are wrong.\nLook for missing papers, agendas or sources.\nTest it as a newcomer: is it clear what you are looking at, and does it work on a phone and with a keyboard?\nSuggest what would make it easier to trust and reuse, such as a way to report wrong placements, a clearer note on method, and source credits.\nGood for researchers who know an AI safety area well, and for people with UX or web design experience.",
-      "tags": []
+      "tags": [],
+      "size": "Medium"
     },
     {
       "id": "recPDGORJXuhNE3ez",
@@ -489,7 +699,8 @@
       "tags": [
         "Governance and Policy",
         "Societal Impact"
-      ]
+      ],
+      "size": "Medium"
     },
     {
       "id": "recP3QBhmItYqB3JS",
@@ -499,7 +710,8 @@
       "details": "Starting point: Varun's half-page outline of the idea.\nStill needed: sources for the key claims, and who would have to act first, and how.\nFrictions to work through: the EU's statutory approach versus India's lighter one, data rules under the GDPR and India's data protection act, and whether to bring in the UK AI Security Institute and other Indo-Pacific middle powers.\nRemote. Good for people with a background in EU or Indian AI policy, trade or international relations. Collaborators from India are welcome.",
       "tags": [
         "Governance and Policy"
-      ]
+      ],
+      "size": "Medium"
     },
     {
       "id": "reczEJkAyjr9XGHJN",
@@ -510,7 +722,8 @@
       "tags": [
         "Team Project"
       ],
-      "website": "https://michielrollier.be/"
+      "website": "https://michielrollier.be/",
+      "size": "Medium"
     },
     {
       "id": "recSJRLnGVYuNVkWJ",
@@ -522,7 +735,8 @@
         "Governance and Policy",
         "Societal Impact",
         "Team Project"
-      ]
+      ],
+      "size": "Medium"
     }
   ]
 }
