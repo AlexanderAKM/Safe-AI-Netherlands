@@ -573,7 +573,9 @@ export default function ProjectTracker({ tracker }: { tracker: Tracker }) {
         {groups.length > 0 && (
           <ProjectFilterPanel
             groups={groups}
-            onToggle={(group, value) => set({ [group]: toggle(filters[group], value) })}
+            onToggle={(group, value) =>
+              setFilters((current) => ({ ...current, [group]: toggle(current[group], value) }))
+            }
           />
         )}
       </div>
