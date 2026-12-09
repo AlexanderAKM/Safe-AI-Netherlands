@@ -554,28 +554,13 @@
   }
 }
 
-/* From md the dot hangs in the column's inset to the left of "Running now", so
-   the label keeps the same left edge as the title and link below it. On a phone
-   the column has no inset and the dot would sit against the screen edge, so
-   there it stays inline in front of the label. */
 .season-live-dot {
   position: relative;
-  display: inline-block;
-  vertical-align: middle;
-  margin: -2px 8px 0 0;
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 9999px;
   background: var(--color-orange);
-}
-
-@media (min-width: 48rem) {
-  .season-live-dot {
-    position: absolute;
-    top: 50%;
-    left: -15px;
-    margin: -3.5px 0 0;
-  }
 }
 
 .season-live-dot::before,

@@ -138,7 +138,7 @@ function Column({
       <span aria-hidden="true" className={`${SEGMENT[tone]} md:order-last md:mt-6`} />
       <div className={`mt-4 flex flex-1 flex-col justify-end gap-5 md:mt-0 ${INSET[tone]}`}>
         {label && (
-          <p className={`relative -mb-4 font-sans text-footnote ${LABEL[tone]}`}>
+          <p className={`-mb-4 flex items-center gap-2 font-sans text-footnote ${LABEL[tone]}`}>
             {tone === "now" && <span aria-hidden="true" className="season-live-dot" />}
             {label}
           </p>
