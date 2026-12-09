@@ -99,10 +99,12 @@ export default function SeasonBar({
 const LINK =
   "underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy";
 
+/* Every segment is 3px tall so they share a centre line; the thinner dash is
+   drawn through the middle of the "next" one. */
 const SEGMENT = {
-  past: "h-[3px] bg-navy/18",
-  now: "h-[3px] bg-orange",
-  next: "h-0 border-t-[1.5px] border-dashed border-navy",
+  past: "block h-[3px] bg-navy/18",
+  now: "block h-[3px] bg-orange",
+  next: "flex h-[3px] items-center before:block before:w-full before:border-t-[1.5px] before:border-dashed before:border-navy before:content-['']",
 } as const;
 
 const LABEL = {
@@ -133,7 +135,7 @@ function Column({
     <div className={`flex flex-col ${order} [&+&]:mt-10 md:[&+&]:mt-0`}>
       {/* The bar segment spans the whole column, so the three meet edge to
           edge: above the column on a phone, under it from md. */}
-      <span aria-hidden="true" className={`block ${SEGMENT[tone]} md:order-last md:mt-6`} />
+      <span aria-hidden="true" className={`${SEGMENT[tone]} md:order-last md:mt-6`} />
       <div className={`mt-4 flex flex-1 flex-col justify-end gap-5 md:mt-0 ${INSET[tone]}`}>
         {label && (
           <p className={`relative -mb-4 font-sans text-footnote ${LABEL[tone]}`}>
