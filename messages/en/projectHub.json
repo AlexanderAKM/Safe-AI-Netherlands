@@ -430,9 +430,6 @@
     }
   },
   "tracker": {
-    "status": "Status",
-    "anyThesis": "Any",
-    "allStatuses": "All",
     "statuses": {
       "open": "Open",
       "inProgress": "In progress",
@@ -440,11 +437,52 @@
       "full": "Full"
     },
     "fullForNow": "Full for now",
-    "theses": {
-      "none": "Not a thesis",
-      "masters": "Master's thesis",
+    "places": "{count, plural, =0 {Full} one {# place} other {# places}}",
+    "sizes": {
+      "small": "Small project, 2 to 4 weeks",
+      "medium": "Medium project, 1 to 3 months",
+      "supervised": "Supervised: a thesis or paper"
+    },
+    "chapter": "SAIN {name}",
+    "tags": {
+      "interpretability": "Interpretability",
+      "alignment": "Alignment and RL",
+      "evaluations": "Evaluations",
+      "governance": "Governance and policy",
+      "societal": "Societal impact",
+      "multiAgent": "Multi-agent",
+      "formalMethods": "Formal methods",
+      "security": "Security and privacy",
       "bachelors": "Bachelor's thesis",
-      "levelOpen": "Thesis (level open)"
+      "masters": "Master's thesis",
+      "thesisOpen": "Thesis, any level",
+      "vu": "VU only",
+      "uva": "UvA only",
+      "rug": "RUG only",
+      "uu": "UU only",
+      "team": "Team project",
+      "ellis": "ELLIS honours project"
+    },
+    "filters": {
+      "groups": {
+        "size": "Size",
+        "topic": "Topic",
+        "who": "Who can join",
+        "where": "Where",
+        "availability": "Availability"
+      },
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "supervised": "Supervised"
+      },
+      "availability": {
+        "places": "Has places",
+        "full": "Full"
+      },
+      "noChapter": "No chapter",
+      "chosen": "{count} chosen",
+      "clearAll": "Clear all"
     },
     "apply": "Apply",
     "fullAgenda": "Read the full research agenda",

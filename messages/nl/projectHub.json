@@ -430,9 +430,6 @@
     }
   },
   "tracker": {
-    "status": "Status",
-    "anyThesis": "Alle",
-    "allStatuses": "Alle",
     "statuses": {
       "open": "Open",
       "inProgress": "Lopend",
@@ -440,11 +437,52 @@
       "full": "Vol"
     },
     "fullForNow": "Voorlopig vol",
-    "theses": {
-      "none": "Geen scriptie",
-      "masters": "Masterscriptie",
+    "places": "{count, plural, =0 {Vol} one {# plek vrij} other {# plekken vrij}}",
+    "sizes": {
+      "small": "Klein project, 2 tot 4 weken",
+      "medium": "Middelgroot project, 1 tot 3 maanden",
+      "supervised": "Begeleid: een scriptie of paper"
+    },
+    "chapter": "SAIN {name}",
+    "tags": {
+      "interpretability": "Interpreteerbaarheid",
+      "alignment": "Alignment en RL",
+      "evaluations": "Evaluaties",
+      "governance": "Governance en beleid",
+      "societal": "Maatschappelijke impact",
+      "multiAgent": "Multi-agent",
+      "formalMethods": "Formele methoden",
+      "security": "Beveiliging en privacy",
       "bachelors": "Bachelorscriptie",
-      "levelOpen": "Scriptie (niveau open)"
+      "masters": "Masterscriptie",
+      "thesisOpen": "Scriptie, elk niveau",
+      "vu": "Alleen VU",
+      "uva": "Alleen UvA",
+      "rug": "Alleen RUG",
+      "uu": "Alleen UU",
+      "team": "Teamproject",
+      "ellis": "ELLIS-honoursproject"
+    },
+    "filters": {
+      "groups": {
+        "size": "Omvang",
+        "topic": "Onderwerp",
+        "who": "Wie kan meedoen",
+        "where": "Waar",
+        "availability": "Beschikbaarheid"
+      },
+      "sizes": {
+        "small": "Klein",
+        "medium": "Middelgroot",
+        "supervised": "Begeleid"
+      },
+      "availability": {
+        "places": "Plaatsen vrij",
+        "full": "Vol"
+      },
+      "noChapter": "Geen chapter",
+      "chosen": "{count} gekozen",
+      "clearAll": "Alles wissen"
     },
     "apply": "Aanmelden",
     "fullAgenda": "Lees de volledige onderzoeksagenda",
