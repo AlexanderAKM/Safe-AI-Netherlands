@@ -225,6 +225,32 @@
       "photoAlt": "The Dom tower rising over the houses of Utrecht city centre",
       "caption": "Utrecht city centre, where the course meets"
     },
+    "season": {
+      "heading": "This season in Utrecht",
+      "nowLabel": "Running now",
+      "nextLabel": "Coming up",
+      "previous": "Previous events",
+      "thisWeek": "What’s on this week",
+      "summerChallenge": {
+        "when": "6 Jul – 28 Aug",
+        "title": "Win4AISafety summer challenge",
+        "detail": "Six weeks of open research. 42 participants, 12 projects."
+      },
+      "courses": {
+        "when": "18 Nov – 18 Dec",
+        "title": "AI Governance + Technical AI Safety"
+      },
+      "winterChallenge": {
+        "title": "Win4AISafety winter challenge",
+        "detail": "The winter edition of the open research challenge.",
+        "signUp": "Sign up on Kaggle"
+      },
+      "introWeek": {
+        "when": "From 11 January 2027",
+        "title": "AI Safety Intro Week",
+        "detail": "Talks, risk workshops and local AI companies. Dates to be confirmed."
+      }
+    },
     "programs": {
       "heading": "Three free courses run in Utrecht",
       "openLead": "Applications for AI Governance and Technical AI Safety are open.",

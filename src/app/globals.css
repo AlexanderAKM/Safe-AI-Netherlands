@@ -537,6 +537,61 @@
   animation: founding-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* The "Running now" dot on a chapter's season bar: a solid orange dot with a
+   ring breathing out of it, the usual sign that something is live. Two rings
+   run half a cycle apart with no rest between them, so one is always on its
+   way out and the pulse reads as continuous. Only the rings move (transform
+   and opacity), on a steady ease-out. Under reduced motion the block below
+   plays each ring once in 0.01ms and `both` leaves it at opacity 0: a still dot. */
+@keyframes season-live-ring {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* From md the dot hangs in the column's inset to the left of "Running now", so
+   the label keeps the same left edge as the title and link below it. On a phone
+   the column has no inset and the dot would sit against the screen edge, so
+   there it stays inline in front of the label. */
+.season-live-dot {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin: -2px 8px 0 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-orange);
+}
+
+@media (min-width: 48rem) {
+  .season-live-dot {
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    margin: -3.5px 0 0;
+  }
+}
+
+.season-live-dot::before,
+.season-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-orange);
+  animation: season-live-ring 2s cubic-bezier(0.23, 1, 0.32, 1) infinite both;
+}
+
+.season-live-dot::after {
+  animation-delay: -1s;
+}
+
 /* The affiliations line rolls when it is wider than its strip. The track holds
    the list twice, so sliding it by half lands the second copy exactly where
    the first began. Linear and endless; it holds still while a reader points

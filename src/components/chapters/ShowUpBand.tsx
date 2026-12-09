@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import Reveal from "@/components/landing/Reveal";
@@ -16,6 +17,7 @@ export default function ShowUpBand({
   calendarId,
   calendarUrl,
   eventsEmail,
+  lead,
 }: {
   city: string;
   /** The `cal-…` id from the chapter's Luma calendar. */
@@ -23,18 +25,27 @@ export default function ShowUpBand({
   /** Public calendar page, for readers who want the whole thing. */
   calendarUrl: string;
   eventsEmail: string;
+  /** Opens the band above the heading: Utrecht's SeasonBar. The `#events`
+      anchor then moves to the heading, so "See what's on this week" still
+      lands on this week rather than on the season. */
+  lead?: ReactNode;
 }) {
   const t = useTranslations("chapters.showUp");
   const tA11y = useTranslations("common.a11y");
 
   return (
     <section
-      id="events"
+      id={lead ? undefined : "events"}
       aria-labelledby="events-heading"
       className="scroll-mt-36 border-t border-navy/10 bg-cream"
     >
       <div className="shell band-section">
-        <div className="max-w-[var(--container-copy)]">
+        {lead}
+
+        <div
+          id={lead ? "events" : undefined}
+          className={`max-w-[var(--container-copy)] ${lead ? "mt-14 scroll-mt-36" : ""}`}
+        >
           <h2 id="events-heading" className="font-serif text-heading text-navy">
             {t("heading")}
           </h2>

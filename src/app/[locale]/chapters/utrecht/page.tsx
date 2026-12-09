@@ -22,6 +22,7 @@ import PrintStrip, { type Print } from "@/components/chapters/PrintStrip";
 import PublicationChips, {
   type Publication,
 } from "@/components/chapters/PublicationChips";
+import SeasonBar from "@/components/chapters/SeasonBar";
 import ShowUpBand from "@/components/chapters/ShowUpBand";
 import TeamBand, { type TeamMember } from "@/components/chapters/TeamBand";
 import lumaPastEventsUtrecht from "@/data/lumaPastEventsUtrecht.json";
@@ -57,6 +58,8 @@ const LINKTREE_URL = "https://linktr.ee/sainutrecht";
 const LINKEDIN_POSTS_URL = "https://www.linkedin.com/company/sain-utrecht/posts/";
 const DEVPOST_URL =
   "https://win4aisafety-sain-utrecht.devpost.com/project-gallery";
+const WINTER_CHALLENGE_URL =
+  "https://www.kaggle.com/competitions/win-4-ai-safety-winter-challenge-2027/overview";
 /* The autumn 2026 Technical AI Safety curriculum, week by week. The plain
    /d/<id>/ link, so the doc opens in whatever view suits the reader's
    device rather than the mobile one it was shared as. */
@@ -291,6 +294,49 @@ export default function UtrechtPage({
         calendarId={LUMA_CALENDAR_ID}
         calendarUrl={LUMA_PUBLIC_URL}
         eventsEmail={EVENTS_EMAIL}
+        lead={
+          /* The season at a glance, under chapters.utrecht.season. Which item
+             is "now" is set here by hand: move items between the three lists
+             as the season turns. */
+          <SeasonBar
+            heading={t("season.heading")}
+            past={[
+              {
+                when: t("season.summerChallenge.when"),
+                title: t("season.summerChallenge.title"),
+                detail: t("season.summerChallenge.detail"),
+              },
+              {
+                when: t("season.courses.when"),
+                title: t("season.courses.title"),
+              },
+            ]}
+            now={[
+              {
+                title: t("season.winterChallenge.title"),
+                detail: t("season.winterChallenge.detail"),
+                link: {
+                  href: WINTER_CHALLENGE_URL,
+                  label: t("season.winterChallenge.signUp"),
+                },
+              },
+            ]}
+            next={[
+              {
+                when: t("season.introWeek.when"),
+                title: t("season.introWeek.title"),
+                detail: t("season.introWeek.detail"),
+              },
+            ]}
+            nowLabel={t("season.nowLabel")}
+            nextLabel={t("season.nextLabel")}
+            previousHref="#record"
+            previousLabel={t("season.previous")}
+            weekHref="#events"
+            weekLabel={t("season.thisWeek")}
+            newTabLabel={tA11y("opensInNewTab")}
+          />
+        }
       />
 
       <CourseBand
