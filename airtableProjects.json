@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:50:13.196Z",
+  "updatedAt": "2026-12-10T09:12:11.760Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -235,7 +235,7 @@
     {
       "id": "recKzF7KvsQl3NWLD",
       "name": "Sandro Pezzelle: Can vision-language models understand and narrate visual events?",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Measure how well current vision-language models understand and narrate visual events, and whether human behavioural and cognitive patterns can improve them. Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Evaluations"
@@ -248,7 +248,7 @@
     {
       "id": "recXyOYwu5vDFMGhT",
       "name": "Sandro Pezzelle: Ambiguous, underspecified and implicit language in LLMs",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "How do LLMs and vision-language models handle language with several readings, missing information, or an implied message, and can linguistics boost their understanding? Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Evaluations"
@@ -261,7 +261,7 @@
     {
       "id": "reciZC1bKPe2mpZIJ",
       "name": "Sandro Pezzelle: Human-inspired mechanistic interpretability",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Find the circuits in LLMs and vision-language models responsible for a specific behaviour, and ask whether they mirror the cognitive and neural mechanisms seen in humans. Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Interpretability"
@@ -274,7 +274,7 @@
     {
       "id": "recISlMuUd6543gmU",
       "name": "Sandro Pezzelle: Benchmarking LLMs in real communication and collaboration",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Can LLMs be used, and evaluated, in genuinely communicative and collaborative settings? Every project in Sandro's lab can take an AI safety angle. University of Amsterdam.",
       "tags": [
         "Evaluations",
@@ -288,7 +288,7 @@
     {
       "id": "recPR8G0nwmEF4wbp",
       "name": "Leon Eshuijs: Evaluating and interpreting weird or dangerous model behaviour",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Build evaluations or use interpretability methods to study behaviours such as sycophancy, or how models analyse user characteristics when they respond. The topic is brainstormed together, starting from a concrete, tractable question. VU Amsterdam.",
       "details": "Leon points to the proposed projects from Neel Nanda's earlier MATS stream for inspiration.\nLeon is more familiar with some topics than others, so the first step is agreeing a concrete, tractable question.",
       "tags": [
@@ -309,7 +309,7 @@
     {
       "id": "recaD4VbusphXr5jA",
       "name": "Leon Eshuijs: Preventing harmful misalignment during RL training",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Investigate mitigations such as safe exploration, filtering, or penalising harmful responses that could stop RL training from producing harmful behaviour. RL on LLMs is compute-intensive, so the scope adapts to the resources available. VU Amsterdam.",
       "details": "Adapting the scope can mean smaller toy experiments on a specific phenomenon, or finding relevant compute.",
       "tags": [
@@ -329,7 +329,7 @@
     {
       "id": "rec0Tvmj87d6mvSgG",
       "name": "Leon Eshuijs: Using LLMs to align reward functions with moral values",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Explore how LLMs themselves can improve reward functions and align them with different moral values. RL on LLMs is compute-intensive, so the scope adapts to the resources available. VU Amsterdam.",
       "tags": [
         "Alignment and RL"
@@ -348,7 +348,7 @@
     {
       "id": "recs1nG4flif6iqxs",
       "name": "Steven Abreu: Safety of recursively self-improving AI agents",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Anything on developing and aligning self-improving agents: scalable oversight, debate, self-play, iterated distillation and amplification. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Alignment and RL"
@@ -358,7 +358,7 @@
     {
       "id": "rec0M2I4B10hwDcvx",
       "name": "Steven Abreu: Representation engineering and steering",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Detect and steer safety-relevant behaviours in LLMs, for example with conceptors as steering matrices. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Interpretability"
@@ -368,7 +368,7 @@
     {
       "id": "recInM1KotrnZeIle",
       "name": "Steven Abreu: Inside hybrid transformer-recurrent models",
-      "status": "Project Accepted",
+      "status": "Project Full",
       "description": "Study recurrent and hybrid transformer-recurrent LLMs, including how they implement retrieval, in the mechanistic interpretability style of earlier AISIG projects. Brainstorm a specific idea together, or propose your own. Remote.",
       "tags": [
         "Interpretability"
