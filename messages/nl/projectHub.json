@@ -6,7 +6,6 @@
   "actions": {
     "applyForProject": "Meld je aan voor een project",
     "browseProjects": "Bekijk de open projecten",
-    "readProjectHubHandbook": "Lees het Project Hub-handboek",
     "becomeSupervisor": "Word begeleider",
     "emailProjectsTeam": "Mail het projectteam"
   },
@@ -28,14 +27,11 @@
   },
   "why": {
     "heading": "De stap tussen een cursus en een carrière",
-    "body": "In de Project Hub doe je je eerste echte stuk werk in AI-veiligheid, samen met iemand die er al aan werkt. Begeleiders uit heel Nederland zetten de vragen klaar die ze beantwoord willen zien. Jij meldt je aan, het projectteam brengt jullie in contact, en jullie werken er samen aan tot er iets te publiceren valt.",
-    "reasonsIntro": "Waarom mensen zich aanmelden:",
-    "more": "Waarom mensen zich aanmelden, en waar een project naartoe leidt",
     "reasons": {
       "show": "Je hebt iets om te laten zien. Fellowships, promotietrajecten en werkgevers vragen wat je hebt gedaan, en een afgerond project is het antwoord.",
       "notAlone": "Je doet het niet alleen. Er is een begeleider die het vakgebied kent, en een community rond het werk.",
       "findOut": "Je ontdekt of dit werk bij je past, in weken in plaats van jaren.",
-      "fitsTime": "Het past in de tijd die je hebt, van één avond tot een hele scriptie."
+      "fitsTime": "Het past in de tijd die je hebt, van een paar weken tot een hele scriptie."
     }
   },
   "path": {
@@ -59,7 +55,6 @@
   },
   "eligibility": {
     "heading": "Je hoeft niet aan een universiteit te werken om dit werk te doen",
-    "offer": "Het aanbod van SAIN past in één zin: breng je expertise in bij AI-veiligheid, en de community, begeleiding en ondersteuning staan klaar om je verder te helpen.",
     "openTo": "De hub staat open voor iedereen met voldoende achtergrond:",
     "groups": {
       "students": "Studenten op bachelor-, master- of PhD-niveau",
@@ -67,275 +62,42 @@
       "policy": "Beleidsprofessionals",
       "unaffiliated": "Mensen die nergens formeel aan verbonden zijn"
     },
-    "remote": "Op afstand meedoen kan prima. Je kunt je doorlopend aanmelden, dus wanneer je er klaar voor bent, en bij begeleide projecten hoor je binnen een werkweek van ons.",
-    "notAJob": "Eén ding is de hub niet: een baan. SAIN betaalt geen vergoedingen of salarissen; meedoen is vrijwillig en bedoeld om van te leren. Wat SAIN wel biedt, is begeleiding, coördinatie en, binnen redelijke grenzen, hulp bij de kosten van rekenkracht en bij reizen naar conferenties.",
-    "more": "Wie zich kan aanmelden, en wat SAIN wel en niet biedt"
+    "offerHeading": "Wat SAIN wel en niet biedt",
+    "offer": "SAIN biedt begeleiding, coördinatie en, binnen redelijke grenzen, hulp bij de kosten van rekenkracht en bij reizen naar conferenties. Op afstand meedoen kan prima. De hub is geen baan: SAIN betaalt geen vergoedingen of salarissen, en meedoen is vrijwillig en bedoeld om van te leren."
   },
   "process": {
     "heading": "Van open vraag tot gepubliceerd resultaat",
-    "intro": "Elk project in de hub doorloopt dezelfde drie stappen. Het handboek beschrijft ze uitgebreid; dit is de grote lijn.",
+    "intro": "Elk project in de hub doorloopt dezelfde drie stappen. <link>Het handboek</link> beschrijft ze uitgebreid.",
     "stepsLabel": "De drie stappen van een project",
-    "choose": {
-      "title": "Kies een project",
-      "intro": "Er zijn drie manieren om in te stappen, en alle drie zijn heel gewoon.",
-      "routes": {
-        "supervisor": "<lead>Doe mee aan het project van een begeleider.</lead> Elk project dat een begeleider van SAIN aanbiedt, staat op deze pagina. Kies er een dat bij je achtergrond past en geef je interesse door; het projectteam brengt je in contact met de begeleider.",
-        "open": "<lead>Doe mee aan een open samenwerking.</lead> Sommige projecten lopen zonder formele begeleiding. Eén persoon leidt het project, meestal degene die het heeft opgezet, en SAIN brengt deelnemers bij elkaar en ondersteunt het werk.",
-        "own": "<lead>Kom met je eigen idee.</lead> Schrijf een kort voorstel: de vraag, waarom die ertoe doet, hoe je die zou onderzoeken en wat je nodig hebt. Het projectteam van SAIN beoordeelt het voorstel en kan je helpen het verder uit te werken als het nog niet helemaal af is."
+    "steps": {
+      "choose": {
+        "title": "Kies een project",
+        "body": "Doe mee aan het project van een begeleider, sluit aan bij een open samenwerking, of kom met je eigen idee. Het werk kan technisch zijn, over governance of beleid gaan, of conceptueel zijn."
       },
-      "criteria": "Niet elke waardevolle bijdrage is een onderzoekspaper: het werk kan technisch zijn, over governance of beleid gaan, of conceptueel zijn. Bij het kiezen van projecten let het team op drie dingen: relevantie voor Nederland en Europa, relevantie voor transformatieve AI, en of het project met een klein budget kan slagen. Twijfel je of een onderwerp onder AI-veiligheid valt? Dan is het antwoord in principe ja, zolang je aannemelijk kunt maken hoe het werk de risico’s van transformatieve AI kleiner maakt."
+      "support": {
+        "title": "Werk met ondersteuning",
+        "body": "Jij stuurt het dagelijkse werk. Je begeleider helpt het project af te bakenen, bekijkt experimenten en concepten, en jullie zien elkaar wekelijks of om de week."
+      },
+      "publish": {
+        "title": "Publiceer je resultaten",
+        "body": "Een project is af als de hoofdvraag is beantwoord, ook als het antwoord negatief is, en het resultaat is gepubliceerd: als paper, beleidsnotitie, tool of post."
+      }
     },
-    "support": {
-      "title": "Werk met ondersteuning",
-      "apply": "Vul het aanmeldformulier in; bij begeleide projecten hoor je binnen een werkweek van ons. Is er een match, dan krijg je officieel een begeleider toegewezen en krijgt het project een eigen kanaal in de community.",
-      "relationship": "Begeleiding is samenwerken, geen college. Jij stuurt het dagelijkse werk; je begeleider helpt het project realistisch af te bakenen, bekijkt experimenten en concepten en grijpt in als een richting niets meer oplevert. Jullie zien elkaar wekelijks of om de week, en per project spreek je vooraf af hoeveel tijd je erin steekt: vijf tot tien uur per week naast je studie, of iets wat dichter bij fulltime ligt.",
-      "supervisors": "Begeleiders komen van universiteiten, uit het bedrijfsleven en van de overheid. In de wetenschap zijn het meestal promovendi of mensen met een hogere functie; daarbuiten hebben ze een aantal jaar ervaring in een relevante seniorfunctie. SAIN kan soms rekenkracht betalen, afhankelijk van de kosten, en projecten die weinig rekenkracht vragen worden aangemoedigd. Op afstand meedoen kan het hele project door.",
-      "meetSupervisors": "Maak kennis met de begeleiders"
-    },
-    "publish": {
-      "title": "Publiceer je resultaten",
-      "complete": "Een project is af als de hoofdvraag goed genoeg is beantwoord, ook als het antwoord negatief is, en het resultaat in een presentabele vorm is gepubliceerd: als paper, beleidsnotitie, evaluatie of opensourcetool, of als blogpost op de Substack van SAIN of op LessWrong. Je krijgt feedback op je concepten, en SAIN kan binnen redelijke grenzen helpen bij reizen naar conferenties.",
-      "proof": "Dat is geen theorie. Werk uit deze community is geaccepteerd op workshops van NeurIPS en ICLR, en daar komen de meeste eerste bijdragen in dit vakgebied terecht.",
-      "seeHallOfFame": "Bekijk wat er is gepubliceerd"
-    }
+    "startSmaller": "Nog niet toe aan een project? <link>Begin kleiner, vanaf één avond</link>"
   },
   "hallOfFame": {
     "heading": "Eregalerij",
     "body": "Elk afgerond project komt hier terecht, in welke vorm ook: een paper, een beleidsnotitie, een tool of een post. Werk uit deze community is geaccepteerd op workshops van NeurIPS en ICLR, en daar komen de meeste eerste bijdragen in dit vakgebied terecht.",
     "featured": "Uitgelichte papers",
-    "everything": "Alles wat tot nu toe is gepubliceerd",
-    "more": "De uitgelichte papers, en alle {count} publicaties",
+    "more": "Alle {count} publicaties",
     "allPublications": "Alle publicaties uit de SAIN-community"
   },
-  "start": {
-    "heading": "Begin op de schaal die bij je past",
-    "intro": "Eén aanmeldformulier geldt voor elk project op deze pagina. Is een scriptie nu nog te veel? Begin dan kleiner: met het meeste uit de lijst hieronder kun je deze week al aan de slag.",
-    "helpRun": {
-      "kicker": "Hulp gezocht",
-      "heading": "Help de Project Hub zelf draaien",
-      "body": "De Project Hub is nieuw, en het team erachter is nog klein. De meeste mensen die nu helpen, koppelen studenten aan scriptiebegeleiders. Alles op landelijk niveau, en alles buiten de universiteiten, ligt nog vooral bij één persoon. Geef er een paar uur per week aan en help projecten van de grond te krijgen: begeleiders vinden, mensen aan elkaar voorstellen, projecten op koers houden. Omdat de hub net begint, bepaal je mee wat hij wordt.",
-      "action": "Laat ons weten dat je wilt helpen",
-      "time": "Een paar uur per week, zo lang als het je past"
-    },
-    "more": "Het aanmeldformulier en {count} manieren om in te stappen",
-    "form": {
-      "heading": "Het aanmeldformulier",
-      "body": "Het kost ongeveer tien minuten. Noem maximaal drie open projecten of beschrijf je eigen idee, en geef aan hoeveel uur per week je zeker kunt vrijmaken. Het projectteam reageert binnen een werkweek."
-    },
-    "menu": {
-      "heading": "Weet je niet waar je moet beginnen?",
-      "intro": "Hier zijn {count} manieren om in te stappen, gesorteerd op hoeveel tijd ze kosten. Twijfel je nog? Mail <email>{address}</email>, dan denken we met je mee."
-    }
-  },
-  "menu": {
-    "filterLabel": "Soort project",
-    "kinds": {
-      "all": "Alles",
-      "research": "Onderzoek",
-      "policy": "Beleid",
-      "community": "Community",
-      "media": "Schrijven en media"
-    },
-    "pickOne": "Kies er een voor me",
-    "wheel": {
-      "label": "Een rad met één vak voor elke manier om in te stappen, afwisselend oranje, wit en donkerblauw.",
-      "heading": "Laat het rad beslissen",
-      "intro": "Oranje, wit of blauw, het maakt niet uit. Draai, en probeer gewoon wat eruit komt. Met de meeste kun je deze week al beginnen, en je kunt altijd opnieuw draaien.",
-      "spin": "Draai",
-      "spinButton": "Draai aan het rad",
-      "spinning": "Het rad draait…",
-      "landed": "Het rad zegt",
-      "spinAgain": "Draai opnieuw",
-      "close": "Sluiten"
-    },
-    "groups": {
-      "evening": {
-        "name": "Een avond",
-        "line": "Klein, en het telt."
-      },
-      "weekend": {
-        "name": "Een weekend",
-        "line": "Genoeg tijd om één ding te maken."
-      },
-      "weeks": {
-        "name": "Een paar weken",
-        "line": "Met anderen, of met een adviseur."
-      },
-      "semester": {
-        "name": "Een semester",
-        "line": "De grote, meestal met een begeleider."
-      }
-    },
-    "matched": "met een begeleider",
-    "highlightLabel": "hulp gezocht",
-    "result": "Je eindigt met",
-    "first": "Eerste stap",
-    "tellUs": "Laat ons weten dat je begint",
-    "legend": "Alles wat gemarkeerd is met “met een begeleider” koppelen we eerst aan een begeleider of adviseur, dus dat loopt via het aanmeldformulier. Met al het andere kun je gewoon beginnen. Laat het projectteam weten wanneer je dat doet, dan kunnen we helpen en anderen naar je doorsturen.",
-    "items": {
-      "representative": {
-        "name": "Bel of mail een volksvertegenwoordiger",
-        "time": "30 min",
-        "result": "Een vraag over AI-veiligheid op de agenda van iemand die erover stemt.",
-        "first": "Kies één Kamerlid of gemeenteraadslid. We hebben een kort script dat je kunt aanpassen."
-      },
-      "discussion": {
-        "name": "Organiseer een gesprek met mensen die je kent",
-        "time": "1 avond",
-        "result": "Vier tot acht mensen die voor het eerst hebben nagedacht over de risico’s van AI.",
-        "first": "Kies één vraag en één korte tekst of video. Een eettafel, een woonkamer of een lunchpauze is genoeg."
-      },
-      "shareVideo": {
-        "name": "Deel één video over AI-veiligheid, met je eigen toelichting",
-        "time": "20 min",
-        "result": "Een post in je eigen woorden die mensen die jou vertrouwen zullen lezen.",
-        "first": "Kies een video die je naar een vriend zou sturen, en schrijf in drie zinnen waarom die voor jou belangrijk is."
-      },
-      "askPolicy": {
-        "name": "Vraag je werkgever of universiteit naar het AI-beleid",
-        "time": "1 uur",
-        "result": "Een antwoord, en meestal een gesprek dat er eerst niet was.",
-        "first": "Stuur één mail naar de verantwoordelijke. Vraag wat de regels zijn en wie erover beslist."
-      },
-      "bringSomeone": {
-        "name": "Neem iemand nieuw mee naar een SAIN-evenement",
-        "time": "1 avond",
-        "result": "Eén persoon meer in de zaal, en iemand om het achteraf mee na te bespreken.",
-        "first": "Zoek het volgende evenement van je chapter op en stuur het door met een persoonlijke regel."
-      },
-      "substack": {
-        "name": "Schrijf een post voor de Substack van SAIN",
-        "time": "1 weekend",
-        "result": "Een gepubliceerd stuk met jouw naam erboven.",
-        "first": "Stuur ons een pitch van drie regels. We lezen een concept mee voordat het online gaat."
-      },
-      "explainerVideo": {
-        "name": "Maak een korte uitlegvideo",
-        "time": "1 weekend",
-        "result": "Twee minuten die één idee helder uitleggen.",
-        "first": "Kies één begrip, schrijf eerst het script en film met je telefoon."
-      },
-      "translate": {
-        "name": "Vertaal een uitleg naar het Nederlands",
-        "time": "1 weekend",
-        "result": "Een goede tekst over AI-veiligheid die Nederlandse lezers eindelijk kunnen delen.",
-        "first": "Kies een tekst en vraag de auteur of een vertaling welkom is."
-      },
-      "consultation": {
-        "name": "Reageer op een internetconsultatie van de overheid",
-        "time": "1 weekend",
-        "result": "Een ingediende reactie die ambtenaren moeten lezen.",
-        "first": "Zoek naar open consultaties over AI of digitaal beleid. We kunnen meelezen."
-      },
-      "opinionPiece": {
-        "name": "Schrijf een opiniestuk voor een krant",
-        "time": "1 weekend",
-        "result": "Een pitch bij een redacteur en, met wat geluk, je naam in de krant.",
-        "first": "Eén argument, 600 woorden, gekoppeld aan iets wat deze week in het nieuws is."
-      },
-      "redTeam": {
-        "name": "Test een chatbot op zwakke plekken en schrijf op wat je vond",
-        "time": "1 weekend",
-        "result": "Een kort rapport met voorbeelden die anderen kunnen nagaan.",
-        "first": "Kies één model en één soort fout: vleierij, jailbreaks of overtuigen."
-      },
-      "lunchTalk": {
-        "name": "Geef een lunchlezing op je werk of bij je studievereniging",
-        "time": "1 weekend",
-        "result": "Twintig minuten voor mensen die nooit op een link over AI-veiligheid zouden klikken.",
-        "first": "Vraag eerst om een plek in het programma. We kunnen slides delen om mee te beginnen."
-      },
-      "readingClub": {
-        "name": "Begin een leesclub",
-        "time": "6 weken",
-        "result": "Een groep die om de week bij elkaar komt en zelf de teksten kiest.",
-        "first": "Zoek een ruimte, vijf mensen en een eerste tekst. Laat het ons dan weten, zodat we anderen naar je kunnen doorsturen."
-      },
-      "policyPaper": {
-        "name": "Schrijf een beleidsnotitie",
-        "time": "4 tot 8 weken",
-        "result": "Een korte notitie voor een ministerie, een gemeente of een toezichthouder.",
-        "first": "Meld je aan met de vraag die je wilt beantwoorden. We zoeken een adviseur met ervaring bij de overheid."
-      },
-      "reproduce": {
-        "name": "Reproduceer een resultaat uit een veiligheidspaper",
-        "time": "3 tot 6 weken",
-        "result": "Code en een verslag die laten zien of het resultaat standhoudt.",
-        "first": "Kies een paper met openbare code. Een adviseur helpt je de omvang te bepalen."
-      },
-      "sprint": {
-        "name": "Doe mee aan een onderzoekssprint of hackathon",
-        "time": "1 weekend",
-        "result": "Een ingediende inzending, en een team dat je misschien wilt houden.",
-        "first": "Laat ons weten welke sprint. We helpen je teamgenoten te vinden in je stad."
-      },
-      "event": {
-        "name": "Organiseer een evenement of gastcollege",
-        "time": "4 tot 6 weken",
-        "result": "Een volle zaal en een spreker die hun tijd waard is.",
-        "first": "Begin bij het publiek: wie moet er zijn, en wat moeten ze meenemen?"
-      },
-      "demo": {
-        "name": "Bouw een kleine demo die een risico laat zien",
-        "time": "4 weken",
-        "result": "Iets wat mensen zelf kunnen uitproberen, en dat werkt beter dan een slide.",
-        "first": "Eén gedrag, één pagina. Schets het voordat je het bouwt."
-      },
-      "interview": {
-        "name": "Interview een onderzoeker voor een podcast of artikel",
-        "time": "3 weken",
-        "result": "Een gesprek dat iemands werk begrijpelijk maakt.",
-        "first": "Kies de onderzoeker en drie vragen. We kunnen je in contact brengen."
-      },
-      "schoolClass": {
-        "name": "Geef een les op een middelbare school",
-        "time": "3 weken",
-        "result": "Eén les, dertig leerlingen, en een docent die je misschien terugvraagt.",
-        "first": "Vraag het aan een school die je kent, en begin met een bestaand lesplan."
-      },
-      "sectorMap": {
-        "name": "Breng in kaart wie in jouw sector aan AI-veiligheid werkt",
-        "time": "3 weken",
-        "result": "Een overzicht dat ons, en anderen, laat zien met wie we moeten praten.",
-        "first": "Kies een sector die je van binnenuit kent: de zorg, de financiële sector of de overheid."
-      },
-      "runTheHub": {
-        "name": "Help de Project Hub draaien",
-        "time": "Een paar uur per week",
-        "result": "Projecten die van de grond kwamen omdat jij hielp, en inspraak in wat de hub wordt.",
-        "first": "Mail het projectteam hoeveel uur je hebt en wat je graag oppakt."
-      },
-      "thesis": {
-        "name": "Bachelor- of masterscriptie",
-        "time": "4 tot 6 maanden",
-        "result": "Een scriptie over een vraag die een begeleider beantwoord wil zien.",
-        "first": "Lees de open projecten, noem er maximaal drie in het formulier, en kijk wat je opleiding vereist."
-      },
-      "paper": {
-        "name": "Paper voor een conferentie of workshop",
-        "time": "3 tot 6 maanden",
-        "result": "Een ingediende paper, geschreven met je begeleider.",
-        "first": "Meld je aan voor een onderzoeksproject en geef aan dat een paper je doel is."
-      },
-      "positionPaper": {
-        "name": "Position paper met een groep",
-        "time": "3 maanden",
-        "result": "Een gedeeld standpunt waar meerdere mensen achter staan.",
-        "first": "Meld je aan met het standpunt dat je wilt verdedigen. We zoeken medeauteurs."
-      },
-      "placement": {
-        "name": "Adviesproject of stage voor je opleiding",
-        "time": "5 tot 6 maanden",
-        "result": "De stage die je opleiding vereist, besteed aan AI-veiligheid.",
-        "first": "Stuur ons de eisen van je opleiding en je startdatum."
-      },
-      "studentGroup": {
-        "name": "Begin een studentengroep in je stad",
-        "time": "1 semester",
-        "result": "Een groep die blijft bestaan nadat jij bent afgestudeerd.",
-        "first": "Zoek twee medeoprichters. Wij zorgen voor het cursusmateriaal en het netwerk."
-      }
-    }
+  "helpRun": {
+    "kicker": "Hulp gezocht",
+    "heading": "Help de Project Hub zelf draaien",
+    "body": "De Project Hub is nieuw, en het team erachter is nog klein. Geef er een paar uur per week aan en help projecten van de grond te krijgen: begeleiders vinden, mensen aan elkaar voorstellen, projecten op koers houden. Omdat de hub net begint, bepaal je mee wat hij wordt.",
+    "action": "Laat ons weten dat je wilt helpen",
+    "time": "Een paar uur per week, zo lang als het je past"
   },
   "publications": {
     "readPaper": "Lees de paper"
@@ -346,7 +108,7 @@
     "agendaLink": "Onderzoeksagenda (opent in een nieuw tabblad)",
     "supervise": {
       "heading": "Begeleid het volgende project",
-      "body": "Heb je ruime ervaring in een relevant vakgebied, meestal als promovendus of hoger in de wetenschap of een aantal jaar in een seniorfunctie in het bedrijfsleven of het beleid, en lijkt het werk hierboven iets wat jij zou kunnen begeleiden? Meer begeleiders betekent meer projecten. Je hoeft nog geen expert in AI-veiligheid te zijn. Begeleiden kan goed op afstand, hoe vaak je afspreekt bepaal je per project, en het projectteam regelt de coördinatie om je heen. Vul het begeleidersformulier in, dan nemen we contact met je op over de volgende stappen."
+      "body": "Heb je ruime ervaring in een relevant vakgebied, meestal als promovendus of hoger in de wetenschap of een aantal jaar in een seniorfunctie in het bedrijfsleven of het beleid? Meer begeleiders betekent meer projecten. Je hoeft nog geen expert in AI-veiligheid te zijn. Begeleiden kan goed op afstand, en het projectteam regelt de coördinatie om je heen."
     }
   },
   "availability": {

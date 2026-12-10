@@ -1,18 +1,16 @@
 import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import type { ReactNode } from "react";
 
-/* The Project Hub page's fold. The hero, the people and the projects stay
-   open; every band after them shows its heading and the paragraph that
-   argues it, and folds the rest behind this row. It is the house disclosure
-   row from the careers pages (a hairline, a caret that turns), full width,
-   with a label that says what is inside, so the page reads as a set of
-   answers before anyone opens one. One fold per band: nothing inside folds
+/* The Project Hub page's fold. The page is open: it folds only a long list
+   whose best part is already shown, which today is the full record of
+   publications under the hall of fame's featured papers. It is the house
+   disclosure row from the careers pages (a hairline, a caret that turns),
+   full width, with a label that says what is inside. Nothing inside folds
    again.
 
-   A named group (group/fold), because what it folds has groups of its own
-   (the paper cards, the menu's rows), and an unnamed group would light up
-   all their hover states at once. Links into a fold are opened by
-   <OpenOnHash>. */
+   A named group (group/fold), because what it folds can have groups of its
+   own, and an unnamed group would light up all their hover states at once.
+   Links into a fold are opened by <OpenOnHash>. */
 export default function SectionFold({
   id,
   label,

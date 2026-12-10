@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { APPLY_PATH } from "@/data/research";
-import { menuItems, startMail, type MenuItem } from "@/data/projectMenu";
+import { menuItems, startMail, type MenuItem } from "@/data/waysIn";
 import { Link } from "@/i18n/navigation";
 
 /* "Leave it to the wheel": for anyone who would rather just give something a
@@ -21,9 +21,9 @@ import { Link } from "@/i18n/navigation";
    lands on the transition's end, or on a timer just after it, since a
    transition in a background tab may never report its end.
 
-   Its words are projectHub.menu (wheel.*, items.*). It is not on the page
-   itself: ProjectWheelDialog opens it over the page from a button in the
-   menu, so it has no frame of its own. */
+   Its words are getInvolved.waysIn (wheel.*, items.*). It is not on the
+   page itself: WaysInWheelDialog opens it over the page from a button in
+   the menu, so it has no frame of its own. */
 
 const ORANGE = "#FF6025";
 const NAVY = "#021C4D";
@@ -50,9 +50,8 @@ const sliceFill = (i: number) =>
 const linkClass =
   "inline-flex items-center gap-2 text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy";
 
-export default function ProjectWheel() {
-  const t = useTranslations("projectHub.menu");
-  const tActions = useTranslations("projectHub.actions");
+export default function WaysInWheel() {
+  const t = useTranslations("getInvolved.waysIn");
   const [turn, setTurn] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState<MenuItem | null>(null);
@@ -168,7 +167,7 @@ export default function ProjectWheel() {
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               {result.matched ? (
                 <Link href={APPLY_PATH} className={linkClass}>
-                  {tActions("applyForProject")}
+                  {t("apply")}
                   <ArrowRightIcon size={16} weight="regular" aria-hidden="true" />
                 </Link>
               ) : (

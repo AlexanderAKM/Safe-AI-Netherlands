@@ -2,12 +2,16 @@ import { use } from "react";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import ClientMessages from "@/i18n/ClientMessages";
 import { localeAlternates } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 
 import Reveal from "@/components/landing/Reveal";
 import SectionOrbits from "@/components/landing/SectionOrbits";
+import WaysInMenu from "@/components/getInvolved/WaysInMenu";
+import { PROJECTS_EMAIL } from "@/data/research";
+import { menuItems } from "@/data/waysIn";
 import {
   ArrowRight,
   CalendarBlank,
@@ -91,10 +95,20 @@ export default function VolunteerPage({
             <p className="max-w-[620px] font-sans text-body text-navy/72">
               {t("hero.intro")}
             </p>
-            <div className="pt-1">
-              <Link href="/open-positions" className="btn-accent self-start">
+            {/* Two ways on: the open roles (the one orange button), and a
+                plain link down to the smaller ways in, for a reader who is
+                not looking for a role. */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">
+              <Link href="/open-positions" className="btn-accent">
                 {t("actions.seeOpenPositions")}
               </Link>
+              <a
+                href="#ways-in"
+                className="inline-flex items-center gap-2 font-sans text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+              >
+                {t("hero.waysInLink", { count: menuItems.length })}
+                <ArrowRight size={16} weight="regular" aria-hidden="true" />
+              </a>
             </div>
           </Reveal>
 
@@ -286,12 +300,52 @@ export default function VolunteerPage({
         </div>
       </section>
 
+      {/* Start at the size that fits you: everything a reader can do for AI
+          Safety without joining a team, sorted by the time it takes, from one
+          evening to a semester. It came here from the Project Hub page, where
+          it sat between thesis projects, and the projects team still answers
+          it. The whole menu is open, on paper, with the wheel behind a button
+          in its toolbar. */}
+      <section
+        id="ways-in"
+        aria-labelledby="ways-in-heading"
+        className="scroll-mt-36 border-t border-navy/10 bg-cream"
+      >
+        <div className="shell band-section">
+          <div className="flex max-w-[760px] flex-col gap-4">
+            <h2 id="ways-in-heading" className="font-serif text-heading-sm text-navy">
+              {t("waysIn.heading")}
+            </h2>
+            <p className="font-sans text-body text-navy/74">
+              {t.rich("waysIn.intro", {
+                count: menuItems.length,
+                address: PROJECTS_EMAIL,
+                email: (chunks) => (
+                  <a
+                    href={`mailto:${PROJECTS_EMAIL}`}
+                    className="text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
+          <div className="mt-8">
+            <ClientMessages namespaces={["getInvolved.waysIn"]}>
+              <WaysInMenu />
+            </ClientMessages>
+          </div>
+        </div>
+      </section>
+
       {/* Founders, pointed onward. A thin index band and one link: founding a
-          chapter is its own path, and it is argued on /community. */}
+          chapter is its own path, and it is argued on /community. White,
+          between the paper of the ways in and the navy close. */}
       <section
         id="found-a-chapter"
         aria-labelledby="found-a-chapter-heading"
-        className="scroll-mt-36 border-t border-navy/10 bg-cream"
+        className="scroll-mt-36 border-t border-navy/10 bg-white"
       >
         <div className="shell band-index flex flex-col gap-4 lg:flex-row lg:items-baseline lg:gap-16">
           <h2

@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { XIcon } from "@phosphor-icons/react/dist/ssr";
 
-import ProjectWheel from "./ProjectWheel";
+import WaysInWheel from "./WaysInWheel";
 
 /* The way to the wheel: one quiet button in the menu, beside "Pick one for
    me". The wheel itself is not on the page. Pressing the button opens it
@@ -21,7 +21,7 @@ import ProjectWheel from "./ProjectWheel";
    every opening starts with a still wheel, and closing it mid-spin simply
    ends the spin.
 
-   Its words are projectHub.menu (wheel.*); ProjectMenu renders it. */
+   Its words are getInvolved.waysIn (wheel.*); WaysInMenu renders it. */
 
 const NAVY = "#021C4D";
 const ORANGE = "#FF6025";
@@ -47,8 +47,8 @@ function WheelMark() {
   );
 }
 
-export default function ProjectWheelDialog() {
-  const t = useTranslations("projectHub.menu");
+export default function WaysInWheelDialog() {
+  const t = useTranslations("getInvolved.waysIn");
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const reduce = useReducedMotion();
@@ -103,7 +103,7 @@ export default function ProjectWheelDialog() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
-              <ProjectWheel />
+              <WaysInWheel />
               <button
                 type="button"
                 onClick={close}

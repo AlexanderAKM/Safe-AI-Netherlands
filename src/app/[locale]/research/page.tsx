@@ -5,7 +5,7 @@ import ClientMessages from "@/i18n/ClientMessages";
 import { localeAlternates } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { use, type ReactNode } from "react";
+import { use } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen } from "@phosphor-icons/react/dist/ssr";
 
 import Reveal from "@/components/landing/Reveal";
@@ -15,9 +15,8 @@ import SectionOrbits from "@/components/research/SectionOrbits";
 import SupervisorRow from "@/components/research/SupervisorRow";
 import HeroFacts from "@/components/research/HeroFacts";
 import ProjectFinder from "@/components/research/ProjectFinder";
-import ProjectMenu from "@/components/research/ProjectMenu";
 import ProjectPath from "@/components/research/ProjectPath";
-import { HIGHLIGHT_ID, menuItems, startMail } from "@/data/projectMenu";
+import { HIGHLIGHT_ID, startMail } from "@/data/waysIn";
 import {
   paperHref,
   publications,
@@ -49,70 +48,19 @@ const PROJECTS_MAILTO = `mailto:${PROJECTS_EMAIL}?subject=${encodeURIComponent(
   "Project Hub: question",
 )}`;
 
-/* The three doors into a project. All three are normal, so all three are set
-   the same way: no track is styled as the real one. Their words are under
-   process.choose.routes in messages/<locale>/projectHub.json. */
-const projectRoutes = ["supervisor", "open", "own"] as const;
+/* The three steps every project takes, under process.steps. The page gives
+   each a title and two sentences; the handbook has the rest. */
+const processSteps = [
+  { id: "choose", numeral: "01" },
+  { id: "support", numeral: "02" },
+  { id: "publish", numeral: "03" },
+] as const;
 
 /* Why people apply, under why.reasons. */
 const whyReasons = ["show", "notAlone", "findOut", "fitsTime"] as const;
 
 /* Who the hub is open to, under eligibility.groups. */
 const eligibility = ["students", "researchers", "policy", "unaffiliated"] as const;
-
-function InverseLink({ href, children, external = false }: {
-  href: string;
-  children: ReactNode;
-  external?: boolean;
-}) {
-  const className =
-    "inline-flex items-center gap-3 text-label leading-6 text-white/80 underline decoration-white/35 underline-offset-4 hover:text-white focus-visible:text-white";
-  const content = (
-    <>
-      {children}
-      <ArrowRight size={16} weight="regular" aria-hidden="true" />
-    </>
-  );
-  /* In-page anchors are plain links, so the browser's own hash change
-     reaches <OpenOnHash> and opens a fold they point into. */
-  return external || href.startsWith("#") ? (
-    <a href={href} className={className}>
-      {content}
-    </a>
-  ) : (
-    <Link href={href} className={className}>
-      {content}
-    </Link>
-  );
-}
-
-/* One step of the spine. The numeral is the page's own serif at the heading's
-   size, so its baseline lands on the title's without a nudge, and a 1px white
-   spine carries the eye from one step to the next. Same device as the landing's
-   research band, because it is the same journey told at length. */
-function Step({ step, id, title, children }: {
-  step: string;
-  id: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <li
-      id={id}
-      className="relative scroll-mt-36 pb-12 before:absolute before:bottom-0 before:left-[19px] before:top-11 before:w-px before:bg-white/[0.08] last:pb-0 last:before:hidden md:pb-16"
-    >
-      <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-4">
-        <span aria-hidden="true" className="font-serif text-heading-sm tabular-nums text-white/40">
-          {step}
-        </span>
-        <div className="min-w-0">
-          <h3 className="font-serif text-heading-sm">{title}</h3>
-          {children}
-        </div>
-      </div>
-    </li>
-  );
-}
 
 export default function ResearchPage({
   params,
@@ -204,50 +152,33 @@ export default function ResearchPage({
             <FittingTheCurve />
           </Reveal>
         </div>
-      </section>
 
-      {/* Why a project: the step between a course and a career. What the
-          hub is stays open, the heading and the paragraph that explains it;
-          the reasons and the drawn path fold beneath them. Cream after the
-          hero's white, so the claim and its reasons read as two bands.
-
-          From here on, every band after the people and the projects is set
-          the same way: heading, the paragraph that argues it, and one
-          <SectionFold> for the rest. */}
-      <section
-        id="why"
-        aria-labelledby="why-heading"
-        className="scroll-mt-28 border-t border-navy/10 bg-cream"
-      >
-        <div className="shell band-section">
-          <div className="flex max-w-[760px] flex-col gap-5">
-            <h2 id="why-heading" className="font-serif text-heading text-navy">
-              {t("why.heading")}
-            </h2>
-            <p className="font-sans text-body text-navy/74">{t("why.body")}</p>
-          </div>
-
-          <SectionFold label={t("why.more")} className="mt-8 md:mt-10">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-end lg:gap-16">
-              <div className="min-w-0 max-w-[720px]">
-                <p className="font-sans text-body text-navy/74">{t("why.reasonsIntro")}</p>
-                {/* The eligibility band's dash list, top-aligned here because
-                    these items run to two lines. */}
-                <ul role="list" className="mt-4 flex flex-col gap-2.5">
-                  {whyReasons.map((reason) => (
-                    <li key={reason} className="flex gap-3 font-sans text-kicker-sm leading-[22px] text-navy">
-                      <span className="mt-[11px] h-px w-4 shrink-0 bg-navy/30" aria-hidden="true" />
-                      {t(`why.reasons.${reason}`)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <ClientMessages namespaces={["projectHub.path"]}>
-                <ProjectPath />
-              </ClientMessages>
+        {/* Why a project, as the hero's second half and not a band of its
+            own: the step between a course and a career, the four reasons
+            people apply, and the path drawn beside them. All of it open,
+            under one hairline. */}
+        <div id="why" className="shell scroll-mt-28 pb-14 md:pb-20">
+          <div className="grid gap-10 border-t border-navy/14 pt-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-center lg:gap-16">
+            <div className="min-w-0 max-w-[720px]">
+              <h2 id="why-heading" className="font-serif text-heading-sm text-navy">
+                {t("why.heading")}
+              </h2>
+              {/* The eligibility list's dashes, top-aligned here because
+                  these items run to two lines. */}
+              <ul role="list" className="mt-5 flex flex-col gap-2.5">
+                {whyReasons.map((reason) => (
+                  <li key={reason} className="flex gap-3 font-sans text-kicker-sm leading-[22px] text-navy">
+                    <span className="mt-[11px] h-px w-4 shrink-0 bg-navy/30" aria-hidden="true" />
+                    {t(`why.reasons.${reason}`)}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </SectionFold>
+
+            <ClientMessages namespaces={["projectHub.path"]}>
+              <ProjectPath />
+            </ClientMessages>
+          </div>
         </div>
       </section>
 
@@ -258,7 +189,7 @@ export default function ResearchPage({
       <section
         id="supervisors"
         aria-labelledby="supervisors-heading"
-        className="relative isolate scroll-mt-36 overflow-hidden bg-white"
+        className="relative isolate scroll-mt-36 overflow-hidden border-t border-navy/10 bg-white"
       >
         <SectionOrbits className="-left-20 top-10 h-[400px] w-[300px] md:-left-12" />
         <div className="shell band-section">
@@ -275,26 +206,28 @@ export default function ResearchPage({
             <SupervisorRow />
 
             {/* The page's one supervisor moment, placed where the reader has
-                just finished checking the other supervisors. One column under a
-                hairline: heading, paragraph, and the button directly under the
-                sentence that argues for it. The eligibility band already runs
-                the heading-left, copy-right split, and the page uses it once. */}
-            <div className="flex max-w-[720px] flex-col items-start gap-5 border-t border-navy/14 pt-8">
-              <h3 className="font-serif text-title text-navy">{t("supervisors.supervise.heading")}</h3>
-              <p className="font-sans text-body text-navy/74">
-                {t("supervisors.supervise.body")}
-              </p>
-              <a
-                href={SUPERVISOR_INTEREST_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline-ink mt-1 gap-2"
-              >
-                {t("actions.becomeSupervisor")}
-                <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
-                <span className="sr-only"> {tA11y("opensInNewTab")}</span>
-              </a>
-              <FormLanguageNote />
+                just finished checking the other supervisors. One row under a
+                hairline: the ask on the left, the button on the right. */}
+            <div className="flex flex-col gap-6 border-t border-navy/14 pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+              <div className="flex max-w-[720px] flex-col gap-2">
+                <h3 className="font-serif text-title text-navy">{t("supervisors.supervise.heading")}</h3>
+                <p className="font-sans text-body text-navy/74">
+                  {t("supervisors.supervise.body")}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
+                <a
+                  href={SUPERVISOR_INTEREST_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-ink gap-2"
+                >
+                  {t("actions.becomeSupervisor")}
+                  <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
+                  <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+                </a>
+                <FormLanguageNote />
+              </div>
             </div>
           </Reveal>
         </div>
@@ -339,10 +272,10 @@ export default function ResearchPage({
         </div>
       </section>
 
-      {/* The hall of fame: the page's proof, in its own band. The claim
-          stays open; the three featured papers as cards and the full record
-          as chips fold beneath it. Navy, like the landing's research band, so
-          a paper met there looks the same here. */}
+      {/* The hall of fame: the page's proof, in its own band. The claim and
+          the three featured papers are open; only the full record, as chips,
+          folds beneath them. Navy, like the landing's research band, so a
+          paper met there looks the same here. */}
       <section id="hall-of-fame" aria-labelledby="hall-of-fame-heading" className="scroll-mt-36 bg-navy text-white">
         <div className="shell band-section">
           <Reveal>
@@ -353,16 +286,16 @@ export default function ResearchPage({
               <p className="mt-4 text-body text-white/75">{t("hallOfFame.body")}</p>
             </div>
 
-            <SectionFold
-              id="papers"
-              tone="navy"
-              label={t("hallOfFame.more", { count: publications.length })}
-              className="mt-8 md:mt-10"
-            >
+            <div id="papers" className="mt-10 scroll-mt-36 md:mt-12">
               <h3 className="font-serif text-kicker italic text-white/60">{t("hallOfFame.featured")}</h3>
               <FeaturedPublications />
+            </div>
 
-              <h3 className="mt-12 font-serif text-kicker italic text-white/60">{t("hallOfFame.everything")}</h3>
+            <SectionFold
+              tone="navy"
+              label={t("hallOfFame.more", { count: publications.length })}
+              className="mt-10 md:mt-12"
+            >
               {/* The full record. The landing and the handbook both deep-link
                   to #publications, so the id belongs on the list itself, and
                   <OpenOnHash> opens the fold when they do. Venues and titles
@@ -371,7 +304,7 @@ export default function ResearchPage({
                 role="list"
                 id="publications"
                 aria-label={t("hallOfFame.allPublications")}
-                className="research-publications mt-6 grid scroll-mt-36 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+                className="research-publications grid scroll-mt-36 gap-3 sm:grid-cols-2 xl:grid-cols-3"
               >
                 {publications.map((paper) => {
                   /* Hosted papers open in the reader on this site; any
@@ -429,221 +362,112 @@ export default function ResearchPage({
         </div>
       </section>
 
-      {/* Start at the size that fits you. The invitation stays open, and so
-          does the one way in the hub is asking for: help running the hub
-          itself, on paper with an orange rule, the way the page marks joining.
-          The application form, as one row under the fold's hairline, and the
-          menu of smaller ways in (with the wheel) fold beneath it. */}
-      <section id="start" aria-labelledby="start-heading" className="scroll-mt-36 bg-white">
+      {/* How it works, and who it is for, in one band: the three steps every
+          project takes, two sentences each with the handbook (linked from
+          the intro) for the rest, then who can apply and what SAIN does and
+          does not offer. All of it open. White after the navy hall of fame,
+          so the close can be navy. */}
+      <section id="process" aria-labelledby="process-heading" className="scroll-mt-36 bg-white">
         <div className="shell band-section">
           <div className="flex max-w-[760px] flex-col gap-4">
-            <h2 id="start-heading" className="font-serif text-heading text-navy">
-              {t("start.heading")}
+            <h2 id="process-heading" className="font-serif text-heading text-navy">
+              {t("process.heading")}
             </h2>
-            <p className="font-sans text-body text-navy/74">{t("start.intro")}</p>
+            <p className="font-sans text-body text-navy/74">
+              {t.rich("process.intro", {
+                link: (chunks) => (
+                  <Link
+                    href="/research/handbook"
+                    className="text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
           </div>
 
-          <aside
-            aria-labelledby="help-run-heading"
-            className="mt-8 max-w-[920px] border-l-[3px] border-orange bg-cream px-6 py-6 md:mt-10 md:px-8 md:py-7"
+          <ol role="list" aria-label={t("process.stepsLabel")} className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            {processSteps.map(({ id, numeral }) => (
+              <li key={id} id={id} className="scroll-mt-36 border-t border-navy/14 pt-5">
+                <span aria-hidden="true" className="font-sans text-footnote tabular-nums text-orange-ink">
+                  {numeral}
+                </span>
+                <h3 className="mt-2 font-serif text-title text-navy">{t(`process.steps.${id}.title`)}</h3>
+                <p className="mt-2 font-sans text-body text-navy/74">{t(`process.steps.${id}.body`)}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div
+            id="eligibility"
+            className="mt-12 grid scroll-mt-36 gap-10 border-t border-navy/14 pt-10 md:mt-14 lg:grid-cols-2 lg:gap-16"
           >
-            <p className="font-sans text-footnote font-medium text-orange-ink">{t("start.helpRun.kicker")}</p>
-            <h3 id="help-run-heading" className="mt-2 font-serif text-title text-navy">
-              {t("start.helpRun.heading")}
-            </h3>
-            <p className="mt-3 font-sans text-body text-navy/74">{t("start.helpRun.body")}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="min-w-0">
+              <h3 className="font-serif text-title text-navy">{t("eligibility.heading")}</h3>
+              <p className="mt-3 font-sans text-body text-navy/74">{t("eligibility.openTo")}</p>
+              <ul role="list" className="mt-4 flex flex-col gap-2.5">
+                {eligibility.map((group) => (
+                  <li key={group} className="flex items-center gap-3 font-sans text-kicker-sm leading-[22px] text-navy">
+                    <span className="h-px w-4 shrink-0 bg-navy/30" aria-hidden="true" />
+                    {t(`eligibility.groups.${group}`)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-serif text-title text-navy">{t("eligibility.offerHeading")}</h3>
+              <p className="mt-3 font-sans text-body text-navy/74">{t("eligibility.offer")}</p>
+            </div>
+          </div>
+
+          {/* For anyone a project is too much for right now: the smaller
+              ways in, which live on /get-involved. */}
+          <div className="mt-10">
+            <p className="font-sans text-label text-navy/74">
+              {t.rich("process.startSmaller", {
+                link: (chunks) => (
+                  <Link
+                    href="/get-involved#ways-in"
+                    className="text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Help wanted: the hub asking for help with itself, as a thin band on
+          paper before the close. The heading on the left under its orange
+          kicker, the ask and the way to answer it on the right. */}
+      <section
+        id="help"
+        aria-labelledby="help-run-heading"
+        className="scroll-mt-36 border-t border-navy/10 bg-cream"
+      >
+        <div className="shell band-index flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-16">
+          <div className="lg:w-[360px] lg:shrink-0">
+            <p className="font-sans text-footnote font-medium text-orange-ink">{t("helpRun.kicker")}</p>
+            <h2 id="help-run-heading" className="mt-2 font-serif text-title text-navy">
+              {t("helpRun.heading")}
+            </h2>
+          </div>
+          <div className="flex min-w-0 flex-col items-start gap-4">
+            <p className="max-w-[720px] font-sans text-body text-navy/74">{t("helpRun.body")}</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={startMail(HIGHLIGHT_ID)}
                 className="inline-flex items-center gap-2 font-sans text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
               >
-                {t("start.helpRun.action")}
+                {t("helpRun.action")}
                 <ArrowRight size={16} weight="regular" aria-hidden="true" />
               </a>
-              <span className="font-sans text-footnote text-navy/65">{t("start.helpRun.time")}</span>
+              <span className="font-sans text-footnote text-navy/65">{t("helpRun.time")}</span>
             </div>
-          </aside>
-
-          <SectionFold
-            label={t("start.more", { count: menuItems.length })}
-            className="mt-8 md:mt-10"
-          >
-            <div className="flex flex-col gap-10">
-              <div className="flex flex-col gap-6 border-b border-navy/14 pb-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-                <div className="flex max-w-[720px] flex-col gap-2">
-                  <h3 className="font-serif text-title text-navy">{t("start.form.heading")}</h3>
-                  <p className="font-sans text-body text-navy/74">{t("start.form.body")}</p>
-                </div>
-                <Link href={APPLY_PATH} className="btn-accent shrink-0 gap-2 self-start lg:self-center">
-                  {t("actions.applyForProject")}
-                  <ArrowRight size={16} weight="regular" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div id="menu" className="scroll-mt-36">
-                <h3 className="font-serif text-heading-sm text-navy">{t("start.menu.heading")}</h3>
-                <p className="mt-3 max-w-[720px] font-sans text-body text-navy/74">
-                  {t.rich("start.menu.intro", {
-                    count: menuItems.length,
-                    address: PROJECTS_EMAIL,
-                    email: (chunks) => (
-                      <a
-                        href={`mailto:${PROJECTS_EMAIL}`}
-                        className="text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                  })}
-                </p>
-                <div className="mt-6">
-                  <ClientMessages namespaces={["projectHub.menu", "projectHub.actions"]}>
-                    <ProjectMenu />
-                  </ClientMessages>
-                </div>
-              </div>
-            </div>
-          </SectionFold>
-        </div>
-      </section>
-
-      {/* The process: the same three steps every project takes, set on navy
-          as the page's explanation after the menu. The claim stays open and
-          the steps fold beneath it. Its last step points back up to the hall
-          of fame and opens its fold, where the papers themselves are. */}
-      <section id="process" aria-labelledby="process-heading" className="scroll-mt-36 bg-navy text-white">
-        <div className="shell band-section">
-          <Reveal>
-            <div className="max-w-[760px]">
-              <h2 id="process-heading" className="font-serif text-heading">
-                {t("process.heading")}
-              </h2>
-              <p className="mt-4 text-body text-white/75">
-                {t("process.intro")}
-              </p>
-            </div>
-
-            <SectionFold tone="navy" label={t("process.stepsLabel")} className="mt-8 md:mt-10">
-              <ol role="list" aria-label={t("process.stepsLabel")}>
-                <Step step="01" id="choose" title={t("process.choose.title")}>
-                  <p className="mt-5 max-w-[760px] text-body text-white/75">
-                    {t("process.choose.intro")}
-                  </p>
-
-                  <ol role="list" className="mt-6 max-w-[760px]">
-                    {projectRoutes.map((route, i) => (
-                      <li key={route} className="flex gap-3 border-t border-white/10 py-3.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-[22px] shrink-0 pt-1 font-sans text-footnote text-orange"
-                        >
-                          {i + 1}
-                        </span>
-                        <p className="min-w-0 text-body text-white/75">
-                          {t.rich(`process.choose.routes.${route}`, {
-                            lead: (chunks) => (
-                              <span className="font-serif text-title-sm text-white">{chunks}</span>
-                            ),
-                          })}
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-
-                  <p className="mt-7 max-w-[760px] text-body text-white/75">
-                    {t("process.choose.criteria")}
-                  </p>
-
-                  <div className="mt-6">
-                    <InverseLink href="/research/handbook">{t("actions.readProjectHubHandbook")}</InverseLink>
-                  </div>
-                </Step>
-
-                <Step step="02" id="support" title={t("process.support.title")}>
-                  <div className="mt-5 flex max-w-[760px] flex-col gap-4">
-                    <p className="text-body text-white/75">
-                      {t("process.support.apply")}
-                    </p>
-                    <p className="text-body text-white/75">
-                      {t("process.support.relationship")}
-                    </p>
-                    <p className="text-body text-white/75">
-                      {t("process.support.supervisors")}
-                    </p>
-                  </div>
-
-                  <div className="mt-6">
-                    <InverseLink href="#supervisors">{t("process.support.meetSupervisors")}</InverseLink>
-                  </div>
-                </Step>
-
-                <Step step="03" id="publish" title={t("process.publish.title")}>
-                  <div className="mt-5 flex max-w-[760px] flex-col gap-4">
-                    <p className="text-body text-white/75">
-                      {t("process.publish.complete")}
-                    </p>
-                    <p className="text-body text-white/75">
-                      {t("process.publish.proof")}
-                    </p>
-                  </div>
-
-                  <div className="mt-6">
-                    <InverseLink href="#papers">{t("process.publish.seeHallOfFame")}</InverseLink>
-                  </div>
-                </Step>
-              </ol>
-            </SectionFold>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Eligibility, on paper: this band is the terms page of a printed
-          programme, so it runs on cream and stays a column plus a short list.
-          The heading and SAIN's one-line offer stay open, split heading-left,
-          copy-right; who it is open to and what it is not fold beneath them,
-          lined up under the offer. It follows the navy process band, so it
-          needs no rule of its own. */}
-      <section aria-labelledby="eligibility-heading" className="bg-cream">
-        <div className="shell band-section">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
-            <h2
-              id="eligibility-heading"
-              className="max-w-[420px] font-serif text-heading-sm text-navy lg:w-[360px] lg:shrink-0"
-            >
-              {t("eligibility.heading")}
-            </h2>
-            <p className="min-w-0 max-w-[720px] font-sans text-body text-navy/74">
-              {t("eligibility.offer")}
-            </p>
           </div>
-
-          <SectionFold label={t("eligibility.more")} className="mt-8 md:mt-10">
-            <div className="flex max-w-[720px] flex-col gap-5 lg:ml-[calc(360px+4rem)]">
-              <div>
-                <p className="font-sans text-body text-navy/74">
-                  {t("eligibility.openTo")}
-                </p>
-                {/* The landing's dash list rather than hairline rows: four
-                    short items do not need a table, and the rules were reading
-                    as a form inside a reading column. */}
-                <ul role="list" className="mt-4 flex flex-col gap-2.5">
-                  {eligibility.map((group) => (
-                    <li key={group} className="flex items-center gap-3 font-sans text-kicker-sm leading-[22px] text-navy">
-                      <span className="h-px w-4 shrink-0 bg-navy/30" aria-hidden="true" />
-                      {t(`eligibility.groups.${group}`)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <p className="font-sans text-body text-navy/74">
-                {t("eligibility.remote")}
-              </p>
-              <p className="font-sans text-body text-navy/74">
-                {t("eligibility.notAJob")}
-              </p>
-            </div>
-          </SectionFold>
         </div>
       </section>
 

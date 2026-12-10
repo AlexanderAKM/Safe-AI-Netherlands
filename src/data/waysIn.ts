@@ -1,8 +1,13 @@
-/* The "Don't know where to start?" menu on /research: every way in, the time
-   it takes, and what kind of work it is. The words for each id are under
-   projectHub.menu.items in messages/<locale>/projectHub.json; ProjectMenu
-   renders them. Kept apart from the component so the page (a Server
-   Component) can count the items for the line above the menu. */
+/* "Start at the size that fits you" on /get-involved: every way into AI
+   Safety work that needs no team to join, the time it takes, and what kind
+   of work it is. The words for each id are under getInvolved.waysIn.items in
+   messages/<locale>/getInvolved.json; WaysInMenu renders them. Kept apart
+   from the component so the page (a Server Component) can count the items
+   for the line above the menu.
+
+   It began on the Project Hub page (/research), and the projects team still
+   answers it: a way in marked `matched` goes through the hub's application
+   form, and every other one writes to the projects team. */
 
 import { PROJECTS_EMAIL } from "@/data/research";
 
@@ -16,12 +21,12 @@ export type MenuItem = {
   kind: MenuKind;
   /** Needs a supervisor or advisor first, so it goes through the form. */
   matched?: boolean;
-  /** The hub asking for help with itself: marked in the list and when the
-      wheel lands on it, and given its own card above the fold on the page. */
+  /** The Project Hub asking for help with itself: marked in the list and
+      when the wheel lands on it, and given its own band on /research. */
   highlight?: boolean;
 };
 
-/** The way in the page highlights: helping run the Project Hub itself. */
+/** The highlighted way in: helping run the Project Hub itself. */
 export const HIGHLIGHT_ID = "runTheHub";
 
 export const menuItems: MenuItem[] = [

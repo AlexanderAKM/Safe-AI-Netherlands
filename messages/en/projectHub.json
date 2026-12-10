@@ -6,7 +6,6 @@
   "actions": {
     "applyForProject": "Apply for a project",
     "browseProjects": "Browse open projects",
-    "readProjectHubHandbook": "Read the Project Hub handbook",
     "becomeSupervisor": "Become a supervisor",
     "emailProjectsTeam": "Email the projects team"
   },
@@ -28,14 +27,11 @@
   },
   "why": {
     "heading": "The step between a course and a career",
-    "body": "The Project Hub is where you do your first real piece of AI Safety work, with someone who already works on it. Supervisors across the Netherlands list the questions they want answered. You apply, the projects team introduces you, and you work on it together until there is something to publish.",
-    "reasonsIntro": "Why people apply:",
-    "more": "Why people apply, and where a project leads",
     "reasons": {
       "show": "You have something to show. Fellowships, PhD programmes and employers ask what you have done, and a finished project is the answer.",
       "notAlone": "You do not do it alone. There is a supervisor who knows the field, and a community around the work.",
       "findOut": "You find out whether this work suits you, in weeks rather than years.",
-      "fitsTime": "It fits the time you have, from one evening to a full thesis."
+      "fitsTime": "It fits the time you have, from a few weeks to a full thesis."
     }
   },
   "path": {
@@ -59,7 +55,6 @@
   },
   "eligibility": {
     "heading": "You do not need a university post to do this work",
-    "offer": "SAIN’s offer is one line: bring your expertise to AI Safety, and the community, supervision, and support are here to take it further.",
     "openTo": "The hub is open to anyone with sufficient background:",
     "groups": {
       "students": "Students at Bachelor, Master, or PhD level",
@@ -67,275 +62,42 @@
       "policy": "Policy professionals",
       "unaffiliated": "People with no formal affiliation"
     },
-    "remote": "Remote participation works. Applications are rolling, so you can apply whenever you are ready, and for supervised projects you hear back within a working week.",
-    "notAJob": "One thing the hub is not: a job. SAIN does not pay stipends or salaries; participation is voluntary and educational. What SAIN does provide is supervision, coordination, and, within reason, help with compute costs and conference travel.",
-    "more": "Who can apply, and what SAIN does and does not offer"
+    "offerHeading": "What SAIN offers, and what it does not",
+    "offer": "SAIN provides supervision, coordination and, within reason, help with compute costs and conference travel. Remote participation works. The hub is not a job: SAIN does not pay stipends or salaries, and participation is voluntary and educational."
   },
   "process": {
     "heading": "From open question to published finding",
-    "intro": "Every project in the hub moves through the same three steps. The handbook spells each one out in full; this is the shape of it.",
+    "intro": "Every project in the hub moves through the same three steps. <link>The handbook</link> spells each one out in full.",
     "stepsLabel": "The three steps of a project",
-    "choose": {
-      "title": "Choose a project",
-      "intro": "There are three ways in, and all three are normal.",
-      "routes": {
-        "supervisor": "<lead>Join a supervisor's project.</lead> Every project a SAIN supervisor has offered is listed on this page. Find one that fits your background and register your interest; the projects team introduces you to the supervisor.",
-        "open": "<lead>Join an open collaboration.</lead> Some projects run without formal supervision. One person leads, usually whoever designed the project, and SAIN connects collaborators and supports the work.",
-        "own": "<lead>Bring your own idea.</lead> Write a short proposal: the question, why it matters, how you would test it, and what you need. SAIN's Project Team reviews it, and can help you shape it if it is not fully formed yet."
+    "steps": {
+      "choose": {
+        "title": "Choose a project",
+        "body": "Join a supervisor’s project, join an open collaboration, or bring your own idea. The work can be technical, governance, policy or conceptual."
       },
-      "criteria": "Not every valuable contribution is a research paper: the work can be technical, governance, policy, or conceptual. When choosing projects, the team looks at three things: relevance to the Netherlands and Europe, relevance to transformative AI, and whether it can succeed on a small budget. If you are unsure whether a topic counts as AI Safety, the default answer is yes, provided you can articulate a plausible pathway from the work to reducing risk from transformative AI."
+      "support": {
+        "title": "Work with support",
+        "body": "You drive the day-to-day work. Your supervisor helps scope the project, reviews experiments and drafts, and meets you weekly or every two weeks."
+      },
+      "publish": {
+        "title": "Publish your findings",
+        "body": "A project is complete when its main question is answered, including when the answer is negative, and the result is published: a paper, a policy brief, a tool or a post."
+      }
     },
-    "support": {
-      "title": "Work with support",
-      "apply": "Fill in the application form and, for supervised projects, you hear back within a working week. If there is a fit, a supervisor is formally assigned and the project gets its own channel in the community.",
-      "relationship": "Supervision is a working relationship, not a lecture. You drive the day-to-day work; your supervisor helps scope the project realistically, reviews experiments and drafts, and steps in when a direction stops being productive. Meetings run weekly or biweekly, and you agree your commitment per project up front, whether that is five to ten hours a week alongside a degree or something closer to full time.",
-      "supervisors": "Supervisors come from universities, industry, and government. In academia they are usually at PhD level or more senior; outside it, they have several years of senior experience in a relevant role. SAIN can sometimes fund compute, depending on the cost, and computationally inexpensive projects are encouraged. Remote participation works throughout.",
-      "meetSupervisors": "Meet the supervisors"
-    },
-    "publish": {
-      "title": "Publish your findings",
-      "complete": "A project is complete when its main question is adequately answered, including when the answer is negative, and the result is published in a presentable form: a paper, a policy brief, an evaluation or open-source tool, or a blog post on SAIN’s Substack or LessWrong. You get feedback on drafts, and SAIN may help with conference travel within reason.",
-      "proof": "That is not hypothetical. Work from this community has been accepted at workshops at NeurIPS and ICLR, which is where most first contributions in this field land.",
-      "seeHallOfFame": "See what has been published"
-    }
+    "startSmaller": "Not ready for a project yet? <link>Start smaller, from one evening</link>"
   },
   "hallOfFame": {
     "heading": "Hall of fame",
     "body": "Every finished project ends up here, whatever its form: a paper, a policy brief, a tool, or a post. Work from this community has been accepted at workshops at NeurIPS and ICLR, which is where most first contributions in this field land.",
     "featured": "Featured papers",
-    "everything": "Everything published so far",
-    "more": "The featured papers, and all {count} publications",
+    "more": "All {count} publications",
     "allPublications": "All publications from the SAIN community"
   },
-  "start": {
-    "heading": "Start at the size that fits you",
-    "intro": "One application form covers every project on this page. If a thesis is more than you can take on right now, start smaller: most of the menu below you can begin this week.",
-    "helpRun": {
-      "kicker": "Help wanted",
-      "heading": "Help run the Project Hub itself",
-      "body": "The Project Hub is new, and the team behind it is still small. Most of the people helping today match students with thesis supervisors. Everything at the national level, and everything outside universities, still rests mainly on one person. Give it a few hours a week and help get projects off the ground: finding supervisors, introducing people, keeping projects on track. Because the hub is just starting out, you help shape what it becomes.",
-      "action": "Tell us you want to help",
-      "time": "A few hours a week, for as long as suits you"
-    },
-    "more": "The application form and {count} ways in",
-    "form": {
-      "heading": "The application form",
-      "body": "It takes about ten minutes. Name up to three open projects or describe your own idea, and say how many hours a week you are sure of. The projects team gets back to you within a working week."
-    },
-    "menu": {
-      "heading": "Don’t know where to start?",
-      "intro": "Here are {count} ways in, sorted by the time they take. Still not sure? Email <email>{address}</email> and we will think along with you."
-    }
-  },
-  "menu": {
-    "filterLabel": "Kind of project",
-    "kinds": {
-      "all": "Everything",
-      "research": "Research",
-      "policy": "Policy",
-      "community": "Community",
-      "media": "Writing and media"
-    },
-    "pickOne": "Pick one for me",
-    "wheel": {
-      "label": "A wheel with one slice for each way in, coloured orange, white and navy in turn.",
-      "heading": "Leave it to the wheel",
-      "intro": "Orange, white or blue, it does not matter. Spin, and give whatever it lands on a first go. Most of these you can start this week, and you can always spin again.",
-      "spin": "Spin",
-      "spinButton": "Spin the wheel",
-      "spinning": "Spinning…",
-      "landed": "The wheel says",
-      "spinAgain": "Spin again",
-      "close": "Close"
-    },
-    "groups": {
-      "evening": {
-        "name": "An evening",
-        "line": "Small, and it counts."
-      },
-      "weekend": {
-        "name": "A weekend",
-        "line": "Enough time to make one thing."
-      },
-      "weeks": {
-        "name": "A few weeks",
-        "line": "With other people, or with an advisor."
-      },
-      "semester": {
-        "name": "A semester",
-        "line": "The big ones, usually with a supervisor."
-      }
-    },
-    "matched": "with a supervisor",
-    "highlightLabel": "help wanted",
-    "result": "You end with",
-    "first": "First move",
-    "tellUs": "Tell us you are starting",
-    "legend": "For anything marked “with a supervisor”, we match you with a supervisor or advisor first, so those go through the application form. Everything else you can simply start. Tell the projects team when you do, so we can help and send others your way.",
-    "items": {
-      "representative": {
-        "name": "Call or email your representative",
-        "time": "30 min",
-        "result": "A question about AI Safety on record with someone who votes on it.",
-        "first": "Pick one member of parliament or your city council. We have a short script you can adapt."
-      },
-      "discussion": {
-        "name": "Host a discussion with people you know",
-        "time": "1 evening",
-        "result": "Four to eight people who have thought about AI risk for the first time.",
-        "first": "Choose one question and one short text or video. A dinner table, a living room or a lunch break will do."
-      },
-      "shareVideo": {
-        "name": "Share one AI Safety video, with your own note",
-        "time": "20 min",
-        "result": "A post in your own words that people who trust you will read.",
-        "first": "Pick a video you would send to a friend, and write three sentences on why it matters to you."
-      },
-      "askPolicy": {
-        "name": "Ask your employer or university for its AI policy",
-        "time": "1 hour",
-        "result": "An answer, and usually a conversation that was not happening before.",
-        "first": "Send one email to the person responsible. Ask what the rules are and who decides."
-      },
-      "bringSomeone": {
-        "name": "Bring someone new to a SAIN event",
-        "time": "1 evening",
-        "result": "One more person in the room, and someone to talk it over with afterwards.",
-        "first": "Look up the next event of your chapter and forward it with a personal line."
-      },
-      "substack": {
-        "name": "Write a post for the SAIN Substack",
-        "time": "1 weekend",
-        "result": "A published piece with your name on it.",
-        "first": "Send us a three-line pitch. We review a draft before it goes out."
-      },
-      "explainerVideo": {
-        "name": "Make a short explainer video",
-        "time": "1 weekend",
-        "result": "Two minutes that explain one idea clearly.",
-        "first": "Pick one concept, write the script first, and film on your phone."
-      },
-      "translate": {
-        "name": "Translate an explainer into Dutch",
-        "time": "1 weekend",
-        "result": "A good AI Safety text that Dutch readers can finally share.",
-        "first": "Choose a text and check with the author that a translation is welcome."
-      },
-      "consultation": {
-        "name": "Respond to a government consultation",
-        "time": "1 weekend",
-        "result": "A submitted response that officials have to read.",
-        "first": "Look for open consultations on AI or digital policy. We can read along."
-      },
-      "opinionPiece": {
-        "name": "Write an opinion piece for a newspaper",
-        "time": "1 weekend",
-        "result": "A pitch sent to an editor and, with some luck, a byline.",
-        "first": "One argument, 600 words, tied to something in the news this week."
-      },
-      "redTeam": {
-        "name": "Red-team a chatbot and write up what you found",
-        "time": "1 weekend",
-        "result": "A short report with examples that others can check.",
-        "first": "Pick one model and one failure: flattery, jailbreaks or persuasion."
-      },
-      "lunchTalk": {
-        "name": "Give a lunch talk at work or your study association",
-        "time": "1 weekend",
-        "result": "Twenty minutes in front of people who would never click on an AI Safety link.",
-        "first": "Ask for a slot first. We can share slides to start from."
-      },
-      "readingClub": {
-        "name": "Start a reading club",
-        "time": "6 weeks",
-        "result": "A group that meets every other week and picks its own texts.",
-        "first": "Find a room, five people and a first text. Then tell us, so we can send others your way."
-      },
-      "policyPaper": {
-        "name": "Write a policy paper",
-        "time": "4 to 8 weeks",
-        "result": "A short paper for a ministry, a municipality or a regulator.",
-        "first": "Apply with the question you want to answer. We look for an advisor with government experience."
-      },
-      "reproduce": {
-        "name": "Reproduce a result from a safety paper",
-        "time": "3 to 6 weeks",
-        "result": "Code and a write-up that show whether the result holds.",
-        "first": "Pick a paper with public code. An advisor helps you choose the scope."
-      },
-      "sprint": {
-        "name": "Join a research sprint or hackathon",
-        "time": "1 weekend",
-        "result": "A submitted entry, and a team you may want to keep.",
-        "first": "Tell us which sprint. We help you find teammates in your city."
-      },
-      "event": {
-        "name": "Organise an event or guest lecture",
-        "time": "4 to 6 weeks",
-        "result": "A room full of people and a speaker worth their time.",
-        "first": "Start with the audience: who should be there, and what should they leave with?"
-      },
-      "demo": {
-        "name": "Build a small demo that shows a risk",
-        "time": "4 weeks",
-        "result": "Something people can try for themselves, which works better than a slide.",
-        "first": "One behaviour, one page. Sketch it before you build it."
-      },
-      "interview": {
-        "name": "Interview a researcher for a podcast or article",
-        "time": "3 weeks",
-        "result": "A conversation that makes someone’s work understandable.",
-        "first": "Choose the researcher and three questions. We can make the introduction."
-      },
-      "schoolClass": {
-        "name": "Teach a class at a secondary school",
-        "time": "3 weeks",
-        "result": "One lesson, thirty students, and a teacher who may invite you back.",
-        "first": "Ask a school you know, and start from an existing lesson plan."
-      },
-      "sectorMap": {
-        "name": "Map who works on AI Safety in your sector",
-        "time": "3 weeks",
-        "result": "An overview that tells us, and others, who to talk to.",
-        "first": "Pick a sector you know from the inside: healthcare, finance or government."
-      },
-      "runTheHub": {
-        "name": "Help run the Project Hub",
-        "time": "A few hours a week",
-        "result": "Projects that got off the ground because you helped, and a say in what the hub becomes.",
-        "first": "Email the projects team with the hours you have and what you would like to pick up."
-      },
-      "thesis": {
-        "name": "Bachelor’s or master’s thesis",
-        "time": "4 to 6 months",
-        "result": "A thesis on a question a supervisor wants answered.",
-        "first": "Read the open projects, name up to three in the form, and check what your programme requires."
-      },
-      "paper": {
-        "name": "Conference or workshop paper",
-        "time": "3 to 6 months",
-        "result": "A submitted paper, written with your supervisor.",
-        "first": "Apply to a research project and say that a paper is your goal."
-      },
-      "positionPaper": {
-        "name": "Position paper with a group",
-        "time": "3 months",
-        "result": "A shared argument that several people stand behind.",
-        "first": "Apply with the position you want to defend. We look for co-authors."
-      },
-      "placement": {
-        "name": "Advisory project or internship for your degree",
-        "time": "5 to 6 months",
-        "result": "The placement your degree requires, spent on AI Safety.",
-        "first": "Send us your programme’s requirements and your start date."
-      },
-      "studentGroup": {
-        "name": "Start a student group in your city",
-        "time": "1 semester",
-        "result": "A group that keeps running after you graduate.",
-        "first": "Find two co-founders. We bring the course material and the network."
-      }
-    }
+  "helpRun": {
+    "kicker": "Help wanted",
+    "heading": "Help run the Project Hub itself",
+    "body": "The Project Hub is new, and the team behind it is still small. Give it a few hours a week and help get projects off the ground: finding supervisors, introducing people, keeping projects on track. Because the hub is just starting out, you help shape what it becomes.",
+    "action": "Tell us you want to help",
+    "time": "A few hours a week, for as long as suits you"
   },
   "publications": {
     "readPaper": "Read paper"
@@ -346,7 +108,7 @@
     "agendaLink": "Research agenda (opens in a new tab)",
     "supervise": {
       "heading": "Supervise the next project",
-      "body": "If you have substantial experience in a relevant field, usually PhD level or above in academia or several years in a senior role in industry or policy, and the work above looks like something you could guide, more supervisors means more projects. You do not need to be an AI Safety expert already. Supervision is remote-friendly, meetings run at a cadence you agree per project, and the Project Team handles the coordination around you. Fill in the supervisor form and we will follow up with next steps."
+      "body": "If you have substantial experience in a relevant field, usually PhD level or above in academia or several years in a senior role in industry or policy, more supervisors means more projects. You do not need to be an AI Safety expert already. Supervision is remote-friendly, and the projects team handles the coordination around you."
     }
   },
   "availability": {
