@@ -117,7 +117,8 @@
     "full": "Voorlopig vol",
     "unconfirmed": "Beschikbaarheid nog niet bevestigd",
     "notes": {
-      "faustoCarcassi": "nog 1 plek, voor al zijn projecten samen"
+      "faustoCarcassi": "nog 1 plek, voor al zijn projecten samen",
+      "away": "Voorlopig niet beschikbaar"
     }
   },
   "close": {

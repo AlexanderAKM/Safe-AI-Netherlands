@@ -249,7 +249,10 @@ export type Supervisor = {
   /** For a limited supervisor, the key of the limit in a few words, shown
       after "Limited:". The words are text, so they live in
       messages/<locale>/projectHub.json under `availability.notes.<key>`:
-      "faustoCarcassi" reads "1 place left across his projects". */
+      "faustoCarcassi" reads "1 place left across his projects". For a full
+      supervisor, the key of the line shown instead of "Full for now": "away"
+      reads "Not available for now", for someone who is not taking students
+      because they are away rather than because their places are taken. */
   availabilityNote?: string;
 };
 
@@ -313,8 +316,11 @@ export const supervisors: Supervisor[] = [
     agenda:
       "https://docs.google.com/document/d/1IhPnQWQEN6ykshxW9B6xWehtfPwSl0B4T5HzrKyMnn8/edit?usp=sharing",
   },
+  /* Away from December 2026 (in the US), so not taking students for now. */
   {
     name: "Leon Eshuijs",
+    availability: "full",
+    availabilityNote: "away",
     position: "PhD student, Vrije Universiteit Amsterdam",
     positionShort: "PhD student, VU Amsterdam",
     /* The source is 640px square, so there is no 800 rung; the card uses the
@@ -347,8 +353,11 @@ export const supervisors: Supervisor[] = [
     agenda:
       "https://docs.google.com/document/d/1iumFQp6NNNAhzwaFMY8t6-iE-jpSepjAhjNRsBMiW3k/edit?usp=sharing",
   },
+  /* Away from December 2026 and not reachable by email; he will be back. */
   {
     name: "Sandro Pezzelle",
+    availability: "full",
+    availabilityNote: "away",
     position: "Assistant Professor in Responsible AI, ILLC, University of Amsterdam",
     positionShort: "Assistant Professor, University of Amsterdam",
     image: "/photos/supervisors/Sandro_Pezzelle-800.jpg",
@@ -423,6 +432,17 @@ export const supervisors: Supervisor[] = [
     imageSmall: "/photos/supervisors/Gabriella_Bollici-312.jpg",
     agenda: "https://docs.google.com/document/d/1pRHCbX31F2Qwf4B6myZ_Wu2Wna3LVc1K6bb_-tXM-Cw/edit",
   },
+  /* Joined December 2026. He is not a research supervisor: he leads the
+     tracker's project to start an AI safety community in Ghent, and is here
+     so that card shows his face. Position from his own website; the photo
+     is the one he sent. No agenda, so his portrait is not a link. */
+  {
+    name: "Michiel Rollier",
+    position: "Physicist (PhD); starting an AI safety community in Ghent",
+    positionShort: "Physicist, Ghent",
+    image: "/photos/supervisors/Michiel_Rollier-800.jpg",
+    imageSmall: "/photos/supervisors/Michiel_Rollier-312.jpg",
+  },
 ];
 
 /* Taking students first (open or limited), then those to be confirmed, then
@@ -479,7 +499,8 @@ export function isGreyedOut(availability: Availability = "open") {
 export type AvailabilityTranslator = (key: string, values?: Record<string, string>) => string;
 
 /** The words that say a status, wherever a portrait or card shows it; none
-    for open. `note` is an `availabilityNote` key. */
+    for open. `note` is an `availabilityNote` key: the limit of a limited
+    supervisor, or the line a full one shows instead of "Full for now". */
 export function availabilityLine(
   t: AvailabilityTranslator,
   availability: Availability = "open",
@@ -488,7 +509,7 @@ export function availabilityLine(
   if (availability === "limited") {
     return note ? t("limited", { note: t(`notes.${note}`) }) : t("limitedPlaces");
   }
-  if (availability === "full") return t("full");
+  if (availability === "full") return note ? t(`notes.${note}`) : t("full");
   if (availability === "unconfirmed") return t("unconfirmed");
   return null;
 }
