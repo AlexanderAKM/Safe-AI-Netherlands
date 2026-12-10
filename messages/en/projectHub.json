@@ -354,7 +354,8 @@
     "full": "Full for now",
     "unconfirmed": "Availability to be confirmed",
     "notes": {
-      "faustoCarcassi": "1 place left across his projects"
+      "faustoCarcassi": "1 place left across his projects",
+      "away": "Not available for now"
     }
   },
   "close": {
