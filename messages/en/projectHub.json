@@ -117,7 +117,7 @@
       "action": "Tell us you want to help",
       "time": "A few hours a week, for as long as suits you"
     },
-    "more": "The application form, {count} ways in, and a wheel to spin",
+    "more": "The application form and {count} ways in",
     "form": {
       "heading": "The application form",
       "body": "It takes about ten minutes. Name up to three open projects or describe your own idea, and say how many hours a week you are sure of. The projects team gets back to you within a working week."
@@ -138,14 +138,15 @@
     },
     "pickOne": "Pick one for me",
     "wheel": {
-      "label": "A wheel with one slice for each way in. The navy slice is helping run the Project Hub.",
+      "label": "A wheel with one slice for each way in, coloured orange, white and navy in turn.",
       "heading": "Leave it to the wheel",
-      "intro": "Orange or white, it does not matter. Spin, and give whatever it lands on a first go. Most of these you can start this week, and you can always spin again.",
+      "intro": "Orange, white or blue, it does not matter. Spin, and give whatever it lands on a first go. Most of these you can start this week, and you can always spin again.",
       "spin": "Spin",
       "spinButton": "Spin the wheel",
       "spinning": "Spinning…",
       "landed": "The wheel says",
-      "spinAgain": "Spin again"
+      "spinAgain": "Spin again",
+      "close": "Close"
     },
     "groups": {
       "evening": {

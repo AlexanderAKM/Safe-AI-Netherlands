@@ -16,8 +16,8 @@ export type MenuItem = {
   kind: MenuKind;
   /** Needs a supervisor or advisor first, so it goes through the form. */
   matched?: boolean;
-  /** The hub asking for help with itself: marked in the list, set apart on
-      the wheel, and given its own card above the fold on the page. */
+  /** The hub asking for help with itself: marked in the list and when the
+      wheel lands on it, and given its own card above the fold on the page. */
   highlight?: boolean;
 };
 

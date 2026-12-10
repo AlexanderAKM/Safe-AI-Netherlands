@@ -117,7 +117,7 @@
       "action": "Laat ons weten dat je wilt helpen",
       "time": "Een paar uur per week, zo lang als het je past"
     },
-    "more": "Het aanmeldformulier, {count} manieren om in te stappen, en een rad om aan te draaien",
+    "more": "Het aanmeldformulier en {count} manieren om in te stappen",
     "form": {
       "heading": "Het aanmeldformulier",
       "body": "Het kost ongeveer tien minuten. Noem maximaal drie open projecten of beschrijf je eigen idee, en geef aan hoeveel uur per week je zeker kunt vrijmaken. Het projectteam reageert binnen een werkweek."
@@ -138,14 +138,15 @@
     },
     "pickOne": "Kies er een voor me",
     "wheel": {
-      "label": "Een rad met één vak voor elke manier om in te stappen. Het donkerblauwe vak is meehelpen met de Project Hub.",
+      "label": "Een rad met één vak voor elke manier om in te stappen, afwisselend oranje, wit en donkerblauw.",
       "heading": "Laat het rad beslissen",
-      "intro": "Oranje of wit, het maakt niet uit. Draai, en probeer gewoon wat eruit komt. Met de meeste kun je deze week al beginnen, en je kunt altijd opnieuw draaien.",
+      "intro": "Oranje, wit of blauw, het maakt niet uit. Draai, en probeer gewoon wat eruit komt. Met de meeste kun je deze week al beginnen, en je kunt altijd opnieuw draaien.",
       "spin": "Draai",
       "spinButton": "Draai aan het rad",
       "spinning": "Het rad draait…",
       "landed": "Het rad zegt",
-      "spinAgain": "Draai opnieuw"
+      "spinAgain": "Draai opnieuw",
+      "close": "Sluiten"
     },
     "groups": {
       "evening": {

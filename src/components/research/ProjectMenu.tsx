@@ -14,7 +14,7 @@ import {
   type MenuKind,
 } from "@/data/projectMenu";
 import { Link } from "@/i18n/navigation";
-import ProjectWheel from "./ProjectWheel";
+import ProjectWheelDialog from "./ProjectWheelDialog";
 
 /* "Don't know where to start?": every way into AI Safety work that SAIN can
    help with, sorted by the time it takes, from an evening to a semester.
@@ -27,8 +27,9 @@ import ProjectWheel from "./ProjectWheel";
 
    The tabs filter by kind. "Pick one for me" runs a short highlight around
    the visible rows, slowing down like a wheel, and opens the one it lands on;
-   under reduced motion it opens a random row straight away. Above the tabs,
-   <ProjectWheel> offers the same chance as a wheel to spin.
+   under reduced motion it opens a random row straight away. Beside it,
+   <ProjectWheelDialog> offers the same chance as a wheel to spin, which
+   opens over the page and is not on it until asked for.
 
    The one highlighted way in (helping run the hub itself) carries a "help
    wanted" mark in its row.
@@ -194,18 +195,17 @@ export default function ProjectMenu() {
 
   return (
     <div>
-      <div className="mb-12">
-        <ProjectWheel />
-      </div>
-
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-navy pb-3">
         <div role="group" aria-label={t("filterLabel")} className="-mb-3 flex flex-wrap gap-x-6">
           {tab(null, t("kinds.all"))}
           {menuKinds.map((value) => tab(value, t(`kinds.${value}`)))}
         </div>
-        <button type="button" onClick={pickOne} className="btn-outline-ink">
-          {t("pickOne")}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" onClick={pickOne} className="btn-outline-ink">
+            {t("pickOne")}
+          </button>
+          <ProjectWheelDialog />
+        </div>
       </div>
 
       <div className="gap-x-16 lg:columns-2">
