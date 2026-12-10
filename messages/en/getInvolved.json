@@ -10,6 +10,7 @@
   "hero": {
     "heading": "SAIN runs on volunteers",
     "intro": "Every programme is free because people give a few hours a week to run it. This page is the work, what you get from it, and the way in.",
+    "waysInLink": "Or start smaller: {count} ways in",
     "photoAlt": "People working together at a table during a hackathon"
   },
   "work": {
@@ -86,6 +87,219 @@
       }
     },
     "noFit": "No role that fits? Apply anyway. Tell us what you want to do in your motivation letter, and we will figure out together what works well for you."
+  },
+  "waysIn": {
+    "heading": "Start at the size that fits you",
+    "intro": "Joining a team is not the only way in. Here are {count} things you can do for AI Safety, sorted by the time they take, from one evening to a semester. Most of them you can begin this week. Still not sure? Email <email>{address}</email> and we will think along with you.",
+    "apply": "Apply for a project",
+    "filterLabel": "Kind of project",
+    "kinds": {
+      "all": "Everything",
+      "research": "Research",
+      "policy": "Policy",
+      "community": "Community",
+      "media": "Writing and media"
+    },
+    "pickOne": "Pick one for me",
+    "wheel": {
+      "label": "A wheel with one slice for each way in, coloured orange, white and navy in turn.",
+      "heading": "Leave it to the wheel",
+      "intro": "Orange, white or blue, it does not matter. Spin, and give whatever it lands on a first go. Most of these you can start this week, and you can always spin again.",
+      "spin": "Spin",
+      "spinButton": "Spin the wheel",
+      "spinning": "Spinning…",
+      "landed": "The wheel says",
+      "spinAgain": "Spin again",
+      "close": "Close"
+    },
+    "groups": {
+      "evening": {
+        "name": "An evening",
+        "line": "Small, and it counts."
+      },
+      "weekend": {
+        "name": "A weekend",
+        "line": "Enough time to make one thing."
+      },
+      "weeks": {
+        "name": "A few weeks",
+        "line": "With other people, or with an advisor."
+      },
+      "semester": {
+        "name": "A semester",
+        "line": "The big ones, usually with a supervisor."
+      }
+    },
+    "matched": "with a supervisor",
+    "highlightLabel": "help wanted",
+    "result": "You end with",
+    "first": "First move",
+    "tellUs": "Tell us you are starting",
+    "legend": "For anything marked “with a supervisor”, we match you with a supervisor or advisor first, so those go through the Project Hub’s application form. Everything else you can simply start. Tell the projects team when you do, so we can help and send others your way.",
+    "items": {
+      "representative": {
+        "name": "Call or email your representative",
+        "time": "30 min",
+        "result": "A question about AI Safety on record with someone who votes on it.",
+        "first": "Pick one member of parliament or your city council. We have a short script you can adapt."
+      },
+      "discussion": {
+        "name": "Host a discussion with people you know",
+        "time": "1 evening",
+        "result": "Four to eight people who have thought about AI risk for the first time.",
+        "first": "Choose one question and one short text or video. A dinner table, a living room or a lunch break will do."
+      },
+      "shareVideo": {
+        "name": "Share one AI Safety video, with your own note",
+        "time": "20 min",
+        "result": "A post in your own words that people who trust you will read.",
+        "first": "Pick a video you would send to a friend, and write three sentences on why it matters to you."
+      },
+      "askPolicy": {
+        "name": "Ask your employer or university for its AI policy",
+        "time": "1 hour",
+        "result": "An answer, and usually a conversation that was not happening before.",
+        "first": "Send one email to the person responsible. Ask what the rules are and who decides."
+      },
+      "bringSomeone": {
+        "name": "Bring someone new to a SAIN event",
+        "time": "1 evening",
+        "result": "One more person in the room, and someone to talk it over with afterwards.",
+        "first": "Look up the next event of your chapter and forward it with a personal line."
+      },
+      "substack": {
+        "name": "Write a post for the SAIN Substack",
+        "time": "1 weekend",
+        "result": "A published piece with your name on it.",
+        "first": "Send us a three-line pitch. We review a draft before it goes out."
+      },
+      "explainerVideo": {
+        "name": "Make a short explainer video",
+        "time": "1 weekend",
+        "result": "Two minutes that explain one idea clearly.",
+        "first": "Pick one concept, write the script first, and film on your phone."
+      },
+      "translate": {
+        "name": "Translate an explainer into Dutch",
+        "time": "1 weekend",
+        "result": "A good AI Safety text that Dutch readers can finally share.",
+        "first": "Choose a text and check with the author that a translation is welcome."
+      },
+      "consultation": {
+        "name": "Respond to a government consultation",
+        "time": "1 weekend",
+        "result": "A submitted response that officials have to read.",
+        "first": "Look for open consultations on AI or digital policy. We can read along."
+      },
+      "opinionPiece": {
+        "name": "Write an opinion piece for a newspaper",
+        "time": "1 weekend",
+        "result": "A pitch sent to an editor and, with some luck, a byline.",
+        "first": "One argument, 600 words, tied to something in the news this week."
+      },
+      "redTeam": {
+        "name": "Red-team a chatbot and write up what you found",
+        "time": "1 weekend",
+        "result": "A short report with examples that others can check.",
+        "first": "Pick one model and one failure: flattery, jailbreaks or persuasion."
+      },
+      "lunchTalk": {
+        "name": "Give a lunch talk at work or your study association",
+        "time": "1 weekend",
+        "result": "Twenty minutes in front of people who would never click on an AI Safety link.",
+        "first": "Ask for a slot first. We can share slides to start from."
+      },
+      "readingClub": {
+        "name": "Start a reading club",
+        "time": "6 weeks",
+        "result": "A group that meets every other week and picks its own texts.",
+        "first": "Find a room, five people and a first text. Then tell us, so we can send others your way."
+      },
+      "policyPaper": {
+        "name": "Write a policy paper",
+        "time": "4 to 8 weeks",
+        "result": "A short paper for a ministry, a municipality or a regulator.",
+        "first": "Apply with the question you want to answer. We look for an advisor with government experience."
+      },
+      "reproduce": {
+        "name": "Reproduce a result from a safety paper",
+        "time": "3 to 6 weeks",
+        "result": "Code and a write-up that show whether the result holds.",
+        "first": "Pick a paper with public code. An advisor helps you choose the scope."
+      },
+      "sprint": {
+        "name": "Join a research sprint or hackathon",
+        "time": "1 weekend",
+        "result": "A submitted entry, and a team you may want to keep.",
+        "first": "Tell us which sprint. We help you find teammates in your city."
+      },
+      "event": {
+        "name": "Organise an event or guest lecture",
+        "time": "4 to 6 weeks",
+        "result": "A room full of people and a speaker worth their time.",
+        "first": "Start with the audience: who should be there, and what should they leave with?"
+      },
+      "demo": {
+        "name": "Build a small demo that shows a risk",
+        "time": "4 weeks",
+        "result": "Something people can try for themselves, which works better than a slide.",
+        "first": "One behaviour, one page. Sketch it before you build it."
+      },
+      "interview": {
+        "name": "Interview a researcher for a podcast or article",
+        "time": "3 weeks",
+        "result": "A conversation that makes someone’s work understandable.",
+        "first": "Choose the researcher and three questions. We can make the introduction."
+      },
+      "schoolClass": {
+        "name": "Teach a class at a secondary school",
+        "time": "3 weeks",
+        "result": "One lesson, thirty students, and a teacher who may invite you back.",
+        "first": "Ask a school you know, and start from an existing lesson plan."
+      },
+      "sectorMap": {
+        "name": "Map who works on AI Safety in your sector",
+        "time": "3 weeks",
+        "result": "An overview that tells us, and others, who to talk to.",
+        "first": "Pick a sector you know from the inside: healthcare, finance or government."
+      },
+      "runTheHub": {
+        "name": "Help run the Project Hub",
+        "time": "A few hours a week",
+        "result": "Projects that got off the ground because you helped, and a say in what the hub becomes.",
+        "first": "Email the projects team with the hours you have and what you would like to pick up."
+      },
+      "thesis": {
+        "name": "Bachelor’s or master’s thesis",
+        "time": "4 to 6 months",
+        "result": "A thesis on a question a supervisor wants answered.",
+        "first": "Read the open projects, name up to three in the form, and check what your programme requires."
+      },
+      "paper": {
+        "name": "Conference or workshop paper",
+        "time": "3 to 6 months",
+        "result": "A submitted paper, written with your supervisor.",
+        "first": "Apply to a research project and say that a paper is your goal."
+      },
+      "positionPaper": {
+        "name": "Position paper with a group",
+        "time": "3 months",
+        "result": "A shared argument that several people stand behind.",
+        "first": "Apply with the position you want to defend. We look for co-authors."
+      },
+      "placement": {
+        "name": "Advisory project or internship for your degree",
+        "time": "5 to 6 months",
+        "result": "The placement your degree requires, spent on AI Safety.",
+        "first": "Send us your programme’s requirements and your start date."
+      },
+      "studentGroup": {
+        "name": "Start a student group in your city",
+        "time": "1 semester",
+        "result": "A group that keeps running after you graduate.",
+        "first": "Find two co-founders. We bring the course material and the network."
+      }
+    }
   },
   "foundChapter": {
     "heading": "Want SAIN in your city?",

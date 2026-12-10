@@ -3,7 +3,8 @@ import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { availabilityLine, byAvailability, isGreyedOut, supervisors } from "@/data/research";
 
-/* The supervisors, as a left-aligned row of 140px square portraits on white.
+/* The supervisors, as a left-aligned row of 120px square portraits on white,
+ * small enough that fifteen people fit two rows on a laptop.
  *
  * The landing runs this device on inverse navy; here the ground is white, so
  * the frame is a navy hairline that deepens rather than a white one that
@@ -29,12 +30,12 @@ export default function SupervisorRow() {
   const t = useTranslations("projectHub.supervisors");
   const tAvailability = useTranslations("projectHub.availability");
   return (
-    <ul role="list" className="flex flex-wrap gap-x-8 gap-y-9 md:gap-x-10">
+    <ul role="list" className="flex flex-wrap gap-x-7 gap-y-8">
       {byAvailability(supervisors).map((person) => {
         const Card = person.agenda ? "a" : "div";
         const status = availabilityLine(tAvailability, person.availability, person.availabilityNote);
         return (
-          <li key={person.name} className="w-[140px]">
+          <li key={person.name} className="w-[120px]">
             {/* A supervisor without an agenda yet gets the same card, but not
                 as a link: no arrow, no hover, nothing to follow. */}
             <Card

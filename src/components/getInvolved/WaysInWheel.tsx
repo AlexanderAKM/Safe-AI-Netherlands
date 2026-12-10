@@ -5,14 +5,14 @@ import { useTranslations } from "next-intl";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { APPLY_PATH } from "@/data/research";
-import { menuItems, startMail, type MenuItem } from "@/data/projectMenu";
+import { menuItems, startMail, type MenuItem } from "@/data/waysIn";
 import { Link } from "@/i18n/navigation";
 
 /* "Leave it to the wheel": for anyone who would rather just give something a
-   first go than choose. One slice for every way in on the menu, alternating
-   orange and white like a roulette wheel, and the highlighted one (helping
-   run the hub itself) in navy, as the wheel's one odd slot, the way roulette
-   has its green zero.
+   first go than choose. One slice for every way in on the menu, in menu
+   order, coloured orange, white and navy in turn. No slice is set apart: if
+   it lands on the highlighted way in (helping run the hub itself), the panel
+   says "help wanted", as the list does.
 
    Spin turns the wheel five times and more, easing out over four seconds,
    and lands with the chosen slice under the pointer; the panel beside it
@@ -21,17 +21,14 @@ import { Link } from "@/i18n/navigation";
    lands on the transition's end, or on a timer just after it, since a
    transition in a background tab may never report its end.
 
-   Its words are projectHub.menu (wheel.*, items.*); ProjectMenu renders it
-   above the list. */
+   Its words are getInvolved.waysIn (wheel.*, items.*). It is not on the
+   page itself: WaysInWheelDialog opens it over the page from a button in
+   the menu, so it has no frame of its own. */
 
 const ORANGE = "#FF6025";
 const NAVY = "#021C4D";
 
-/* The highlight first, at the top of the wheel; the rest in menu order. */
-const slots: MenuItem[] = [
-  ...menuItems.filter((item) => item.highlight),
-  ...menuItems.filter((item) => !item.highlight),
-];
+const slots: MenuItem[] = menuItems;
 const SLICE = 360 / slots.length;
 const SPIN_MS = 4200;
 const R = 96;
@@ -43,15 +40,18 @@ const rim = (deg: number, r = R) => {
 };
 const slicePath = (i: number) =>
   `M0 0 L${rim(i * SLICE)} A${R} ${R} 0 0 1 ${rim((i + 1) * SLICE)} Z`;
-const sliceFill = (item: MenuItem, i: number) =>
-  item.highlight ? NAVY : i % 2 === 1 ? ORANGE : "#FFFFFF";
+/* Orange, white, navy, and round again. With a count one over a multiple of
+   three the last slice would be orange beside the first, so it takes white,
+   which then sits between navy and orange. */
+const FILLS = [ORANGE, "#FFFFFF", NAVY];
+const sliceFill = (i: number) =>
+  i === slots.length - 1 && slots.length % 3 === 1 ? FILLS[1] : FILLS[i % 3];
 
 const linkClass =
   "inline-flex items-center gap-2 text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy";
 
-export default function ProjectWheel() {
-  const t = useTranslations("projectHub.menu");
-  const tActions = useTranslations("projectHub.actions");
+export default function WaysInWheel() {
+  const t = useTranslations("getInvolved.waysIn");
   const [turn, setTurn] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState<MenuItem | null>(null);
@@ -86,7 +86,7 @@ export default function ProjectWheel() {
   }
 
   return (
-    <div className="grid items-center gap-8 border-y border-navy/14 py-8 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-14">
+    <div className="grid items-center gap-8 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-12">
       <figure className="relative m-0 mx-auto w-full max-w-[280px] pt-2">
         <figcaption className="sr-only">{t("wheel.label")}</figcaption>
         {/* The pointer, fixed while the wheel turns under it. */}
@@ -112,17 +112,18 @@ export default function ProjectWheel() {
               <path
                 key={item.id}
                 d={slicePath(i)}
-                fill={sliceFill(item, i)}
+                fill={sliceFill(i)}
                 stroke={NAVY}
                 strokeOpacity=".2"
                 strokeWidth=".6"
               />
             ))}
-            {/* The pegs between the slices. */}
-            <g fill={NAVY} opacity=".35">
+            {/* The pegs between the slices: white with a navy edge, so they
+                show against all three colours. */}
+            <g fill="#FFFFFF" stroke={NAVY} strokeOpacity=".5" strokeWidth=".5">
               {slots.map((item, i) => {
                 const [x, y] = rim(i * SLICE, 90).split(" ");
-                return <circle key={item.id} cx={x} cy={y} r="1.4" />;
+                return <circle key={item.id} cx={x} cy={y} r="1.5" />;
               })}
             </g>
             <circle r="99" fill="none" stroke={NAVY} strokeWidth="2" />
@@ -166,7 +167,7 @@ export default function ProjectWheel() {
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               {result.matched ? (
                 <Link href={APPLY_PATH} className={linkClass}>
-                  {tActions("applyForProject")}
+                  {t("apply")}
                   <ArrowRightIcon size={16} weight="regular" aria-hidden="true" />
                 </Link>
               ) : (
@@ -182,7 +183,7 @@ export default function ProjectWheel() {
           </div>
         ) : (
           <div>
-            <h4 className="font-serif text-title text-navy">{t("wheel.heading")}</h4>
+            <h2 className="font-serif text-title text-navy">{t("wheel.heading")}</h2>
             <p className="mt-2 max-w-[520px] font-sans text-body text-navy/74">{t("wheel.intro")}</p>
             <button type="button" onClick={spin} disabled={spinning} className="btn-accent mt-6">
               {spinning ? t("wheel.spinning") : t("wheel.spinButton")}

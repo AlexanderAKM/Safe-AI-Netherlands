@@ -12,36 +12,38 @@ import {
   startMail,
   type MenuItem,
   type MenuKind,
-} from "@/data/projectMenu";
+} from "@/data/waysIn";
 import { Link } from "@/i18n/navigation";
-import ProjectWheel from "./ProjectWheel";
+import WaysInWheelDialog from "./WaysInWheelDialog";
 
-/* "Don't know where to start?": every way into AI Safety work that SAIN can
-   help with, sorted by the time it takes, from an evening to a semester.
+/* "Start at the size that fits you", on /get-involved: every way into AI
+   Safety work that needs no team to join, sorted by the time it takes, from
+   an evening to a semester.
 
    Set like a menu: a name, a dotted leader, the time. A row opens to what
    you end with and the first move, and closes again. Rows marked "with a
-   supervisor" need a match first, so they go through the application form;
-   everything else you can simply start, and the link tells the projects team
-   you did (the subject names the item, so the inbox can sort it).
+   supervisor" need a match first, so they go through the Project Hub's
+   application form; everything else you can simply start, and the link tells
+   the projects team you did (the subject names the item, so the inbox can
+   sort it).
 
    The tabs filter by kind. "Pick one for me" runs a short highlight around
    the visible rows, slowing down like a wheel, and opens the one it lands on;
-   under reduced motion it opens a random row straight away. Above the tabs,
-   <ProjectWheel> offers the same chance as a wheel to spin.
+   under reduced motion it opens a random row straight away. Beside it,
+   <WaysInWheelDialog> offers the same chance as a wheel to spin, which
+   opens over the page and is not on it until asked for.
 
    The one highlighted way in (helping run the hub itself) carries a "help
    wanted" mark in its row.
 
-   Its words are projectHub.menu; the page wraps it in <ClientMessages>. */
+   Its words are getInvolved.waysIn; the page wraps it in <ClientMessages>. */
 
 const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
 const linkClass =
   "inline-flex items-center gap-2 text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy";
 
-export default function ProjectMenu() {
-  const t = useTranslations("projectHub.menu");
-  const tActions = useTranslations("projectHub.actions");
+export default function WaysInMenu() {
+  const t = useTranslations("getInvolved.waysIn");
   const [kind, setKind] = useState<MenuKind | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
@@ -175,7 +177,7 @@ export default function ProjectMenu() {
               <dd className="m-0 pt-1">
                 {item.matched ? (
                   <Link href={APPLY_PATH} className={linkClass}>
-                    {tActions("applyForProject")}
+                    {t("apply")}
                     <ArrowRightIcon size={16} weight="regular" aria-hidden="true" />
                   </Link>
                 ) : (
@@ -194,18 +196,17 @@ export default function ProjectMenu() {
 
   return (
     <div>
-      <div className="mb-12">
-        <ProjectWheel />
-      </div>
-
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-navy pb-3">
         <div role="group" aria-label={t("filterLabel")} className="-mb-3 flex flex-wrap gap-x-6">
           {tab(null, t("kinds.all"))}
           {menuKinds.map((value) => tab(value, t(`kinds.${value}`)))}
         </div>
-        <button type="button" onClick={pickOne} className="btn-outline-ink">
-          {t("pickOne")}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" onClick={pickOne} className="btn-outline-ink">
+            {t("pickOne")}
+          </button>
+          <WaysInWheelDialog />
+        </div>
       </div>
 
       <div className="gap-x-16 lg:columns-2">
@@ -214,9 +215,9 @@ export default function ProjectMenu() {
           if (inGroup.length === 0) return null;
           return (
             <section key={group} aria-labelledby={`menu-group-${group}`} className="break-inside-avoid pt-9">
-              <h4 id={`menu-group-${group}`} className="font-serif text-title text-navy">
+              <h3 id={`menu-group-${group}`} className="font-serif text-title text-navy">
                 {t(`groups.${group}.name`)}
-              </h4>
+              </h3>
               <p className="mt-1 font-serif text-kicker-sm italic text-navy/60">{t(`groups.${group}.line`)}</p>
               <ul role="list" className="mt-4 border-b border-navy/10">
                 {inGroup.map(row)}

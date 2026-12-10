@@ -10,6 +10,7 @@
   "hero": {
     "heading": "SAIN draait op vrijwilligers",
     "intro": "Elk programma is gratis omdat mensen een paar uur per week geven om het te organiseren. Op deze pagina lees je wat het werk is, wat het je oplevert en hoe je instapt.",
+    "waysInLink": "Of begin kleiner: {count} manieren om in te stappen",
     "photoAlt": "Mensen die samen aan een tafel werken tijdens een hackathon"
   },
   "work": {
@@ -86,6 +87,219 @@
       }
     },
     "noFit": "Geen rol die past? Solliciteer toch. Schrijf in je motivatiebrief wat je wilt doen, dan zoeken we samen uit wat goed bij je past."
+  },
+  "waysIn": {
+    "heading": "Begin op de schaal die bij je past",
+    "intro": "Bij een team aansluiten is niet de enige manier om in te stappen. Hier zijn {count} dingen die je voor AI-veiligheid kunt doen, gesorteerd op hoeveel tijd ze kosten, van één avond tot een semester. Met de meeste kun je deze week al beginnen. Twijfel je nog? Mail <email>{address}</email>, dan denken we met je mee.",
+    "apply": "Meld je aan voor een project",
+    "filterLabel": "Soort project",
+    "kinds": {
+      "all": "Alles",
+      "research": "Onderzoek",
+      "policy": "Beleid",
+      "community": "Community",
+      "media": "Schrijven en media"
+    },
+    "pickOne": "Kies er een voor me",
+    "wheel": {
+      "label": "Een rad met één vak voor elke manier om in te stappen, afwisselend oranje, wit en donkerblauw.",
+      "heading": "Laat het rad beslissen",
+      "intro": "Oranje, wit of blauw, het maakt niet uit. Draai, en probeer gewoon wat eruit komt. Met de meeste kun je deze week al beginnen, en je kunt altijd opnieuw draaien.",
+      "spin": "Draai",
+      "spinButton": "Draai aan het rad",
+      "spinning": "Het rad draait…",
+      "landed": "Het rad zegt",
+      "spinAgain": "Draai opnieuw",
+      "close": "Sluiten"
+    },
+    "groups": {
+      "evening": {
+        "name": "Een avond",
+        "line": "Klein, en het telt."
+      },
+      "weekend": {
+        "name": "Een weekend",
+        "line": "Genoeg tijd om één ding te maken."
+      },
+      "weeks": {
+        "name": "Een paar weken",
+        "line": "Met anderen, of met een adviseur."
+      },
+      "semester": {
+        "name": "Een semester",
+        "line": "De grote, meestal met een begeleider."
+      }
+    },
+    "matched": "met een begeleider",
+    "highlightLabel": "hulp gezocht",
+    "result": "Je eindigt met",
+    "first": "Eerste stap",
+    "tellUs": "Laat ons weten dat je begint",
+    "legend": "Alles wat gemarkeerd is met “met een begeleider” koppelen we eerst aan een begeleider of adviseur, dus dat loopt via het aanmeldformulier van de Project Hub. Met al het andere kun je gewoon beginnen. Laat het projectteam weten wanneer je dat doet, dan kunnen we helpen en anderen naar je doorsturen.",
+    "items": {
+      "representative": {
+        "name": "Bel of mail een volksvertegenwoordiger",
+        "time": "30 min",
+        "result": "Een vraag over AI-veiligheid op de agenda van iemand die erover stemt.",
+        "first": "Kies één Kamerlid of gemeenteraadslid. We hebben een kort script dat je kunt aanpassen."
+      },
+      "discussion": {
+        "name": "Organiseer een gesprek met mensen die je kent",
+        "time": "1 avond",
+        "result": "Vier tot acht mensen die voor het eerst hebben nagedacht over de risico’s van AI.",
+        "first": "Kies één vraag en één korte tekst of video. Een eettafel, een woonkamer of een lunchpauze is genoeg."
+      },
+      "shareVideo": {
+        "name": "Deel één video over AI-veiligheid, met je eigen toelichting",
+        "time": "20 min",
+        "result": "Een post in je eigen woorden die mensen die jou vertrouwen zullen lezen.",
+        "first": "Kies een video die je naar een vriend zou sturen, en schrijf in drie zinnen waarom die voor jou belangrijk is."
+      },
+      "askPolicy": {
+        "name": "Vraag je werkgever of universiteit naar het AI-beleid",
+        "time": "1 uur",
+        "result": "Een antwoord, en meestal een gesprek dat er eerst niet was.",
+        "first": "Stuur één mail naar de verantwoordelijke. Vraag wat de regels zijn en wie erover beslist."
+      },
+      "bringSomeone": {
+        "name": "Neem iemand nieuw mee naar een SAIN-evenement",
+        "time": "1 avond",
+        "result": "Eén persoon meer in de zaal, en iemand om het achteraf mee na te bespreken.",
+        "first": "Zoek het volgende evenement van je chapter op en stuur het door met een persoonlijke regel."
+      },
+      "substack": {
+        "name": "Schrijf een post voor de Substack van SAIN",
+        "time": "1 weekend",
+        "result": "Een gepubliceerd stuk met jouw naam erboven.",
+        "first": "Stuur ons een pitch van drie regels. We lezen een concept mee voordat het online gaat."
+      },
+      "explainerVideo": {
+        "name": "Maak een korte uitlegvideo",
+        "time": "1 weekend",
+        "result": "Twee minuten die één idee helder uitleggen.",
+        "first": "Kies één begrip, schrijf eerst het script en film met je telefoon."
+      },
+      "translate": {
+        "name": "Vertaal een uitleg naar het Nederlands",
+        "time": "1 weekend",
+        "result": "Een goede tekst over AI-veiligheid die Nederlandse lezers eindelijk kunnen delen.",
+        "first": "Kies een tekst en vraag de auteur of een vertaling welkom is."
+      },
+      "consultation": {
+        "name": "Reageer op een internetconsultatie van de overheid",
+        "time": "1 weekend",
+        "result": "Een ingediende reactie die ambtenaren moeten lezen.",
+        "first": "Zoek naar open consultaties over AI of digitaal beleid. We kunnen meelezen."
+      },
+      "opinionPiece": {
+        "name": "Schrijf een opiniestuk voor een krant",
+        "time": "1 weekend",
+        "result": "Een pitch bij een redacteur en, met wat geluk, je naam in de krant.",
+        "first": "Eén argument, 600 woorden, gekoppeld aan iets wat deze week in het nieuws is."
+      },
+      "redTeam": {
+        "name": "Test een chatbot op zwakke plekken en schrijf op wat je vond",
+        "time": "1 weekend",
+        "result": "Een kort rapport met voorbeelden die anderen kunnen nagaan.",
+        "first": "Kies één model en één soort fout: vleierij, jailbreaks of overtuigen."
+      },
+      "lunchTalk": {
+        "name": "Geef een lunchlezing op je werk of bij je studievereniging",
+        "time": "1 weekend",
+        "result": "Twintig minuten voor mensen die nooit op een link over AI-veiligheid zouden klikken.",
+        "first": "Vraag eerst om een plek in het programma. We kunnen slides delen om mee te beginnen."
+      },
+      "readingClub": {
+        "name": "Begin een leesclub",
+        "time": "6 weken",
+        "result": "Een groep die om de week bij elkaar komt en zelf de teksten kiest.",
+        "first": "Zoek een ruimte, vijf mensen en een eerste tekst. Laat het ons dan weten, zodat we anderen naar je kunnen doorsturen."
+      },
+      "policyPaper": {
+        "name": "Schrijf een beleidsnotitie",
+        "time": "4 tot 8 weken",
+        "result": "Een korte notitie voor een ministerie, een gemeente of een toezichthouder.",
+        "first": "Meld je aan met de vraag die je wilt beantwoorden. We zoeken een adviseur met ervaring bij de overheid."
+      },
+      "reproduce": {
+        "name": "Reproduceer een resultaat uit een veiligheidspaper",
+        "time": "3 tot 6 weken",
+        "result": "Code en een verslag die laten zien of het resultaat standhoudt.",
+        "first": "Kies een paper met openbare code. Een adviseur helpt je de omvang te bepalen."
+      },
+      "sprint": {
+        "name": "Doe mee aan een onderzoekssprint of hackathon",
+        "time": "1 weekend",
+        "result": "Een ingediende inzending, en een team dat je misschien wilt houden.",
+        "first": "Laat ons weten welke sprint. We helpen je teamgenoten te vinden in je stad."
+      },
+      "event": {
+        "name": "Organiseer een evenement of gastcollege",
+        "time": "4 tot 6 weken",
+        "result": "Een volle zaal en een spreker die hun tijd waard is.",
+        "first": "Begin bij het publiek: wie moet er zijn, en wat moeten ze meenemen?"
+      },
+      "demo": {
+        "name": "Bouw een kleine demo die een risico laat zien",
+        "time": "4 weken",
+        "result": "Iets wat mensen zelf kunnen uitproberen, en dat werkt beter dan een slide.",
+        "first": "Eén gedrag, één pagina. Schets het voordat je het bouwt."
+      },
+      "interview": {
+        "name": "Interview een onderzoeker voor een podcast of artikel",
+        "time": "3 weken",
+        "result": "Een gesprek dat iemands werk begrijpelijk maakt.",
+        "first": "Kies de onderzoeker en drie vragen. We kunnen je in contact brengen."
+      },
+      "schoolClass": {
+        "name": "Geef een les op een middelbare school",
+        "time": "3 weken",
+        "result": "Eén les, dertig leerlingen, en een docent die je misschien terugvraagt.",
+        "first": "Vraag het aan een school die je kent, en begin met een bestaand lesplan."
+      },
+      "sectorMap": {
+        "name": "Breng in kaart wie in jouw sector aan AI-veiligheid werkt",
+        "time": "3 weken",
+        "result": "Een overzicht dat ons, en anderen, laat zien met wie we moeten praten.",
+        "first": "Kies een sector die je van binnenuit kent: de zorg, de financiële sector of de overheid."
+      },
+      "runTheHub": {
+        "name": "Help de Project Hub draaien",
+        "time": "Een paar uur per week",
+        "result": "Projecten die van de grond kwamen omdat jij hielp, en inspraak in wat de hub wordt.",
+        "first": "Mail het projectteam hoeveel uur je hebt en wat je graag oppakt."
+      },
+      "thesis": {
+        "name": "Bachelor- of masterscriptie",
+        "time": "4 tot 6 maanden",
+        "result": "Een scriptie over een vraag die een begeleider beantwoord wil zien.",
+        "first": "Lees de open projecten, noem er maximaal drie in het formulier, en kijk wat je opleiding vereist."
+      },
+      "paper": {
+        "name": "Paper voor een conferentie of workshop",
+        "time": "3 tot 6 maanden",
+        "result": "Een ingediende paper, geschreven met je begeleider.",
+        "first": "Meld je aan voor een onderzoeksproject en geef aan dat een paper je doel is."
+      },
+      "positionPaper": {
+        "name": "Position paper met een groep",
+        "time": "3 maanden",
+        "result": "Een gedeeld standpunt waar meerdere mensen achter staan.",
+        "first": "Meld je aan met het standpunt dat je wilt verdedigen. We zoeken medeauteurs."
+      },
+      "placement": {
+        "name": "Adviesproject of stage voor je opleiding",
+        "time": "5 tot 6 maanden",
+        "result": "De stage die je opleiding vereist, besteed aan AI-veiligheid.",
+        "first": "Stuur ons de eisen van je opleiding en je startdatum."
+      },
+      "studentGroup": {
+        "name": "Begin een studentengroep in je stad",
+        "time": "1 semester",
+        "result": "Een groep die blijft bestaan nadat jij bent afgestudeerd.",
+        "first": "Zoek twee medeoprichters. Wij zorgen voor het cursusmateriaal en het netwerk."
+      }
+    }
   },
   "foundChapter": {
     "heading": "SAIN in jouw stad?",
