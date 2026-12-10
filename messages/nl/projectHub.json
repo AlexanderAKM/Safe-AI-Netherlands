@@ -51,16 +51,16 @@
   },
   "projects": {
     "heading": "Vind een project en doe mee",
-    "intro": "Alle projecten die begeleiders van SAIN aanbieden, bijgehouden door het projectteam. Eén aanmeldformulier geldt voor allemaal: noem daarin maximaal drie projecten, en het projectteam brengt je binnen een werkweek in contact met de begeleiders. Een scriptie aan de VU of UvA telt daar mee voor je opleiding en is dus voor studenten van die universiteit; elk ander project staat open voor iedereen met de juiste achtergrond."
+    "intro": "Hier vind je alle projecten die SAIN-begeleiders aanbieden. Noem maximaal drie projecten in het aanmeldformulier. Binnen een werkweek hoor je van het projectteam. We koppelen deelnemers in rondes aan begeleiders. Scriptieprojecten aan de VU of UvA zijn alleen voor studenten van de betreffende universiteit."
   },
   "eligibility": {
-    "heading": "Je hoeft niet aan een universiteit te werken om dit werk te doen",
-    "openTo": "De hub staat open voor iedereen met voldoende achtergrond:",
+    "heading": "Wie kan meedoen?",
+    "openTo": "Heb je kennis of ervaring die past bij het project? Dan kun je je aanmelden. Je hoeft niet aan een universiteit verbonden te zijn.",
     "groups": {
       "students": "Studenten op bachelor-, master- of PhD-niveau",
       "researchers": "Onderzoekers en mensen die in het bedrijfsleven werken",
       "policy": "Beleidsprofessionals",
-      "unaffiliated": "Mensen die nergens formeel aan verbonden zijn"
+      "unaffiliated": "Mensen die niet aan een universiteit, bedrijf of andere organisatie verbonden zijn"
     },
     "offerHeading": "Wat SAIN wel en niet biedt",
     "offer": "SAIN biedt begeleiding, coördinatie en, binnen redelijke grenzen, hulp bij de kosten van rekenkracht en bij reizen naar conferenties. Op afstand meedoen kan prima. De hub is geen baan: SAIN betaalt geen vergoedingen of salarissen, en meedoen is vrijwillig en bedoeld om van te leren."
@@ -76,7 +76,7 @@
       },
       "support": {
         "title": "Werk met ondersteuning",
-        "body": "Jij stuurt het dagelijkse werk. Je begeleider helpt het project af te bakenen, bekijkt experimenten en concepten, en jullie zien elkaar wekelijks of om de week."
+        "body": "Jij stuurt het dagelijkse werk. Bij een begeleid project helpt je begeleider je om het onderzoek af te bakenen en krijg je feedback. Jullie spreken elkaar wekelijks of om de week. Bij een open samenwerking stem je af met de projectleider."
       },
       "publish": {
         "title": "Publiceer je resultaten",

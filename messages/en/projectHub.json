@@ -51,11 +51,11 @@
   },
   "projects": {
     "heading": "Find a project, then join it",
-    "intro": "Every project SAIN supervisors have on offer, kept up to date by the projects team. One application form covers all of them: name up to three projects in it, and the projects team will introduce you to the supervisors within a working week. A VU or UvA thesis counts towards a degree there, so it is for that university’s students; every other project is open to anyone with the right background."
+    "intro": "Find all the projects offered by SAIN supervisors here. List up to three projects on the application form. You’ll hear from the projects team within a working week. We match participants with supervisors in rounds. Thesis projects at VU or UvA are only open to students at the respective university."
   },
   "eligibility": {
-    "heading": "You do not need a university post to do this work",
-    "openTo": "The hub is open to anyone with sufficient background:",
+    "heading": "Who can take part?",
+    "openTo": "If you have knowledge or experience that fits the project, you can apply. You don’t need to be affiliated with a university.",
     "groups": {
       "students": "Students at Bachelor, Master, or PhD level",
       "researchers": "Researchers, and people working in industry",
@@ -76,7 +76,7 @@
       },
       "support": {
         "title": "Work with support",
-        "body": "You drive the day-to-day work. Your supervisor helps scope the project, reviews experiments and drafts, and meets you weekly or every two weeks."
+        "body": "You lead the day-to-day work. On a supervised project, your supervisor helps define the scope, gives feedback, and meets with you weekly or every two weeks. In an open collaboration, you coordinate with the project lead."
       },
       "publish": {
         "title": "Publish your findings",
