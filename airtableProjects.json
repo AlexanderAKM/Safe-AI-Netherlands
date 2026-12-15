@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T09:12:11.760Z",
+  "updatedAt": "2026-12-15T07:46:48.533Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -74,8 +74,11 @@
       "chapters": [
         "Amsterdam"
       ],
+      "openPlaces": [
+        0
+      ],
       "capacityNotes": [
-        "Prefers to work in person in Amsterdam"
+        "Full for academic supervision this year; advises Hamin + Victoria as an outside pair (Dec 2026). Prefers in person in Amsterdam"
       ]
     },
     {
@@ -92,8 +95,11 @@
       "chapters": [
         "Amsterdam"
       ],
+      "openPlaces": [
+        0
+      ],
       "capacityNotes": [
-        "Prefers to work in person in Amsterdam"
+        "Full for academic supervision this year; advises Hamin + Victoria as an outside pair (Dec 2026). Prefers in person in Amsterdam"
       ]
     },
     {
@@ -110,8 +116,11 @@
       "chapters": [
         "Amsterdam"
       ],
+      "openPlaces": [
+        0
+      ],
       "capacityNotes": [
-        "Prefers to work in person in Amsterdam"
+        "Full for academic supervision this year; advises Hamin + Victoria as an outside pair (Dec 2026). Prefers in person in Amsterdam"
       ]
     },
     {
@@ -129,8 +138,11 @@
       "chapters": [
         "Amsterdam"
       ],
+      "openPlaces": [
+        0
+      ],
       "capacityNotes": [
-        "Prefers to work in person in Amsterdam"
+        "Full for academic supervision this year; advises Hamin + Victoria as an outside pair (Dec 2026). Prefers in person in Amsterdam"
       ]
     },
     {
@@ -148,8 +160,11 @@
       "chapters": [
         "Amsterdam"
       ],
+      "openPlaces": [
+        0
+      ],
       "capacityNotes": [
-        "Prefers to work in person in Amsterdam"
+        "Full for academic supervision this year; advises Hamin + Victoria as an outside pair (Dec 2026). Prefers in person in Amsterdam"
       ]
     },
     {
@@ -538,8 +553,8 @@
     {
       "id": "recrP9MzgClBKfWqN",
       "name": "AI and arms control essay for the SAIN Substack",
-      "status": "Project In-Progress",
-      "description": "An essay by William Lippert on AI governance seen through the lens of arms control, getting final revisions and citations before it is published on the SAIN Substack.",
+      "status": "Project Completed",
+      "description": "An essay by William Lippert on AI governance seen through the lens of arms control. Published on the SAIN Substack.",
       "tags": [
         "Governance and Policy"
       ],
@@ -571,7 +586,7 @@
       "id": "recz9LYj0dBs3KEh6",
       "name": "AI safety and the Netherlands, an event for civil servants",
       "status": "Project In-Progress",
-      "description": "An event in The Hague for civil servants about AI safety and what it means for the Netherlands. Planned for late January or early February 2027.",
+      "description": "An event in The Hague for civil servants and people who work in governance, about AI safety and what it means for the Netherlands. Planned for 4 February 2027.",
       "tags": [
         "Governance and Policy"
       ],
@@ -584,7 +599,7 @@
       "id": "recngHHq9PR5P1KMl",
       "name": "Advanced AI governance course in The Hague",
       "status": "Project In-Progress",
-      "description": "An advanced AI governance course for the first SAIN circle in The Hague, aimed at policy professionals. The format is being finalised.",
+      "description": "An advanced AI governance course for the first SAIN circle in The Hague, for people in the civil service and in governance who are in a position to push for regulatory change. The format is being finalised.",
       "tags": [
         "Governance and Policy"
       ],
@@ -737,6 +752,21 @@
         "Team Project"
       ],
       "size": "Medium"
+    },
+    {
+      "id": "recDmMiYuT5dOdABv",
+      "name": "Samuele Punzo: How refusal circuits emerge during safety fine-tuning",
+      "status": "Project Accepted",
+      "description": "Inspired by previous dense-checkpoint circuit analysis, this project will study the temporal development of refusal circuits during a controlled safety-SFT run. At multiple intermediate checkpoints, you will identify the components that detect harmfulness, write to or amplify refusal-related representations, and route these signals toward refusal execution. Causal interventions like activation patching will determine when these components become necessary or sufficient for refusal, whether SFT recruits mechanisms already present in the base model or constructs new computational pathways, and whether circuit development predicts out-of-distribution refusal, over-refusal, and jailbreak vulnerability.",
+      "tags": [],
+      "website": "https://www.linkedin.com/in/samuele-punzo/"
+    },
+    {
+      "id": "receqVs8f5pO5AvYQ",
+      "name": "Nicola Potenza & Hocine Zidi: joint remote project (topic to be set)",
+      "status": "",
+      "description": "",
+      "tags": []
     }
   ]
 }
