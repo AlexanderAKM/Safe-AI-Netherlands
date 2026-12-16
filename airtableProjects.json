@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:46:48.533Z",
+  "updatedAt": "2026-12-16T03:14:49.600Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -767,6 +767,22 @@
       "status": "",
       "description": "",
       "tags": []
+    },
+    {
+      "id": "rec6sqfyrh3n7IM9D",
+      "name": "Company challenge for VU Computer Science students (22 January 2027)",
+      "status": "",
+      "description": "SAIN hosts one of the company challenges in the VU's Professional Development course for second-year BSc Computer Science students: an afternoon mini-challenge on how AI systems can go wrong for society.",
+      "tags": [],
+      "size": "Small"
+    },
+    {
+      "id": "rec2rSz28qA2PhrHY",
+      "name": "AI safety discussion group at the VU",
+      "status": "",
+      "description": "A discussion group or course on AI safety at the VU, so that VU students do not have to travel to Science Park.",
+      "tags": [],
+      "size": "Small"
     }
   ]
 }
