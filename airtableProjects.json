@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:14:49.600Z",
+  "updatedAt": "2026-12-17T20:02:52.965Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -783,6 +783,21 @@
       "description": "A discussion group or course on AI safety at the VU, so that VU students do not have to travel to Science Park.",
       "tags": [],
       "size": "Small"
+    },
+    {
+      "id": "rec7vyTXP2TExUy3B",
+      "name": "Łukasz Graff: What determines how alignment generalises? (MSc thesis)",
+      "status": "",
+      "description": "Alignment training is often underspecified: the same demonstrations can teach a model different underlying principles, and models generalise narrowly, broadly or in unexpected ways. This MSc thesis asks what decides which kind of generalisation you get. It looks at (1) how properties of the training data and procedure shape alignment generalisation, with a framework to evaluate and compare alignment approaches; (2) how existing alignment methods could generalise better and more efficiently, for example by communicating the underlying principles more clearly during training; and (3) which internal features, representations or circuits drive the different kinds of generalisation, and how they develop during training.",
+      "tags": [
+        "Master's Thesis",
+        "Alignment and RL",
+        "Interpretability"
+      ],
+      "size": "Supervised",
+      "chapters": [
+        "Amsterdam"
+      ]
     }
   ]
 }
