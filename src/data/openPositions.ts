@@ -491,7 +491,6 @@ export const chapterPositions: ChapterPosting[] = [
     inboxEmail: "infoutr@safeainetherlands.org",
     status: "open",
     postings: [
-      { roleId: "community-manager" },
       { roleId: "education-facilitator-cybersec" },
       { roleId: "education-facilitator-biosecurity" },
       { roleId: "education-facilitator-embodied" },
@@ -499,7 +498,6 @@ export const chapterPositions: ChapterPosting[] = [
       { roleId: "sain-ambassador" },
       { roleId: "events-team-member-facilitator" },
       { roleId: "graphic-designer" },
-      { roleId: "photographer" },
       { roleId: "social-media-copywriter" },
     ],
   },
