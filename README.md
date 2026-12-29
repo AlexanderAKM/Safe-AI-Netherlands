@@ -38,6 +38,7 @@ src/
       research/           # Project hub, handbook and paper pages
       get-involved/       # Volunteering
       open-positions/     # Careers
+      new-chapters/       # Old address; forwards to /community
       contact/
       chapters/
         groningen/        # SAIN Groningen chapter (+ events archive)
