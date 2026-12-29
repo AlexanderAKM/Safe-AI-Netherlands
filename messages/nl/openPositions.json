@@ -19,8 +19,7 @@
       "both": "{chapters}, en {national}",
       "sentence": "{lead}: {body}.",
       "leadOnly": "{lead}."
-    },
-    "startingTeams": "Wil je iets nieuws opzetten? <link>Betaalde startteams gezocht in Eindhoven, Delft en Den Haag</link>"
+    }
   },
   "volunteer": {
     "heading": "SAIN draait op vrijwilligers",

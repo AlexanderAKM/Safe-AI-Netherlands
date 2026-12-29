@@ -276,13 +276,12 @@ export default function CommunityPage({
               <p className="max-w-[600px] font-sans text-body text-navy/74">
                 {t.rich("startChapter.newCities", {
                   link: (chunks) => (
-                    <Link
-                      href="/new-chapters"
-                      className="inline-flex items-center gap-1.5 font-sans text-label text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
+                    <a
+                      href="#join"
+                      className="text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
                     >
                       {chunks}
-                      <ArrowRight size={16} weight="regular" aria-hidden="true" />
-                    </Link>
+                    </a>
                   ),
                 })}
               </p>

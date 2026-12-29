@@ -23,7 +23,6 @@
     "items": {
       "courses": "Courses",
       "community": "Community",
-      "newChapters": "New chapters",
       "projectHub": "Project hub",
       "about": "About"
     },
@@ -34,10 +33,14 @@
   },
   "hiringBar": {
     "weAreHiring": "We are hiring",
-    "startingTeamsShort": "Paid starting teams wanted in three new cities",
-    "startingTeamsLong": "Paid starting teams wanted in Eindhoven, Delft and The Hague",
     "allOpenPositions": "All open positions",
     "seeOpenPositions": "See open positions"
+  },
+  "newTeams": {
+    "title": "New chapters",
+    "cities": "In Eindhoven, Delft or The Hague?",
+    "notice": "We are assembling our new teams. Please <link>join our community</link> if you want to stay updated with the latest on our chapters.",
+    "short": "We are assembling our new teams. <link>Join our community</link>"
   },
   "languageSwitcher": {
     "label": "Language",

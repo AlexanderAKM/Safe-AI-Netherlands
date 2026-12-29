@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { hasOpenPositions } from "@/data/openPositions";
-import { STARTING_TEAMS_RECRUITING } from "@/data/newChapters";
+import { NEW_TEAMS_CALLOUTS } from "@/data/newTeams";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -21,22 +21,9 @@ type NavItem = {
   key: string;
   href: string;
   isActive: (path: string) => boolean;
-  /** Carries the 7×7 orange kicker square: a time-bound door. */
-  flagged?: boolean;
 };
 
-/* While the starting teams are being hired, /new-chapters is a nav item of
-   its own, the one exception to "hiring lives in the bar and the footer".
-   It sits next to Community because that is where the chapters live, and it
-   leaves with the switch in data/newChapters.ts. */
-const newChaptersItem: NavItem = {
-  key: "newChapters",
-  href: "/new-chapters",
-  isActive: (p) => p.startsWith("/new-chapters"),
-  flagged: true,
-};
-
-const baseNavigation: NavItem[] = [
+const navigation: NavItem[] = [
   {
     key: "courses",
     href: "/courses",
@@ -63,68 +50,57 @@ const baseNavigation: NavItem[] = [
   },
 ];
 
-const navigation: NavItem[] = STARTING_TEAMS_RECRUITING
-  ? [...baseNavigation.slice(0, 2), newChaptersItem, ...baseNavigation.slice(2)]
-  : baseNavigation;
-
-function FlagSquare() {
-  return (
-    <span className="size-[7px] shrink-0 bg-orange" aria-hidden="true" />
-  );
-}
-
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   /* The path without its language prefix, so /nl/courses lights Courses. */
   const pathname = usePathname();
   const t = useTranslations("common.nav");
   const tHiring = useTranslations("common.hiringBar");
+  const tNewTeams = useTranslations("common.newTeams");
+  const communityLink = (chunks: ReactNode) => (
+    <Link
+      href="/community"
+      className="underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white focus-visible:decoration-white"
+    >
+      {chunks}
+    </Link>
+  );
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
   const announceStartingTeams =
-    STARTING_TEAMS_RECRUITING && !pathname.startsWith("/new-chapters");
+    NEW_TEAMS_CALLOUTS && pathname !== "/community";
 
   return (
     <>
       {/* The broadcast is read once on arrival, then it scrolls away. Only the
           header pins, so the nav sits at the very top rather than 42px down
           behind a strip the reader has already taken in. */}
-      {/* While the starting teams are being hired they lead the broadcast,
-          with every other opening one link along. On /new-chapters itself the
-          bar falls back to the general positions, rather than pointing the
-          reader at the page they are on. */}
+      {/* While the new teams are being assembled they lead the broadcast,
+          with the open positions one link along. On /community, where the
+          notice points, the bar falls back to the general positions, rather
+          than pointing the reader at the page they are on. */}
       {announceStartingTeams ? (
         <div className="flex items-center justify-center gap-3 bg-orange px-6 py-[11px] md:px-12">
-          <p className="kicker hidden shrink-0 text-kicker-sm text-white/85 sm:block">
-            {tHiring("weAreHiring")}
+          <p className="text-center font-sans text-caption text-white">
+            <span className="md:hidden">
+              {tNewTeams.rich("short", { link: communityLink })}
+            </span>
+            <span className="hidden md:inline">
+              {tNewTeams.rich("notice", { link: communityLink })}
+            </span>
           </p>
-          <span
-            className="hidden h-px w-[22px] shrink-0 bg-white/50 sm:block"
-            aria-hidden="true"
-          />
-          <Link
-            href="/new-chapters"
-            className="text-center font-sans text-caption text-white underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white focus-visible:decoration-white"
-          >
-            <span className="sm:hidden">
-              {tHiring("startingTeamsShort")}
-            </span>
-            <span className="hidden sm:inline">
-              {tHiring("startingTeamsLong")}
-            </span>
-          </Link>
           {hasOpenPositions && (
             <>
               <span
-                className="hidden h-px w-[22px] shrink-0 bg-white/50 md:block"
+                className="hidden h-px w-[22px] shrink-0 bg-white/50 lg:block"
                 aria-hidden="true"
               />
               <Link
                 href="/open-positions"
-                className="hidden shrink-0 font-sans text-caption text-white/85 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:decoration-white md:inline"
+                className="hidden shrink-0 font-sans text-caption text-white/85 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:decoration-white lg:inline"
               >
                 {tHiring("allOpenPositions")}
               </Link>
@@ -190,7 +166,6 @@ export default function Navbar() {
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex items-center gap-2 whitespace-nowrap border-b py-0.5 font-sans text-sm leading-5 text-navy transition-colors ${underline}`}
                   >
-                    {item.flagged && <FlagSquare />}
                     {t(`items.${item.key}`)}
                   </Link>
                 );
@@ -242,7 +217,6 @@ export default function Navbar() {
                   aria-current={item.isActive(pathname) ? "page" : undefined}
                   className="flex min-h-[44px] items-center gap-2.5 font-sans text-sm leading-5 text-navy"
                 >
-                  {item.flagged && <FlagSquare />}
                   {t(`items.${item.key}`)}
                 </Link>
               ))}

@@ -14,7 +14,7 @@ import {
 } from "@/data/courseApplications";
 import { formatDate } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
-import { unlocalizePath, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 
 /**
  * The course announcement, shown once per cohort.
@@ -69,10 +69,6 @@ export default function CoursePopup() {
       return;
     }
     if (openCourseApplications.length === 0) return;
-    /* A recruitment page is where people arrive from a personal message
-       about a role; a course offer over the hero would answer a question
-       they did not ask. */
-    if (unlocalizePath(window.location.pathname).startsWith("/new-chapters")) return;
 
     let dismissed = false;
     try {

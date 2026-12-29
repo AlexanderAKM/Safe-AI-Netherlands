@@ -22,9 +22,9 @@ const routes: Route[] = [
   { path: "/about", translated: true },
   { path: "/research", translated: true },
   // Not /team: it is noindex and names /about as canonical (team/page.tsx).
+  // Nor /new-chapters, which forwards to /community the same way.
   { path: "/get-involved", translated: true },
   { path: "/open-positions", translated: true },
-  { path: "/new-chapters", translated: true },
   { path: "/contact", translated: true },
   { path: "/chapters/groningen", translated: true },
   { path: "/chapters/groningen/events", translated: true },

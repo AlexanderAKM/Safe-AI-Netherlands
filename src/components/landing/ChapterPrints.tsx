@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 /**
  * The running chapters as prints: each is the photograph its chapter page
  * opens with, so the print is the room previewed and the whole print is the
- * door. Used by the community band on the landing and on /new-chapters.
+ * door. Used by the community band on the landing.
  *
  * A snap strip below sm, the next print past the edge as the affordance;
  * three across from sm.

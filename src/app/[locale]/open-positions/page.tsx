@@ -31,6 +31,7 @@ import {
   recruitingChapters,
 } from "@/data/openPositions";
 import FormLanguageNote from "@/components/FormLanguageNote";
+import NewTeamsNotice from "@/components/NewTeamsNotice";
 
 const INFO_EMAIL = "info@safeainetherlands.org";
 const JOIN_MAILTO = `mailto:${INFO_EMAIL}?subject=Joining SAIN`;
@@ -410,20 +411,9 @@ export default function CareersPage({
               </a>
               <FormLanguageNote className="mt-2" />
             </div>
-            {/* The starting-team call has its own page and its own form. */}
-            <p className="font-sans text-label text-navy/72">
-              {t.rich("hero.startingTeams", {
-                link: (chunks) => (
-                  <Link
-                    href="/new-chapters"
-                    className="inline-flex items-center gap-1.5 text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy focus-visible:decoration-navy"
-                  >
-                    {chunks}
-                    <ArrowRight size={16} weight="regular" aria-hidden="true" />
-                  </Link>
-                ),
-              })}
-            </p>
+            {/* The new chapters are not hiring; everything on this page is for
+                the running ones and the national team. */}
+            <NewTeamsNotice nameCities className="max-w-[680px] font-sans text-label text-navy/72" />
           </Reveal>
         </div>
       </section>

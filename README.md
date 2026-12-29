@@ -38,7 +38,7 @@ src/
       research/           # Project hub, handbook and paper pages
       get-involved/       # Volunteering
       open-positions/     # Careers
-      new-chapters/       # Starting teams for new chapters
+      new-chapters/       # Old address; forwards to /community
       contact/
       chapters/
         groningen/        # SAIN Groningen chapter (+ events archive)
@@ -124,7 +124,6 @@ Rules that the checks enforce:
 | `team` | `/team` |
 | `contact` | `/contact` |
 | `openPositions` | `/open-positions` |
-| `newChapters` | `/new-chapters` |
 
 ### Still in English, on purpose
 

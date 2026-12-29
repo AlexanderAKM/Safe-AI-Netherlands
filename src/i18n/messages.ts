@@ -8,7 +8,6 @@ import enContact from "../../messages/en/contact.json";
 import enCourses from "../../messages/en/courses.json";
 import enGetInvolved from "../../messages/en/getInvolved.json";
 import enHome from "../../messages/en/home.json";
-import enNewChapters from "../../messages/en/newChapters.json";
 import enOpenPositions from "../../messages/en/openPositions.json";
 import enProjectHub from "../../messages/en/projectHub.json";
 import enTeam from "../../messages/en/team.json";
@@ -21,7 +20,6 @@ import nlContact from "../../messages/nl/contact.json";
 import nlCourses from "../../messages/nl/courses.json";
 import nlGetInvolved from "../../messages/nl/getInvolved.json";
 import nlHome from "../../messages/nl/home.json";
-import nlNewChapters from "../../messages/nl/newChapters.json";
 import nlOpenPositions from "../../messages/nl/openPositions.json";
 import nlProjectHub from "../../messages/nl/projectHub.json";
 import nlTeam from "../../messages/nl/team.json";
@@ -46,7 +44,6 @@ const en: Messages = {
   courses: enCourses,
   getInvolved: enGetInvolved,
   home: enHome,
-  newChapters: enNewChapters,
   openPositions: enOpenPositions,
   projectHub: enProjectHub,
   team: enTeam,
@@ -61,7 +58,6 @@ const nl: Messages = {
   courses: nlCourses,
   getInvolved: nlGetInvolved,
   home: nlHome,
-  newChapters: nlNewChapters,
   openPositions: nlOpenPositions,
   projectHub: nlProjectHub,
   team: nlTeam,

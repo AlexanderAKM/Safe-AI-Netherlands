@@ -517,26 +517,6 @@
   100% { opacity: 1; bottom: 64%; left: 50%; }
 }
 
-/* The founding rings on the /new-chapters map draw in once on arrival, from
-   their own centre, after the hero has risen. Pure CSS like the hero, with
-   `both` so reduced motion lands them on their end state. */
-@keyframes founding-ring {
-  from {
-    opacity: 0;
-    transform: scale(0.35);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.founding-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: founding-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 /* The affiliations line rolls when it is wider than its strip. The track holds
    the list twice, so sliding it by half lands the second copy exactly where
    the first began. Linear and endless; it holds still while a reader points
