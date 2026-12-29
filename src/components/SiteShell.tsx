@@ -183,6 +183,7 @@ export default async function SiteShell({
             "common.a11y",
             "common.nav",
             "common.hiringBar",
+            "common.newTeams",
             "common.languageSwitcher",
             "common.coursePopup",
             "common.forms",

@@ -40,8 +40,5 @@
 # /open-positions.
 # /messages/*/openPositions.json @TBD
 
-# /new-chapters.
-# /messages/*/newChapters.json @TBD
-
 # The Dutch terms every translation follows.
 # /messages/GLOSSARY.md @TBD

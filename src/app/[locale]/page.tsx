@@ -20,15 +20,14 @@ import ResearchOffer from "@/components/landing/ResearchOffer";
 import HeroChart from "@/components/landing/HeroChart";
 import SectionOrbits from "@/components/landing/SectionOrbits";
 import { COMMUNITY_JOIN_URL } from "@/data/siteContact";
-import {
-  STARTING_TEAMS_RECRUITING,
-} from "@/data/newChapters";
+import { NEW_TEAMS_CALLOUTS } from "@/data/newTeams";
 import {
   formatCityList,
   openCourseApplications,
 } from "@/data/courseApplications";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import FormLanguageNote from "@/components/FormLanguageNote";
+import NewTeamsNotice from "@/components/NewTeamsNotice";
 
 /* No `title` here on purpose: the landing falls through to the root layout's
    `title.default`, so the tab reads "Safe AI Netherlands" and nothing more.
@@ -130,27 +129,10 @@ export default function Home({
               </a>
               <FormLanguageNote className="mt-2" />
             </div>
-            {/* The hire of the season, said once above the fold. It reads the
-                same switch as the announcement bar and the nav item. */}
-            {STARTING_TEAMS_RECRUITING && (
-              <Link
-                href="/new-chapters"
-                className="group inline-flex max-w-[620px] border-t border-navy/12 pt-5 font-sans text-caption text-navy/74"
-              >
-                <span>
-                  {t.rich("hero.hiring", {
-                    strong: (chunks) => (
-                      <span className="font-semibold text-navy">{chunks}</span>
-                    ),
-                    roles: (chunks) => (
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap text-navy underline decoration-navy/30 underline-offset-4 transition-colors group-hover:decoration-navy group-focus-visible:decoration-navy">
-                        {chunks}
-                        <Arrow />
-                      </span>
-                    ),
-                  })}
-                </span>
-              </Link>
+            {/* The news on the new chapters, said once above the fold. It reads the
+                same switch as the announcement bar. */}
+            {NEW_TEAMS_CALLOUTS && (
+              <NewTeamsNotice className="max-w-[620px] border-t border-navy/12 pt-5 font-sans text-caption text-navy/74" />
             )}
           </Reveal>
           <Reveal hero delay={0.08} className="flex min-w-0 items-center justify-center lg:justify-end">
@@ -225,18 +207,7 @@ export default function Home({
             <FormLanguageNote />
             <p className="font-sans text-footnote text-navy/65">
               {t("community.discord")}{" "}
-              {STARTING_TEAMS_RECRUITING
-                ? t.rich("community.nextCities", {
-                    link: (chunks) => (
-                      <Link
-                        href="/new-chapters"
-                        className="text-navy underline decoration-navy/30 underline-offset-4 transition-colors hover:decoration-navy focus-visible:decoration-navy"
-                      >
-                        {chunks}
-                      </Link>
-                    ),
-                  })
-                : t("community.moreCities")}
+              {t("community.moreCities")}
             </p>
           </Reveal>
 

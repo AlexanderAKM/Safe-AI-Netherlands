@@ -5,7 +5,6 @@
   "hero": {
     "heading": "Your AI Safety career starts here.",
     "intro": "AI Safety expertise has never been more important than today. SAIN provides the community, courses and resources to help students and professionals join the AI Safety field. We provide a clear path through education, community and practical projects, then connect strong contributors to the organisations, programmes and roles where they can take the next step.",
-    "hiring": "<strong>We are hiring paid starting teams</strong> for new chapters in Eindhoven, Delft and The Hague. Applications are reviewed on a rolling basis, with priority given to early applicants. <roles>See the roles</roles>",
     "chartAlt": "An accelerating AI trajectory starts at the origin. Two people learn and practise while a third points up at the turning point, where the curve forks into a steep orange path and a gentler grey one."
   },
   "affiliations": {
@@ -21,7 +20,6 @@
     "heading": "Participate in the community",
     "intro": "<strong>Discussion groups</strong>, <strong>hackathons</strong>, <strong>talks</strong>, and the evenings after. People meet <strong>friends and collaborators</strong> here, and often find their <strong>next step in AI Safety</strong>.",
     "discord": "Our Discord community currently focuses on our SAIN Amsterdam, Utrecht and Groningen chapters.",
-    "nextCities": "Eindhoven, Delft and The Hague are next: <link>we are hiring their starting teams</link>.",
     "moreCities": "More cities to come."
   },
   "communityPrints": {
