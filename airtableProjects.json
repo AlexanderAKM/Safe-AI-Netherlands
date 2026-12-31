@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:02:52.965Z",
+  "updatedAt": "2026-12-31T10:36:55.153Z",
   "records": [
     {
       "id": "recu8rx9UYS7rbNg4",
@@ -798,6 +798,14 @@
       "chapters": [
         "Amsterdam"
       ]
+    },
+    {
+      "id": "recqTIbIjmsfCKSJG",
+      "name": "Career transition grant for an AI safety hub in Ghent (Michiel Rollier)",
+      "status": "",
+      "description": "Michiel Rollier applied for a BlueDot career transition grant, with help from Tjebbe, and got it. It lets him work full-time on setting up an AI safety hub in Ghent for the coming months, starting 18 January 2027.",
+      "tags": [],
+      "size": "Small"
     }
   ]
 }
